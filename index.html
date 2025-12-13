@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhiRail</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+
+</head>
+
+<body>
+    <header>
+        <div class="hamburger" onclick="toggleMenu()">
+            &#9776;
+        </div>
+
+        <div class="navbar">
+            <div class="navlogo">
+                <div class="logo">
+
+                </div>
+            </div>
+            <div class="nav1">
+                <p>Login</p>
+                <p>Register</p>
+                <p>Agent Login</p>
+                <p>Contact Us</p>
+                <p>Help & Support</p>
+                <p>Daily Deals</p>
+                <p>Alerts</p>
+                <p>Trains</p>
+            </div>
+        </div>
+        <div class="nav2">
+            <p><img width="20" class="invert" src="home.svg" alt=""></p>
+            <p>irctc Exclusive</p>
+            <p>Holiday</p>
+            <p>irctc E-wallet</p>
+            <p>Meals</p>
+            <p>Promotions</p>
+            <p>More</p>
+            <img id="two" src="images/launcher.gif" alt="">
+        </div>
+        </div>
+        <div class="irctclogo">
+            <div class="logo2">
+
+            </div>
+        </div>
+    </header>
+    <div class="heading">
+        <div class="scrolltxt">
+            <p class="text">🚂 "Welcome to AbhiRail.. " - Book your confirm seat easily and make your travel more
+                enjoyable! </p>
+        </div>
+    </div>
+    <div class="herosec">
+        <p><i><span style="color: orange;">Safety</span> | <span>Security</span> | <span
+                    style="color: #12ff12;">Puntuality</span></i></p>
+        <div class="container">
+            <h2>Book Ticket</h2>
+            <div class="select">
+
+                <div class="from">
+                    <img width="20" src="from.svg" alt="">
+                    <input type="text" id="from-station" autocomplete="off" placeholder="From" onclick="" onkeyup="suggestStations('from')">   <!-- autocomplete="off" isse use karne se humara suggestion store nhi hoga -->
+                    <ul id="from-suggestions" class="suggestions-list"></ul>
+                </div>
+
+                <div class="date-container">
+                    <div class="cale">
+                        <img width="20" src="calender.svg" alt="">
+                        <input type="text" id="date-input" placeholder="Select Date" readonly
+                            onclick="toggleCalendar()">
+                        <div class="calendar" id="calendar">
+                            <div class="header">
+                                <button onclick="prevMonth()">❮</button>
+                                <h3 id="month-year"></h3>
+                                <button onclick="nextMonth()">❯</button>
+                            </div>
+                            <div class="days">
+                                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            </div>
+                            <div class="dates" id="dates"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="class">
+                    <div class="option2">
+                        <img width="20" src="class.svg" alt="">
+                        <select name="text">
+                            <option value="GENERAL">ALL CLASS</option>
+                            <option value="GENERAL">Anubhuti Class (EA)</option>
+                            <option value="GENERAL">AC First Class (1A)L</option>
+                            <option value="GENERAL">Vistadome AC (EV)</option>
+                            <option value="GENERAL">AC 2 Tier (2A)</option>
+                            <option value="GENERAL">First Class (FC)</option>
+                            <option value="GENERAL">First Class (FC)</option>
+                            <option value="GENERAL">First Class (FC)</option>
+                            <option value="GENERAL">AC 3 Tier (3A)</option>
+                            <option value="GENERAL">Vistadome Chair Car (VC)</option>
+                            <option value="GENERAL">AC Chair car (CC)</option>
+                            <option value="GENERAL">Sleeper (SL)</option>
+                            <option value="GENERAL">Vistadome Non AC (VS)</option>
+                            <option value="GENERAL">Second Sitting (2S)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="swap">
+                    <img src="swap.svg" alt="">
+                </div>
+
+                <div class="to">
+                    <img width="20" src="location.svg" alt="">
+                    <input type="text" id="to-station" autocomplete="off" placeholder="To" onkeyup="suggestStations('to')">
+                    <ul id="to-suggestions" class="suggestions-list"></ul>
+                </div>
+
+                <div class="option">
+                    <img width="20" src="grid.svg" alt="">
+                    <select name="text">
+                        <option value="GENERAL">GENERAL</option>
+                        <option value="GENERAL">SENIOR CITIZEN</option>
+                        <option value="GENERAL">TATKAL</option>
+                        <option value="GENERAL">LADIES</option>
+                        <option value="GENERAL">DISABLE</option>
+                    </select>
+                </div>
+                <div class="checkboxs">
+                    <div class="row">
+                        <input type="checkbox" name="D">
+                        <label for="one">Person with Disability concession</label>
+                        <input type="checkbox" name="F">
+                        <label for="two">Flexible with Date</label>
+                    </div>
+                    <div class="row">
+                        <input type="checkbox" name="T">
+                        <label for="Three">Train with Available Birth</label>
+                        <input type="checkbox" name="R">
+                        <label for="Four">Railway pass concession</label>
+                    </div>
+                </div>
+            </div>
+            <div class="searchbtn">
+                <button class="search">Search</button>
+            </div>
+            <div class="pnr">
+                <button class="btn1">PNR Status</button>
+                <button class="btn2">Chart/Vacancy</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="boxtv">
+        <video src="images/IRCTC E.mp4" autoplay loop muted></video>
+    </div>
+
+
+    <div class="package">
+        <h1>HOLIDAYS</h1>
+        <div class="packages">
+            <div class="card1">
+                <img src="images/Bharat_Gaurav.jpg" alt="">
+                <h3><u>Bharat Gaurav Tourist Train</u></h3>
+                <p>IRCTC operates Bharat Gaurav Tourist Train having AC III-Tier accommodation on train specially
+                    designed to promote domestic tourism in India. This train runs on various theme based circuits
+                    covering pilgrimage and heritage destinations in its itinerary on a 5 days to 20 days trip and
+                    showcase India’s rich cultural heritage.</p>
+                <span>Read More</span>
+            </div>
+            <div class="card1">
+                <img src="images/kashi.jpg" alt="">
+                <h3><u>Kashi Mahakal Express</u></h3>
+                <p>The Kashi Mahakal Express is a superfast train service operated by Indian Railways, connecting the
+                    spiritual cities of Varanasi (Kashi), Ujjain (Mahakal), and Indore. It caters to pilgrims and
+                    travelers visiting the revered Jyotirlinga shrines: Kashi Vishwanath, Mahakaleshwar, and Omkareshwar
+                </p>
+                <span>Read More</span>
+            </div>
+            <div class="card1">
+                <img src="images/tejas.jpg" alt="">
+                <h3><u>Tejas Express</u></h3>
+                <p>The Tejas Express is a series of semi-high-speed, fully air-conditioned trains introduced by Indian
+                    Railways to offer a premium travel experience. These trains are equipped with modern amenities and
+                    are designed to provide comfort and efficiency to passengers, its give the best comfort over the
+                    long journey.</p>
+                <span>Read More</span>
+            </div>
+            <div class="card1">
+                <img src="images/DeccanQ.jpg" alt="">
+                <h3><u>Deccan Queen Express</u></h3>
+                <p>The Deccan Queen Express is one of India's most iconic and historic trains, operating daily between
+                    Mumbai (Chhatrapati Shivaji Maharaj Terminus - CSMT) and Pune Junction (PUNE). Introduced on June 1,
+                    1930, it was India's first deluxe train, pioneering several features in Indian Railways.</p>
+                <span>Read More</span>
+            </div>
+            <div class="card2">
+                <img src="images/pamban.jpg" alt="">
+                <h3><u>Pamban Bridge(Rameshwaram)</u></h3>
+                <p>The Pamban Bridge (also known as the Rameswaram Bridge) is a famous bridge in India, connecting the
+                    Tamil Nadu state with the Pamban Island, which is part of the Rameswaram archipelago. It holds a lot
+                    of historical and architectural significance.</p>
+                <span>Read More</span>
+            </div>
+            <div class="card2">
+                <img src="images/chenab.webp" alt="">
+                <h3><u>World Tallest Rail Bridge</u></h3>
+                <p>The Chenab Bridge is another remarkable engineering feat in India, and it's part of the
+                    Jammu-Udhampur-Srinagar-Baramulla Rail Link Project (JUSBRL). This bridge is particularly notable
+                    for its height, design, and the challenging terrain it traverses.</p>
+                <span>Read More</span>
+            </div>
+            <div class="card2">
+                <img src="images/vistadome.jpeg" alt="">
+                <h3><u>VistaDome Coach</u></h3>
+                <p>The Vistadome Coach is a modern and luxurious type of train coach designed to enhance the travel
+                    experience, particularly for passengers who wish to enjoy panoramic views of their surroundings
+                    during their journey. This type of coach is popular in scenic and tourist destinations.</p>
+                <span>Read More</span>
+            </div>
+            <div class="card2">
+                <img src="images/toyrain.webp" alt="">
+                <h3><u>Shimla-Kalka Toy Train</u></h3>
+                <p>The Kalka-Shimla Railway is a wonderful example of India's railway heritage and an unforgettable
+                    experience for travelers who want to enjoy the scenic beauty of the Himalayas in a unique and
+                    nostalgic way. It remains a beloved attraction for tourists heading to Shimla.</p>
+                <span>Read More</span>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="media">
+            <div class="social">
+                <p>Get Connected with us on Social Networks.</p>
+                <p class="svgs"><img width="25" src="insta.svg" alt=""><img width="25" src="facebook.svg" alt=""><img
+                        width="25" src="x.svg" alt=""><img width="25" src="youtube.svg" alt=""></p>
+            </div>
+        </div>
+        <div class="columns">
+            <div class="col1">
+                <a href="col">Irctc Train</a>
+                <a href="col">General Information</a>
+                <a href="col">Important Information</a>
+                <a href="col">Agents</a>
+            </div>
+            <div class="col1">
+                <a href="col">Official App</a>
+                <a href="col">Adervtise with us</a>
+                <a href="col">Refund Rules</a>
+                <a href="col">Person with diasability facilities</a>
+                <a href="col">Enquiry</a>
+            </div>
+            <div class="col1">
+                <a href="col">E-wallet</a>
+                <a href="col">Loalyitiy Beefits</a>
+                <a href="col">i-pay payment gateway</a>
+                <a href="col">Train Zone</a>
+                <a href="col">Help & Support</a>
+            </div>
+            <div class="col1">
+                <a href="col">Mobile Zone</a>
+                <a href="col">Policies</a>
+                <a href="col">Ask chatbot</a>
+                <a href="col">newly migrated</a>
+                <a href="col">About US</a>
+            </div>
+        </div>
+        <div class="contact">
+            <p>Contact Us:-<span>1800111321.</span></p>
+        </div>
+
+        <div class="secure">
+            <img src="images/security.png" alt="">
+        </div>
+
+        <div class="copyright">
+            <p>Copyright Â© 2025 - www.abhirail.co.in. All Rights Reserved</p>
+            <p>Designed and Hosted by AVDEV</p>
+            <p>IRCTC Authorised Partner</p>
+        </div>
+        <div class="ty">
+            <p><span>Your Traveling partner </span><img src="AR.png" alt=""></p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

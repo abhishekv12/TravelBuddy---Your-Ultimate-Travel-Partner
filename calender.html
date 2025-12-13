@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Picker Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        .date-container {
+            position: relative;
+            width: 250px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .calendar {
+            position: absolute;
+            top: 45px;
+            left: 0;
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .header button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            font-weight: bold;
+            padding: 5px 0;
+        }
+
+        .dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .date {
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .date:hover {
+            background: #ddd;
+        }
+
+        .date.today {
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        .date.inactive {
+            color: #ccc;
+            cursor: default;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="date-container">
+        <input type="text" id="date-input" placeholder="Select Date" readonly onclick="toggleCalendar()">
+        <div class="calendar" id="calendar">
+            <div class="header">
+                <button onclick="prevMonth()">❮</button>
+                <h3 id="month-year"></h3>
+                <button onclick="nextMonth()">❯</button>
+            </div>
+            <div class="days">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="dates" id="dates"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+        const calendar = document.getElementById("calendar");
+        const dateInput = document.getElementById("date-input");
+
+        function renderCalendar() {
+            const monthYear = document.getElementById("month-year");
+            const datesContainer = document.getElementById("dates");
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            monthYear.innerText = new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const lastDate = new Date(year, month + 1, 0).getDate();
+
+            datesContainer.innerHTML = "";
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Normalize to midnight for accurate comparison
+
+            for (let i = 1; i <= lastDate; i++) {
+                const date = new Date(year, month, i);
+                date.setHours(0, 0, 0, 0); // Normalize to midnight
+                const isToday = date.toDateString() === new Date().toDateString();
+                const isPast = date < today;
+
+                if (isPast) {
+                    datesContainer.innerHTML += `<div class="date inactive">${i}</div>`;
+                } else {
+                    datesContainer.innerHTML += `<div class="date ${isToday ? "today" : ""}" onclick="selectDate(${i})">${i}</div>`;
+                }
+            }
+        }
+
+        function toggleCalendar() {
+            calendar.style.display = (calendar.style.display === "block") ? "none" : "block";
+        }
+
+        function selectDate(day) {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth() + 1;
+            dateInput.value = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+            calendar.style.display = "none";
+        }
+
+        function prevMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        document.addEventListener("click", (event) => {
+            if (!document.querySelector(".date-container").contains(event.target)) {
+                calendar.style.display = "none";
+            }
+        });
+
+        renderCalendar();
+    </script>
+
+</body>
+
+</html>

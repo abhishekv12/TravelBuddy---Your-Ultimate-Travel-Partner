@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Details - TravelBuddy</title>
+    <link rel="stylesheet" href="hoteldetails.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="search-header">
+        <div class="header-content">
+            <a href="travel.html" class="logo-link"><img src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="Logo" class="logo"></a>
+            <div class="search-bar">
+                
+                <div class="search-item">
+                    <label>CITY, AREA OR PROPERTY</label>
+                    <span id="header-location-display" class="header-display"></span>
+                    <div class="input-container">
+                        <input type="text" id="header-location-input" class="header-input hidden" autocomplete="off">
+                        <div id="header-suggestions-box" class="suggestions-box hidden"></div>
+                    </div>
+                </div>
+
+                <div class="search-item">
+                    <label>CHECK-IN</label>
+                    <span id="header-checkin-display" class="header-display"></span>
+                    <input type="date" id="header-checkin-input" class="header-input hidden">
+                </div>
+
+                <div class="search-item">
+                    <label>CHECK-OUT</label>
+                    <span id="header-checkout-display" class="header-display"></span>
+                    <input type="date" id="header-checkout-input" class="header-input hidden">
+                </div>
+
+                <div class="search-item">
+                    <label>ROOMS & GUESTS</label>
+                    <span id="header-guests-display" class="header-display"></span>
+                    <select id="header-guests-select" class="header-input hidden">
+                        <option>1 Room, 2 Adults</option>
+                        <option>1 Room, 1 Adult</option>
+                        <option>2 Rooms, 4 Adults</option>
+                        <option>2 Rooms, 2 Adults</option>
+                    </select>
+                </div>
+
+                <button id="modify-search-btn" class="search-button">MODIFY</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="hotel-content">
+            <p class="loading-text">Loading Hotel Details...</p>
+        </div>
+    </main>
+
+    <script src="hoteldetails.js"></script>
+</body>
+</html>

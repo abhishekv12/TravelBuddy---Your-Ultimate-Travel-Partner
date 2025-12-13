@@ -1,0 +1,824 @@
+/* 1. GLOBAL STYLES & VARIABLES */
+:root {
+    --primary-color: #0062E6;
+    --secondary-color: #00A2FF;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --bg-light: #FFFFFF;
+    --bg-page: #F8F9FA;
+    --border-color: #DEE2E6;
+    --font-family: 'Roboto', sans-serif;
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-page);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* 2. HEADER & NAVBAR */
+.main-header {
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+}
+
+.logo { 
+    height: 50px; 
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.right ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.right a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.right a:hover { 
+    color: var(--primary-color); 
+}
+
+/* --- AUTHENTICATION STYLES (LOGIN BUTTON & USER PROFILE) --- */
+#user-auth-section .btn-auth {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+    border: none;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#user-auth-section .btn-auth:hover { 
+    background-color: #0056b3; 
+}
+
+#user-auth-section .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+#user-auth-section #user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+#user-auth-section #user-name-display {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+#user-auth-section .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--box-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#user-auth-section .dropdown-content a {
+    padding: 12px 16px;
+    display: block;
+}
+/* 3. HERO & SEARCH SECTION */
+.train-hero {
+    background: linear-gradient(rgba(10, 22, 42, 0.6), rgba(10, 22, 42, 0.6)), url('images/trainbg1.jpg') no-repeat center center/cover;
+    padding: 4rem 1rem 10rem 1rem;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 4. SEARCH CARD */
+.search-card {
+    max-width: 1000px;
+    margin: 2.2rem auto 0 auto;
+    background: var(--bg-light);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 5;
+    text-align: left;
+}
+
+.service-nav {
+    display: flex;
+    background-color: #F1F3F5;
+    padding: 0.5rem;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.service-nav .item {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 0;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.service-nav .item:hover {
+    color: var(--text-dark);
+}
+
+.service-nav .item.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+#trainSearchForm {
+    padding: 1.5rem 2rem;
+}
+
+.search-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem;
+    gap: 0.5rem;
+}
+
+.fromf, .Dep, .DepartureBox {
+    flex: 1;
+    position: relative;
+    padding: 0.5rem;
+}
+
+.fromf label, .Dep label, .DepartureBox label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.fromf input, .Dep input, .DepartureBox select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-family: var(--font-family);
+}
+
+.swap-btn {
+    align-self: center;
+    background: #F1F3F5;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.swap-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: rotate(180deg);
+}
+
+.search-button-container {
+    text-align: center;
+}
+
+.search {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 98, 230, 0.3);
+}
+
+/* 5. SUGGESTIONS & CALENDAR */
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 20vw; /* Make it slightly wider */
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    z-index: 10;
+    margin-top: 8px;
+    padding: 0.5rem 0;
+    list-style: none;
+    display: none;
+}
+
+.suggestions-list li {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #000;
+}
+
+.suggestions-list li:hover {
+    background-color: #f1f1f1;
+}
+
+.calendar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 280px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    padding: 10px;
+    text-align: center;
+    display: none;
+    z-index: 10;
+    margin-top: 8px;
+}
+.calendar .header { display: flex; justify-content: space-between; align-items: center; padding: 10px; }
+.calendar .header button { background: none; border: none; font-size: 18px; cursor: pointer; }
+.calendar .days { display: grid; grid-template-columns: repeat(7, 1fr); font-weight: bold; padding: 5px 0; color: var(--text-light); }
+.calendar .dates { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+
+/* ✅ UPDATED RULE HERE */
+.calendar .date { 
+    padding: 8px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    color: #000; /* Sets default date color to black */
+}
+.calendar .date:hover { background: #eee; }
+.calendar .date.today { background: var(--secondary-color); color: white; }
+.calendar .date.selected { background: var(--primary-color); color: white; }
+.calendar .date.inactive { color: #ccc; cursor: default; pointer-events: none; }
+.calendar .header h3 {
+    color: var(--text-dark); /* Ensures month/year is always dark */
+}
+
+/* 6. INFORMATIONAL SECTIONS */
+.page-section {
+    padding: 4rem 1rem;
+}
+.alternate-bg {
+    background-color: #e9ecef;
+}
+.info-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+.info-container.reverse {
+    flex-direction: row-reverse;
+}
+.info-text {
+    flex: 1;
+}
+.info-text h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+.info-text p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+    font-size: 1.05rem;
+}
+.info-image {
+    flex: 1;
+    text-align: center;
+}
+.info-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--box-shadow);
+}
+
+/* 7. FOOTER */
+.main-footer {
+    background-color: #0A162A;
+    color: #ADB5BD;
+    padding: 4rem 1rem 0;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+.footer-col h3 { color: white; margin-bottom: 1rem; }
+.footer-col p { margin-bottom: 1rem; }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col li { margin-bottom: 0.5rem; }
+.footer-col a { color: #ADB5BD; text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: white; }
+.social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+.social-icons img { width: 24px; height: 24px; filter: grayscale(1) invert(1); opacity: 0.7;}
+.social-icons a:hover img { opacity: 1; }
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #343A40;
+}
+
+/* 8. RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+    .search-fields { grid-template-columns: 1fr; }
+    .info-container, .info-container.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2rem; }
+    .right ul { display: none; } /* Basic mobile menu handling */
+    .input-group { flex-direction: column; align-items: stretch; }
+    .swap-btn {
+        margin: 0.5rem auto;
+        transform: rotate(90deg);
+    }
+     .swap-btn:hover {
+        transform: rotate(270deg);
+    }
+}
+
+/* Add this to the end of your TBtrain.css file */
+
+/* Style for disabled calendar navigation buttons */
+.calendar .header button:disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* --- New Feature Showcase Sections --- */
+.features-wrapper {
+    padding: 3rem 1rem;
+    background-color: var(--bg-page);
+}
+
+.feature-card {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto 3rem auto;
+    background-color: var(--bg-light);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-image {
+    flex: 1 1 45%; /* Flex-grow, flex-shrink, flex-basis */
+    min-width: 300px;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.feature-details {
+    flex: 1 1 55%;
+    padding: 2.5rem;
+}
+
+.feature-details h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.feature-details p {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.feature-highlights {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.feature-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+
+.feature-highlights li img {
+    width: 24px;
+    height: 24px;
+    /* Assumes your SVGs are designed to be colored by a filter or are already colored */
+}
+
+.feature-btn {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments for the feature cards */
+@media (max-width: 992px) {
+    .feature-card,
+    .feature-card.reverse {
+        flex-direction: column;
+    }
+
+    .feature-image {
+        width: 100%;
+        max-height: 250px;
+    }
+}
+
+@media (max-width: 576px) {
+    .feature-highlights {
+        grid-template-columns: 1fr; /* Stack features in a single column */
+    }
+
+    .feature-details {
+        padding: 1.5rem;
+    }
+
+    .feature-details h2 {
+        font-size: 1.5rem;
+    }
+}
+/* --- New Train Services Hub --- */
+
+.train-services {
+    background-color: #eef2f5; /* A light, clean background */
+}
+
+.services-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+}
+
+.services-header h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.services-header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 98, 230, 0.1);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.service-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.service-link {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.service-link:hover {
+    color: var(--secondary-color);
+}
+
+/* --- New Featured Trains & Packages Section --- */
+.featured-trains {
+    background-color: var(--bg-page);
+}
+
+.featured-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+}
+
+.featured-header h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.featured-header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.train-package-card {
+    background: var(--bg-light);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.train-package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 98, 230, 0.1);
+}
+
+.card-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Makes all cards equal height */
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.card-features {
+    list-style: none;
+    padding: 0;
+    margin-top: auto; /* Pushes the button to the bottom */
+    margin-bottom: 1.5rem;
+}
+
+.card-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.card-features li img {
+    width: 20px;
+    height: 20px;
+}
+
+.card-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #e9f2ff;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.card-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.btn-google-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.btn-google-login:hover {
+    background-color: #357ae8;
+}
+
+.btn-google-login img {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.modal-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 1rem;
+}

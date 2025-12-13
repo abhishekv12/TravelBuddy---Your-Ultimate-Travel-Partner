@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Bus Tickets Online - TravelBuddy</title>
+    <link rel="stylesheet" href="Tbbus.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="my_busbookings.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon">
+                <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+
+    <main>
+        <section class="bus-hero">
+            <div class="hero-content">
+                <h1>Online Bus Ticket Booking</h1>
+                <p>Enjoy Hassle-Free Journeys with India's Top Bus Operators.</p>
+            </div>
+
+            <div class="search-card">
+                <div class="service-nav">
+                    <a href="Tbflight.html" class="item"><span>✈️</span> Flights</a>
+                    <a href="TBTrain.html" class="item"><span>🚆</span> Trains</a>
+                    <a href="TBbus.html" class="item active"><span>🚌</span> Bus</a>
+                    <a href="Tbcabs.html" class="item"><span>🚕</span> Cab</a>
+                    <a href="Hotel.html" class="item"><span>🏨</span> Hotel</a>
+                    <a href="vila.html" class="item"><span>⛪</span> Villa</a>
+                </div>
+
+                <form id="busSearchForm">
+                    <div class="search-fields">
+                        <div class="input-group location-group">
+                            <div class="fromf custom-dropdown-container">
+                                <label for="from-station">From</label>
+                                <input type="text" name="from" id="from-station" placeholder="Source City"
+                                    autocomplete="off">
+                                <div class="city-suggestions-list"></div>
+                            </div>
+                            <button type="button" class="swap-btn" title="Swap cities">⇄</button>
+                            <div class="fromf custom-dropdown-container">
+                                <label for="to-station">To</label>
+                                <input type="text" name="to" id="to-station" placeholder="Destination City"
+                                    autocomplete="off">
+                                <div class="city-suggestions-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="input-group details-group">
+                            <div class="Dep">
+                                <label for="date-input">Travel Date</label>
+                                <input type="text" name="date" id="date-input" placeholder="Select Date" readonly>
+
+                                <div class="calendar" id="calendar">
+                                    <div class="header">
+                                        <button type="button" id="prev-month-btn">❮</button>
+                                        <h3 id="month-year"></h3>
+                                        <button type="button" id="next-month-btn">❯</button>
+                                    </div>
+                                    <div class="days">
+                                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                                    </div>
+                                    <div class="dates" id="dates"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="search-button-container">
+                        <button type="button" class="search">Search Buses</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <h2 class="section-title">Book with Top RTCs</h2>
+            <div class="rtc-grid">
+                <div class="rtc-card"><img src="https://s3.rdbuz.com/web/images/homeV2/rtc/MSRTC.svg" alt="MSRTC"></div>
+                <div class="rtc-card"><img src="https://s3.rdbuz.com/web/images/homeV2/rtc/KSRTC.svg" alt="KSRTC"></div>
+                <div class="rtc-card"><img src="https://s3.rdbuz.com/web/images/homeV2/rtc/UPSRTC.svg" alt="UPSRTC">
+                </div>
+                <div class="rtc-card"><img src="https://s3.rdbuz.com/web/images/homeV2/rtc/GSRTC.svg" alt="GSRTC"></div>
+                <div class="rtc-card"><img src="https://s3.rdbuz.com/web/images/homeV2/rtc/RSRTC.svg" alt="RSRTC"></div>
+                <div class="rtc-card"><img src="https://s3.rdbuz.com/web/images/homeV2/rtc/TNSTC.svg" alt="TNSTC"></div>
+            </div>
+        </section>
+        <section class="page-section alternate-bg">
+            <h2 class="section-title">Travel in Ultimate Comfort</h2>
+            <p class="section-subtitle">Choose from our wide range of buses, designed for your comfort and convenience.
+            </p>
+
+            <div class="comfort-bus-grid">
+                <div class="comfort-card">
+                    <img src="buses/volvo.png" alt="Volvo or Scania luxury bus on a highway">
+                    <div class="comfort-details">
+                        <h3>Volvo & Scania Luxury Coaches</h3>
+                        <p>Experience a superior journey with our premium fleet, ensuring a smooth, stable, and
+                            comfortable ride even on long routes.</p>
+                        <div class="amenities-list">
+                            <span><img src="svgs/s.svg" alt="Icon"> Reclining Seats</span>
+                            <span><img src="svgs/legroom.svg" alt="Icon"> Ample Legroom</span>
+                            <span><img src="svgs/enternment.svg" alt="Icon"> Onboard Entertainment</span>
+                            <span><img src="svgs/ppllug.svg" alt="Icon"> Charging Points</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comfort-card">
+                    <img src="buses/sleeperbus.png" alt="Clean and modern sleeper bus interior">
+                    <div class="comfort-details">
+                        <h3>Relax in Our Sleeper Buses</h3>
+                        <p>Perfect for overnight travel, our sleeper buses offer cozy, clean berths so you can rest well
+                            and arrive at your destination refreshed.</p>
+                        <div class="amenities-list">
+                            <span><img src="svgs/blanket.svg" alt="Icon"> Clean Pillows & Blankets</span>
+                            <span><img src="svgs/curatin.svg" alt="Icon"> Privacy Curtains</span>
+                            <span><img src="svgs/light.svg" alt="Icon"> Reading Lights</span>
+                            <span><img src="svgs/moon.svg" alt="Icon"> Perfect for Overnight</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comfort-card">
+                    <img src="buses/EV.png" alt="Sleek electric bus in a city">
+                    <div class="comfort-details">
+                        <h3>Travel Green with EV Buses</h3>
+                        <p>Join the future of travel with our eco-friendly electric buses. Enjoy an ultra-silent,
+                            smooth, and sustainable ride.</p>
+                        <div class="amenities-list">
+                            <span><img src="svgs/leaf.svg" alt="Icon"> Zero Emissions</span>
+                            <span><img src="svgs/volume.svg" alt="Icon"> Ultra-Silent Ride</span>
+                            <span><img src="svgs/buswindow.svg" alt="Icon"> Modern Interiors</span>
+                            <span><img src="svgs/usb.svg" alt="Icon"> USB Charging Ports</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page-section alternate-bg">
+            <h2 class="section-title">Travel with Confidence</h2>
+            <div class="feature-card">
+                <div class="feature-image">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&auto=format&fit=crop"
+                        alt="Bus on a scenic route">
+                </div>
+                <div class="feature-details">
+                    <h2>India's Most Trusted Bus Booking Platform</h2>
+                    <p>Find the best bus routes, compare prices from over 3,000 operators, and enjoy a safe and
+                        comfortable journey every time.</p>
+                    <ul class="feature-highlights">
+                        <li><img src="svgs/seat.svg" alt="Seat Icon">Choose Your Preferred Seat</li>
+                        <li><img src="svgs/track.svg" alt="Bus Tracking Icon">Live Bus Tracking on the Go</li>
+                        <li><img src="svgs/operator.svg" alt="Operator Icon">3000+ Trusted Bus Operators</li>
+                        <li><img src="svgs/psheild.svg" alt="Payment Shield Icon">Secure Online Payments</li>
+                    </ul>
+                    <button class="feature-btn">Explore Routes</button>
+                </div>
+            </div>
+        </section>
+        <section class="page-section alternate-bg">
+            <h2 class="section-title">Explore Our Exclusive Travel Packages</h2>
+            <div class="package-grid">
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1629631693121-561b3f55be55?w=600&auto=format&fit=crop"
+                        alt="Spiritual journey concept">
+                    <div class="package-details">
+                        <h3>Bharat Gaurav: Ramayan Yatra</h3>
+                        <p>Embark on a spiritual journey to the sacred places associated with Lord Rama, including
+                            Ayodhya, Varanasi, and Prayagraj.</p>
+                        <div class="package-info">
+                            <span><strong>Duration:</strong> 7 Days / 6 Nights</span>
+                            <span><strong>Price:</strong> Starting from ₹15,999</span>
+                        </div>
+                        <button class="feature-btn">View Package</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1605723517503-3cadb5818a0c?w=600&auto=format&fit=crop"
+                        alt="Himalayan temple">
+                    <div class="package-details">
+                        <h3>Char Dham Yatra by Bus</h3>
+                        <p>A holy pilgrimage to the four sacred sites of Yamunotri, Gangotri, Kedarnath, and Badrinath
+                            nestled in the Himalayas.</p>
+                        <div class="package-info">
+                            <span><strong>Duration:</strong> 12 Days / 11 Nights</span>
+                            <span><strong>Price:</strong> Starting from ₹24,499</span>
+                        </div>
+                        <button class="feature-btn">View Package</button>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&auto=format&fit=crop"
+                        alt="The Taj Mahal">
+                    <div class="package-details">
+                        <h3>Golden Triangle Tour</h3>
+                        <p>Experience the classic Indian tour covering the vibrant cities of Delhi, Agra, and Jaipur.
+                            Witness history, culture, and architectural marvels.</p>
+                        <div class="package-info">
+                            <span><strong>Duration:</strong> 5 Days / 4 Nights</span>
+                            <span><strong>Price:</strong> Starting from ₹12,999</span>
+                        </div>
+                        <button class="feature-btn">View Package</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <h2 class="section-title">Why Choose TravelBuddy?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <img src="svgs/safe.svg" alt="Safety Icon">
+                    <h3>Safety+ Certified</h3>
+                    <p>We partner with operators who follow strict safety and hygiene protocols for a worry-free
+                        journey.</p>
+                </div>
+                <div class="benefit-item">
+                    <img src="svgs/price.svg" alt="Price Icon">
+                    <h3>Best Price Guarantee</h3>
+                    <p>We offer competitive fares and exclusive deals you won't find anywhere else.</p>
+                </div>
+                <div class="benefit-item">
+                    <img src="svgs/support.svg" alt="Support Icon">
+                    <h3>24/7 Customer Support</h3>
+                    <p>Our dedicated team is here to help you around the clock with any queries or issues.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section alternate-bg">
+            <h2 class="section-title">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">How do I cancel my bus ticket?</button>
+                    <div class="faq-answer">
+                        <p>You can cancel your ticket through the 'My Bookings' section on our website. Cancellation
+                            charges depend on the bus operator's policy and the time of cancellation. Please review the
+                            cancellation policy before confirming.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Do I need to print my ticket to board the bus?</button>
+                    <div class="faq-answer">
+                        <p>Most operators accept the M-Ticket (SMS or email confirmation) on your phone. However, some
+                            state-run RTCs may require a printed copy. This will be mentioned on your ticket
+                            confirmation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">What is a 'Safety+' certified bus?</button>
+                    <div class="faq-answer">
+                        <p>Safety+ is our certification for buses that adhere to the highest safety standards, including
+                            regular sanitization, mandatory masks for staff and passengers, and availability of hand
+                            sanitizers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col about-col">
+                <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo">
+                <p>Your one-stop travel partner for flights, trains, hotels and more. Plan your perfect trip with
+                    TravelBuddy today.</p>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><img src="svgs/facebook.svg" alt="Facebook"></a>
+                    <a href="#" title="Instagram"><img src="svgs/insta.svg" alt="Instagram"></a>
+                    <a href="#" title="X/Twitter"><img src="svgs/x.svg" alt="X"></a>
+                    <a href="#" title="YouTube"><img src="svgs/youtube.svg" alt="YouTube"></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="Tbflight.html">Flights</a></li>
+                    <li><a href="TBTrain.html">Trains</a></li>
+                    <li><a href="Hotel.html">Hotels</a></li>
+                    <li><a href="Tbcabs.html">Cabs</a></li>
+                    <li><a href="TBbus.html">Bus</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>📞 1800-111-321</p>
+                <p>✉️ support@travelbuddy.com</p>
+                <p>📍 Mumbai, Maharashtra, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 TravelBuddy. All Rights Reserved. Designed by AVDEV.</p>
+        </div>
+    </footer>
+    <script src="Tbbus.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseauth.js"></script>
+</body>
+
+</html>

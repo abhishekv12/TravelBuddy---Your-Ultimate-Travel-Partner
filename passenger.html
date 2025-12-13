@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Details - TravelBuddy</title>
+    <link rel="stylesheet" href="passenger.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="page-header">
+        <a href="travel.html">
+            <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo">
+        </a>
+    </header>
+
+    <div class="page-container">
+        <main class="content-column">
+            
+            <div id="train-summary" class="card train-summary-card">
+                </div>
+
+            <div class="card">
+                <h2>Passenger Details</h2>
+                <div class="info-banner">
+                    <p><b>Note:</b> Please enter the full name as it appears on a government-issued ID, which will be required during the journey.</p>
+                </div>
+                <div class="p-list">
+                    </div>
+                <div class="add-passenger-controls">
+                    <button id="addPassenger" class="add-passenger-btn">+ ADD PASSENGER</button>
+                    <p class="info-text">*Children under 5 travel free if no separate berth is booked.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Contact Details</h2>
+                <p class="subtitle">Your ticket details will be sent to this mobile number and email address.</p>
+                <div class="contact-form">
+                    <div class="input-group">
+                        <label for="mobile">Mobile Number*</label>
+                        <div class="phone-input">
+                            <span>+91</span>
+                            <input class="no" type="tel" id="mobile" name="number" placeholder="Enter 10-digit number" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address*</label>
+                        <input class="email" type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="back-btn" onclick="history.back()">Go Back</button>
+                <button class="continue-btn" id="continueBtn">Continue to Payment</button>
+            </div>
+        </main>
+
+        <aside class="sidebar-column">
+            <div class="fare-summary-card card">
+                <h3>Fare Summary</h3>
+                <div class="fare-details">
+                    <div class="fare-row">
+                        <span>Base Fare</span>
+                        <span class="fare-amount" id="ticketFare">₹ 0.00</span>
+                    </div>
+                    <div class="fare-row total">
+                        <span>Total Amount</span>
+                        <span class="fare-amount" id="totalFare">₹ 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="passenger.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #003366;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.section h3 {
+    color: #00529b;
+    margin-bottom: 10px;
+    border-left: 4px solid #00529b;
+    padding-left: 10px;
+}
+
+.section p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+#passengerList {
+    padding-left: 20px;
+}
+
+#passengerList li {
+    margin-bottom: 6px;
+    list-style: none;
+}
+
+.btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+button {
+    background-color: #0078d7;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #005fa3;
+}
+.error-message {
+    margin-top: 2px;
+    color: red;
+    font-size: 13px;
+    display: block;
+}

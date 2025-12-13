@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - TravelBuddy</title>
+    <link rel="stylesheet" href="my_bookings.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="navbar">
+                <div class="left">
+                    <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="">
+                </div>
+                <div class="right">
+                    <ul>
+                        <li id="userstatus"><a href="Tblogin.html">Login/Register</a></li>
+                        <li><a href="TBTrain.html">Home</a></li>
+                        <li>Contact</li>
+                        <li>About Us</li>
+                        <li><img width="25" src="svgs/circleuser.svg" alt=""></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dropdown-menu" id="userDropdown" style="display:none;">
+                <div id="userName">User Name</div>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dropdown -->
+
+
+    <main class="container">
+        <h1>My Bookings</h1>
+        <div class="tabs">
+            <button class="tab-link active" onclick="openTab(event, 'upcoming')">UPCOMING</button>
+            <button class="tab-link" onclick="openTab(event, 'past')">PAST JOURNEYS</button>
+            <button class="tab-link" onclick="openTab(event, 'all')">ALL JOURNEYS</button>
+        </div>
+
+        <div id="upcoming" class="tab-content" style="display: block;">
+            <!-- Upcoming bookings will be loaded here -->
+        </div>
+
+        <div id="past" class="tab-content">
+            <!-- Past bookings will be loaded here -->
+        </div>
+
+        <div id="all" class="tab-content">
+            <!-- All bookings will be loaded here -->
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="my_bookings.js"></script>
+    <script src="Tblogin.js" type="module"></script>
+    <script src="bpinfo.css"></script>
+    <script src="success.html"></script>
+</body>
+
+</html>

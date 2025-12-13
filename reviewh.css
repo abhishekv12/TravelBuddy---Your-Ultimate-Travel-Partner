@@ -1,0 +1,125 @@
+/* 📄 reviewh.css */
+body {
+    background-color: #f4f7f9;
+}
+
+.review-page-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.review-page-container h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.review-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Card base style */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    margin-bottom: 2rem;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Booking Summary Card */
+.booking-summary p {
+    margin: 0.5rem 0;
+    color: #555;
+}
+.booking-summary hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 1rem 0;
+}
+.booking-summary .dates {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Guest Details Form */
+.guest-details .form-group {
+    margin-bottom: 1.25rem;
+}
+.guest-details label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+.guest-details input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.guest-details input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+/* Price Summary Sidebar */
+.review-sidebar .card {
+    position: sticky;
+    top: 2rem;
+}
+.price-summary .price-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+.price-summary .total {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.price-summary hr {
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+.payment-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+.payment-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .review-layout {
+        grid-template-columns: 1fr;
+    }
+    .review-sidebar .card {
+        position: static;
+    }
+}

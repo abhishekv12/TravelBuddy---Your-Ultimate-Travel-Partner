@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Details - TravelBuddy</title>
+    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="bpinfo.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="my_busbookings.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="payment-container">
+        <div class="details-section">
+            <h2>Enter Traveller Information</h2>
+            <div id="passenger-forms-container">
+            </div>
+
+            <fieldset class="contact-details">
+                <legend>Contact Details</legend>
+                <p>Your e-ticket and booking updates will be sent here.</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="10-digit number" required>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <aside class="summary-section">
+            <h3>Trip Summary</h3>
+            <div class="trip-info">
+                <p><strong id="summary-operator">Bus Operator</strong> (<span id="summary-bus-type">Bus Type</span>)</p>
+                <p class="route"><strong id="summary-route">From → To</strong></p>
+                <p id="summary-date">Date</p>
+                <hr>
+                <div class="summary-item">
+                    <span>Boarding:</span>
+                    <strong id="summary-boarding"></strong>
+                </div>
+                <div class="summary-item">
+                    <span>Dropping:</span>
+                    <strong id="summary-dropping"></strong>
+                </div>
+            </div>
+            <hr>
+            <div class="fare-details">
+                <div class="summary-item">
+                    <span>Selected Seats (<span id="seat-count">0</span>):</span>
+                    <strong id="summary-seats"></strong>
+                </div>
+                <div class="total-amount">
+                    <span>Total Amount</span>
+                    <strong>₹ <span id="summary-total-amount">0</span></strong>
+                </div>
+            </div>
+            <button id="pay-btn" class="pay-button">Confirm and Pay</button>
+        </aside>
+    </main>
+
+    <script type="module" src="bpinfo.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseauth.js"></script>
+</body>
+
+</html>

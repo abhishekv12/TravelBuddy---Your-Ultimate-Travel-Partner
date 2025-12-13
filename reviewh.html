@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Your Booking - TravelBuddy</title>
+    <link rel="stylesheet" href="vila.css">
+    <link rel="stylesheet" href="reviewh.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="review-page-container">
+        <h1>Review Your Booking</h1>
+        <div class="review-layout">
+            <div class="review-main">
+                <div class="card booking-summary">
+                    <h2 id="property-name-review">Loading Property...</h2>
+                    <p><strong>Room:</strong> <span id="room-name-review">Loading room...</span></p>
+                    <p><strong>Guests:</strong> <span id="guests-review">...</span></p>
+                    <hr>
+                    <div class="dates">
+                        <p><strong>Check-in:</strong> <span id="check-in-review">Loading...</span></p>
+                        <p><strong>Check-out:</strong> <span id="check-out-review">Loading...</span></p>
+                    </div>
+                </div>
+
+                <div class="card guest-details">
+                    <h2>Guest Details</h2>
+                    <form id="guest-form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your mobile number" required>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <aside class="review-sidebar">
+                <div class="card price-summary">
+                    <h2>Price Summary</h2>
+                    <div class="price-line">
+                        <span>Room Charges (1 night)</span>
+                        <span id="price-base">₹...</span>
+                    </div>
+                    <div class="price-line">
+                        <span>Taxes & Fees</span>
+                        <span id="price-taxes">₹...</span>
+                    </div>
+                    <hr>
+                    <div class="price-line total">
+                        <span>Total Amount</span>
+                        <span id="price-total">₹...</span>
+                    </div>
+                    <button id="payment-btn" class="payment-btn">Proceed to Payment</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 TravelBuddy. All rights reserved.</p>
+    </footer>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="reviewh.js"></script>
+</body>
+
+</html>

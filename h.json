@@ -1,0 +1,27 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
+
+driver = webdriver.Chrome()
+try:
+    driver.get("https://www.wikipedia.org/")
+
+    search_box = driver.find_element(By.ID, "searchInput")
+    search_box.send_keys("Software testing")
+    search_box.send_keys(Keys.RETURN)
+    time.sleep(3)
+
+    expected_title = "Software testing - Wikipedia"  # Corrected title
+    actual_title = driver.title
+    print(f"Actual Page Title: {actual_title}")
+    if expected_title == actual_title:
+        print("Title Verification PASSED!")
+    else:
+        print("Title Verification FAILED!")
+        heading = driver.find_element(By.ID, "firstHeading").text
+        print(f"Article Heading: {heading}")
+
+finally:
+    time.sleep(5)
+    driver.quit()

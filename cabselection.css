@@ -1,0 +1,294 @@
+/* Styling for the Cab Booking Results Page */
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-color: #333;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+.results-page {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Trip Summary Bar */
+.trip-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.trip-summary .route-info h2 {
+    margin: 0;
+    font-size: 1.5em;
+    color: var(--text-color);
+}
+
+.trip-summary .route-info p {
+    margin: 5px 0 0;
+    color: #6c757d;
+}
+
+.modify-search-btn {
+    background-color: var(--warning-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.modify-search-btn:hover {
+    background-color: #e0a800;
+}
+
+/* Main Content Layout */
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Filters Sidebar */
+.filters {
+    flex: 0 0 250px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filters h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group h4 {
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.price-slider {
+    width: 100%;
+}
+.price-range-display{
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.apply-filters-btn {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.apply-filters-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Cab List */
+.cab-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cab-card {
+    display: flex;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--border-color);
+    position: relative; /* For the recommended badge */
+}
+
+.cab-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cab-card.recommended {
+    border: 2px solid var(--success-color);
+}
+
+.recommend-badge {
+    position: absolute;
+    top: -1px;
+    right: 15px;
+    background-color: var(--success-color);
+    color: white;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 0 0 5px 5px;
+}
+
+
+.cab-image {
+    flex: 0 0 200px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.cab-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+.cab-details {
+    padding: 20px;
+    flex: 1;
+}
+
+.cab-details h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.3em;
+}
+
+.cab-details .models {
+    font-style: italic;
+    color: #6c757d;
+    margin: 0 0 15px 0;
+}
+
+.cab-details .specs {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    color: #495057;
+}
+
+.specs span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.specs img {
+    width: 16px;
+    height: 16px;
+}
+
+.cab-details .inclusions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9em;
+    color: #333;
+}
+
+.inclusions li {
+    margin-bottom: 4px;
+}
+
+.cab-pricing {
+    flex: 0 0 200px;
+    border-left: 1px solid var(--border-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cab-pricing h3 {
+    margin: 0;
+    font-size: 2em;
+    color: var(--success-color);
+}
+
+.cab-pricing p {
+    margin: 5px 0 15px 0;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.select-cab-btn {
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.select-cab-btn:hover {
+    background-color: #218838;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .content-wrapper {
+        flex-direction: column;
+    }
+    .filters {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .cab-card {
+        flex-direction: column;
+    }
+    .cab-pricing {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+    .cab-image {
+        flex-basis: 150px; /* fixed height for image on mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .trip-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

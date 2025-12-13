@@ -1,0 +1,103 @@
+<!-- freview.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Your Booking</title>
+    <link rel="stylesheet" href="freview.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Review Your Flight Booking</h1>
+    </div>
+    <div class="review-container">
+        <div class="left-panel">
+            <div class="review-section">
+                <h2>Flight Itinerary</h2>
+                <div class="itinerary-card">
+                    <div class="flight-header">
+                        <img id="reviewAirlineLogo" src="" alt="Airline Logo" width="40">
+                        <div>
+                            <span id="reviewAirline" class="airline-name"></span>
+                            <span id="reviewFlightNo" class="flight-number"></span>
+                        </div>
+                    </div>
+                    <div class="flight-details">
+                        <div class="location-point">
+                            <span id="reviewDepTime" class="time"></span>
+                            <span id="reviewDepCity" class="city"></span>
+                            <span id="reviewDepAirport" class="airport"></span>
+                        </div>
+                        <div class="flight-path">
+                            <span id="reviewDuration" class="duration"></span>
+                            <div class="line"></div>
+                            <span class="stops">Non-Stop</span>
+                        </div>
+                        <div class="location-point">
+                            <span id="reviewArrTime" class="time"></span>
+                            <span id="reviewArrCity" class="city"></span>
+                            <span id="reviewArrAirport" class="airport"></span>
+                        </div>
+                    </div>
+                    <div class="flight-footer">
+                        <span>Date: <b id="reviewDate"></b></span>
+                        <span>Class: <b id="reviewClass">Economy</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h2>Traveller Information</h2>
+                <div class="traveller-card">
+                    <p><strong>Name:</strong> <span id="travellerName"></span></p>
+                    <p><strong>Email:</strong> <span id="travellerEmail"></span></p>
+                    <p><strong>Mobile:</strong> <span id="travellerMobile"></span></p>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <h2>Your Selections</h2>
+                <div class="addons-card">
+                    <p><strong>Seat:</strong> <span id="selectedSeat">Not Selected</span></p>
+                    <p><strong>Meal:</strong> <span id="selectedMeal">Not Selected</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="fare-card">
+                <h2>Fare Summary</h2>
+                <div class="fare-row">
+                    <span>Base Fare</span>
+                    <span id="summaryBaseFare">₹ 0</span>
+                </div>
+                <div class="fare-row">
+                    <span>Taxes and Surcharges</span>
+                    <span id="summaryTaxes">₹ 0</span>
+                </div>
+                <div class="fare-row hidden" id="summarySeatPriceRow">
+                    <span>Seat Selection</span>
+                    <span id="summarySeatPrice">₹ 0</span>
+                </div>
+                <div class="fare-row hidden" id="summaryMealPriceRow">
+                    <span>Meal Selection</span>
+                    <span id="summaryMealPrice">₹ 0</span>
+                </div>
+                <hr>
+                <div class="fare-row total">
+                    <span>Total Amount</span>
+                    <span id="summaryTotalFare">₹ 0</span>
+                </div>
+                <button id="paymentBtn" class="payment-btn">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="freview.js"></script>
+</body>
+
+</html>

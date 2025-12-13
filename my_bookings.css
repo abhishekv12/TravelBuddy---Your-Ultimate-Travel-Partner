@@ -1,0 +1,407 @@
+/* --- 1. GLOBAL STYLES & VARIABLES --- */
+:root {
+    --primary-color: #0062E6;
+    --secondary-color: #0A2540;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --bg-light: #FFFFFF;
+    --bg-page: #F4F7F9;
+    --border-color: #DEE2E6;
+    --font-family: 'Poppins', sans-serif, Arial; /* Added Poppins as primary */
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    --status-upcoming-bg: #E6F7FF;
+    --status-upcoming-text: #00529B;
+    --status-past-bg: #F8F9FA;
+    --status-past-text: #6C757D;
+}
+
+body {
+    background-color: var(--bg-page);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* --- 2. HEADER & NAVBAR (Consistent Site-wide Design) --- */
+.main-header {
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+}
+
+.navbar-content {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0.5rem 1rem;
+}
+
+.logo { 
+    height: 50px; 
+}
+
+.right { 
+    display: flex; 
+    align-items: center; 
+    gap: 1.5rem; 
+}
+
+.right ul { 
+    list-style: none; 
+    display: flex; 
+    align-items: center; 
+    gap: 1.5rem; 
+    margin: 0; 
+}
+
+.right a { 
+    text-decoration: none; 
+    color: var(--text-dark); 
+    font-weight: 500; 
+    transition: color 0.2s; 
+}
+
+.right a:hover { 
+    color: var(--primary-color); 
+}
+/* --- Add these styles to your my_bookings.css file --- */
+
+/* STYLES FOR LOGIN BUTTON & USER PROFILE */
+#user-auth-section .btn-auth {
+    background-color: var(--primary-color);
+    color: white !important; /* Use important to override other link styles */
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: none;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#user-auth-section .btn-auth:hover {
+    background-color: #0056b3;
+    color: white !important;
+}
+
+#user-auth-section .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+#user-auth-section #user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+#user-auth-section #user-name-display {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+#user-auth-section .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--box-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#user-auth-section .dropdown-content a {
+    padding: 12px 16px;
+    display: block;
+    color: var(--text-dark); /* Ensure dropdown links have the correct color */
+}
+/* --- 3. MAIN CONTENT CONTAINER --- */
+.bookings-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.bookings-container h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+/* --- 4. TABS --- */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    position: relative;
+    top: 2px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-content p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    text-align: center;
+    padding: 2rem;
+}
+
+/* --- 5. BOOKING CARD --- */
+.booking-card {
+    background: var(--bg-light);
+    border-radius: 12px;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F8F9FA;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pnr-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pnr-section span {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.download-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.download-btn img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.download-btn:hover img {
+    opacity: 1;
+}
+
+.journey-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
+.station-info {
+    flex: 1;
+}
+
+.station-info .time {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.station-info .station-name {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.duration-info {
+    text-align: center;
+    color: var(--text-light);
+    margin: 0 1rem;
+}
+
+.duration-info span {
+    font-family: monospace;
+    font-size: 1.2rem;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F8F9FA;
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.passenger-name {
+    color: var(--text-dark);
+}
+
+.status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-weight: 600;
+    color: rgb(236, 13, 13);
+}
+
+.status.booked {
+    background-color: var(--status-upcoming-bg);
+    color: var(--status-upcoming-text);
+}
+
+.status.past {
+    background-color: var(--status-past-bg);
+    color: var(--status-past-text);
+}
+
+/* --- 6. RESPONSIVE DESIGN --- */
+@media (max-width: 600px) {
+    .bookings-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .journey-details {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .station-info, 
+    .station-info:last-of-type {
+        width: 100%;
+        text-align: left !important;
+    }
+
+    .duration-info {
+        align-self: center;
+        padding: 0.5rem 0;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.btn-google-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.btn-google-login:hover {
+    background-color: #357ae8;
+}
+
+.btn-google-login img {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.modal-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 1rem;
+}
+

@@ -1,0 +1,19 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Style for the main image in the gallery */
+#image-gallery > div:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Simple transition for image hover */
+.gallery-img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}

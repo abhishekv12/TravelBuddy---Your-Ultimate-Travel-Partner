@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <title>All-in-One Travel Platform Icon</title>
+    <!-- The shield shape represents security and a unified platform -->
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <!-- A stylized airplane icon representing flights -->
+    <path d="M9 10.5l3-3 3 3"></path>
+    <path d="M12 7.5v6"></path>
+    <!-- A simple building shape representing hotels and accommodation -->
+    <path d="M15.5 16H8.5v-3a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v3z"></path>
+</svg>

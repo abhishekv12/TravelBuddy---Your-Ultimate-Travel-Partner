@@ -1,0 +1,132 @@
+:root {
+    --primary-color: #007BFF;
+    --text-dark: #333;
+    --border-color: #e0e0e0;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    color: var(--text-dark);
+}
+
+.booking-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+    display: flex;
+    overflow: hidden;
+}
+
+.booking-card img {
+    width: 200px;
+    object-fit: cover;
+}
+
+.booking-details {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.booking-details h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.booking-details p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.booking-footer {
+    border-top: 1px solid var(--border-color);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.loading-text {
+    text-align: center;
+    padding: 40px;
+}
+
+/* --- Add these styles to myhotelbookings.css --- */
+
+.booking-card {
+    display: flex;
+    /* This ensures the actions column doesn't shrink */
+    align-items: stretch; 
+}
+
+.booking-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status.upcoming {
+    background-color: #e7f1ff;
+    color: var(--primary-color);
+}
+
+.status.completed {
+    background-color: #f0f0f0;
+    color: #6c757d;
+}
+
+.booking-footer {
+    margin-top: auto; /* Pushes the footer to the bottom */
+}
+
+.booking-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.5rem;
+    border-left: 1px solid var(--border-color);
+}
+
+.cancel-btn {
+    background-color: #fff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cancel-btn:hover {
+    background-color: #dc3545;
+    color: #fff;
+}

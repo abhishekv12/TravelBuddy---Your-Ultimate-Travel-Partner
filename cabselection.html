@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select a Cab - TravelBuddy</title>
+    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="Tbbus.css">
+    <link rel="stylesheet" href="Tbcabs.css">
+    <link rel="stylesheet" href="TBtrain.css">
+    <link rel="stylesheet" href="cabselection.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="my_flights.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="results-page">
+        <section class="trip-summary">
+            <div class="route-info">
+                <h2>Mumbai → Pune</h2>
+                <p>Pickup: Tue, 24 Sep, 10:30 AM | One Way</p>
+            </div>
+            <button class="modify-search-btn">Modify Search</button>
+        </section>
+
+        <div class="content-wrapper">
+            <aside class="filters">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <h4>Car Type</h4>
+                    <label><input type="checkbox" name="car-type"> Hatchback</label>
+                    <label><input type="checkbox" name="car-type"> Sedan</label>
+                    <label><input type="checkbox" name="car-type"> SUV</label>
+                    <label><input type="checkbox" name="car-type"> Luxury</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Capacity</h4>
+                    <label><input type="checkbox" name="capacity"> 4 Seater</label>
+                    <label><input type="checkbox" name="capacity"> 6 Seater</label>
+                    <label><input type="checkbox" name="capacity"> 7 Seater</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <input type="range" min="1500" max="8000" value="4000" class="price-slider">
+                    <div class="price-range-display">
+                        <span>₹1500</span>
+                        <span>₹8000</span>
+                    </div>
+                </div>
+                <button class="apply-filters-btn">Apply Filters</button>
+            </aside>
+
+            <section class="cab-list" id="cab-list"></section>
+        </div>
+    </main>
+
+
+    <script src="travel.js"></script>
+    <script type="module" src="Tblogin.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseauth.js"></script>
+    <script src="cabselection.js"></script>
+</body>
+
+</html>

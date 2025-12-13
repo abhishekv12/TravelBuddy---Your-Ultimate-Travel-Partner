@@ -1,0 +1,211 @@
+/* General styling for the booking page */
+body {
+    background-color: #f4f4f4;
+}
+
+.booking-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Search Summary Bar */
+.search-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+#route-title {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+#travel-date {
+    margin: 5px 0 0;
+    color: #555;
+    font-size: 1rem;
+}
+
+.modify-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.modify-btn:hover {
+    background-color: #d35400;
+}
+
+/* Main Layout: Filters + Listings */
+.results-layout {
+    display: flex;
+    gap: 20px;
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+    flex: 0 0 250px; /* Do not grow, do not shrink, base width 250px */
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+.filters-sidebar h3, .filters-sidebar h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.filter-group, .sort-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label, .sort-group label {
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+/* Bus Listings Section */
+.bus-listings {
+    flex: 1; /* Grow to take remaining space */
+}
+
+.placeholder {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #777;
+    margin-top: 50px;
+}
+
+/* Individual Bus Card */
+.bus-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    align-items: center;
+}
+
+.bus-card > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.bus-card .operator-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.bus-card .bus-type {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.bus-card .time {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.bus-card .duration {
+    text-align: center;
+    color: #555;
+}
+
+.bus-card .rating {
+    background-color: #27ae60;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+    width: fit-content;
+}
+
+.bus-card .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #c0392b;
+    text-align: right;
+}
+
+.bus-card .seats-available {
+    font-size: 0.9rem;
+    color: #e67e22;
+    text-align: right;
+}
+
+.bus-card .select-seats-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    grid-column: 5 / 6; /* Make button span in its column */
+    align-self: end;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .bus-card {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .bus-card .price-section {
+        grid-column: 1 / 2;
+        text-align: left;
+    }
+    .bus-card .price, .bus-card .seats-available {
+        text-align: left;
+    }
+    .bus-card .select-seats-btn {
+        grid-column: 2 / 4;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .results-layout {
+        flex-direction: column;
+    }
+    .filters-sidebar {
+        flex-basis: auto;
+    }
+    .bus-card {
+        grid-template-columns: 1fr 1fr;
+        text-align: center;
+    }
+    .bus-card > div {
+       align-items: center;
+    }
+    .bus-card .price-section, .bus-card .select-seats-btn {
+        grid-column: 1 / 3;
+        text-align: center;
+    }
+    .bus-card .price, .bus-card .seats-available {
+        text-align: center;
+    }
+}
+
+.copyyright{
+    text-align: center;
+}

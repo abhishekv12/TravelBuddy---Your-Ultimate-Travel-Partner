@@ -1,0 +1,300 @@
+/* style2.css */
+:root {
+    --primary-color: #0062E6;
+    --secondary-color: #00A2FF;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --bg-light: #FFFFFF;
+    --bg-page: #F4F7F9;
+    --border-color: #DEE2E6;
+    --success-color: #28a745;
+    --font-family: 'Roboto', sans-serif;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+}
+
+/* Header */
+.page-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+#route-info {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Main Layout */
+.main-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 2rem auto;
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+    flex: 0 0 250px; /* Do not grow, do not shrink, base width 250px */
+    background-color: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    height: fit-content;
+}
+
+.filters-sidebar h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.filter-option input[type="checkbox"] {
+    margin-right: 0.5rem;
+    accent-color: var(--primary-color);
+}
+
+.filter-option label {
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Results Container */
+.results-container {
+    flex-grow: 1;
+}
+
+#no-matches {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    padding: 3rem;
+    background: var(--bg-light);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+}
+
+/* New Train Card Style */
+.train-card {
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+.train-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #f8f9fa;
+}
+
+.train-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.train-name span {
+    font-weight: 400;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.runs-on { font-size: 0.8rem; color: var(--text-light); }
+.day-active { color: var(--success-color); font-weight: bold; }
+
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.departure, .arrival { text-align: center; }
+.departure p, .arrival p { margin: 0; }
+.time { font-size: 1.25rem; font-weight: 700; }
+.station, .date { font-size: 0.9rem; color: var(--text-light); }
+
+.journey-duration {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+.duration-line {
+    width: 100px;
+    height: 1px;
+    background: var(--border-color);
+    margin: 0.25rem auto;
+}
+
+.card-classes {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.class-box {
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+}
+.class-box:hover {
+    border-color: var(--primary-color);
+    background-color: #e9f2ff;
+}
+.class-box.selected {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+.class-box.selected .availability { color: #fff; }
+
+.class-type { font-weight: bold; }
+.price { margin-top: 0.25rem; font-size: 1.1rem; }
+.availability { font-size: 0.75rem; color: var(--success-color); text-transform: uppercase; }
+
+.card-booking {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+}
+.book-now-btn {
+    background-color: #ffc107;
+    color: var(--text-dark);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+.book-now-btn.enabled {
+    opacity: 1;
+    pointer-events: auto;
+}
+.book-now-btn:hover.enabled {
+    background-color: #ffca2c;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-container { flex-direction: column; }
+    .filters-sidebar { flex: 0 0 auto; }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.btn-google-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.btn-google-login:hover {
+    background-color: #357ae8;
+}
+
+.btn-google-login img {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.modal-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 1rem;
+}

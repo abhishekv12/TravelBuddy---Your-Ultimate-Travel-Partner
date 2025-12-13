@@ -1,0 +1,840 @@
+/* --- 1. GLOBAL STYLES & VARIABLES --- */
+:root {
+    --primary-color: #FF6700;
+    --secondary-color: #0A2463;
+    --text-dark: #1A1A1A;
+    --text-light: #555;
+    --bg-light: #FFFFFF;
+    --bg-page: #F8F9FA;
+    --border-color: #DEE2E6;
+    --font-family: 'Roboto', sans-serif;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-page);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: var(--secondary-color);
+}
+
+/* --- 2. HEADER & NAVIGATION --- */
+.main-header {
+  background: var(--bg-light);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  height: 70px;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between; /* logo left, others right */
+  align-items: center;
+  height: 100%;
+  padding: 0 2rem;
+}
+
+.logo {
+  height: 50px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.btn-auth {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn-auth:hover {
+  background: #e65c00;
+}
+
+/* Hamburger */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger-menu span {
+  width: 25px;
+  height: 3px;
+  background: var(--text-dark);
+  border-radius: 2px;
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  display: none;
+  background: var(--bg-light);
+  padding: 1rem;
+}
+
+.mobile-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mobile-nav li {
+  margin: 1rem 0;
+}
+
+.mobile-nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links,
+  #user-auth-section {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  .mobile-nav.active {
+    display: block;
+  }
+}
+
+
+/* --- 3. HERO SECTION --- */
+/* --- 1. GLOBAL STYLES & VARIABLES --- */
+:root {
+    --primary-color: #FF6700;
+    --secondary-color: #0A2463;
+    --text-dark: #1A1A1A;
+    --text-light: #555;
+    --bg-light: #FFFFFF;
+    --bg-page: #F8F9FA;
+    --border-color: #DEE2E6;
+    --font-family: 'Roboto', sans-serif;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-page);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ... Your other global styles like header, footer etc. can remain here ... */
+
+
+/* --- 3. HERO SECTION --- */
+.hero-section {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('img/herosec.png') no-repeat center center/cover;
+    padding: 0 1rem;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 36, 99, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    color: white;
+    width: 100%;
+    max-width: 950px;
+    /* Controls the max width of the content */
+}
+
+.hero-text-content {
+    margin-bottom: 2rem;
+}
+
+.typewriter-container {
+    font-size: 2.7rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    min-height: 1.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;    
+    line-height: 1.3;    
+}
+#typewriter-text {
+    color: #FFD700;
+    border-right: 3px solid #FFD700;
+    padding-right: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    /* This adds a space equivalent to half a character's width */
+    margin-left: 0.5ch; 
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    /* Center the subtitle */
+}
+
+/* --- 4. NEW BOOKING WIDGET --- */
+.booking-widget {
+    background: var(--bg-light);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+    /* Space between text and widget */
+}
+
+.widget-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+    border-radius: 12px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+}
+
+.widget-item:hover {
+    background-color: #f0f3f5;
+    transform: translateY(-4px);
+    color: var(--primary-color);
+}
+
+.widget-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(255, 103, 0, 0.4);
+}
+
+.widget-item img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    margin-bottom: 0.25rem;
+    transition: filter 0.2s;
+}
+
+/* Make icon white when its tab is active */
+.widget-item.active img {
+    filter: brightness(0) invert(1);
+}
+
+
+/* --- Responsive Styles --- */
+@media (max-width: 768px) {
+    .typewriter-container {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .booking-widget {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero-section {
+        height: auto;
+        padding: 4rem 1rem;
+    }
+
+    .typewriter-container {
+        font-size: 2rem;
+        flex-direction: column;
+        /* Stack text on mobile */
+        min-height: 2.4em;
+        /* Adjust min-height for stacked layout */
+    }
+
+    .booking-widget {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .widget-item {
+        font-size: 0.9rem;
+    }
+}
+
+/* --- 4. BOOKING WIDGET --- */
+.booking-widget {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.booking-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.tab-item:hover,
+.tab-item.active {
+    background-color: var(--primary-color);
+}
+
+.tab-item img {
+    width: 20px;
+    height: 20px;
+    filter: invert(1);
+}
+
+.booking-form-placeholder {
+    color: #eee;
+    font-size: 1.1rem;
+    padding: 2rem 0;
+}
+
+/* --- 5. WHY-US SECTION --- */
+.why-us-section {
+    padding: 4rem 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-item img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 1rem;
+}
+
+.feature-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.feature-item p {
+    color: var(--text-light);
+}
+
+/* --- 6. DESTINATIONS SECTION --- */
+.destinations-section {
+    padding: 4rem 0;
+    background-color: #EDF2F7;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.destination-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 350px;
+    transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: scale(1.05);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.destination-card .label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* --- 7. OFFERS SECTION --- */
+.offers-section {
+    padding: 4rem 0;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.offer-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.offer-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.offer-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.offer-details {
+    padding: 1.5rem;
+}
+
+.offer-details h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.offer-details p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.offer-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.offer-button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.offer-button:hover {
+    background-color: #081E56;
+}
+
+/* --- 8. FOOTER --- */
+.main-footer {
+    background-color: var(--secondary-color);
+    color: #A0AEC0;
+    padding: 4rem 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+}
+
+.footer-about .logo {
+    height: 50px;
+    margin-bottom: 1rem;
+}
+
+.footer-links h3,
+.footer-social h3 {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #A0AEC0;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons img {
+    width: 24px;
+    height: 24px;
+    filter: grayscale(1) brightness(2);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.social-icons a:hover img {
+    opacity: 1;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid #2D3748;
+    font-size: 0.9rem;
+}
+
+/* --- 9. MODAL & RESPONSIVE --- */
+/* Your existing modal styles should work fine, no changes needed */
+/* ... */
+
+@media (max-width: 992px) {
+
+    .nav-links,
+    #user-auth-section {
+        display: none;
+    }
+
+    .hamburger-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .hamburger-menu span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background-color: var(--text-dark);
+        border-radius: 3px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .mobile-nav {
+        display: none;
+        background-color: white;
+        padding: 1rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .mobile-nav.active {
+        display: block;
+    }
+
+    .mobile-nav ul {
+        list-style: none;
+    }
+
+    .mobile-nav li {
+        margin-bottom: 1rem;
+    }
+
+    .mobile-nav a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .typewriter-container {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .booking-tabs {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .tab-item {
+        padding: 8px 15px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* --- Add these styles to your travel.css file --- */
+
+/* --- STYLES FOR LOGIN MODAL --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.btn-google-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.btn-google-login:hover {
+    background-color: #357ae8;
+}
+
+.btn-google-login img {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.modal-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 1rem;
+}
+
+
+/* --- STYLES FOR LOGGED-IN USER PROFILE --- */
+#user-auth-section .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+#user-auth-section #user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+#user-auth-section #user-name-display {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+#user-auth-section .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--shadow-md);
+    border-radius: 8px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#user-auth-section .dropdown-content a {
+    color: var(--text-dark);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+#user-auth-section .dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+/* Add this to your trainbooking.css */
+
+.class-box.not-available {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+    border-color: #dee2e6;
+}
+
+.class-box.not-available .availability-full {
+    color: #dc3545; /* Red color */
+    font-weight: bold;
+}

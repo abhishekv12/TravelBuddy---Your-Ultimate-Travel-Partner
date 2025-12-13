@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Train Tickets Online - TravelBuddy</title>
+    <link rel="stylesheet" href="TBtrain.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="my_trainbookings.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon">
+                <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+
+    <main>
+        <section class="train-hero">
+            <div class="hero-content">
+                <h1>Indian Railways Train Ticket Booking</h1>
+                <p>Fast, easy, and secure train booking with TravelBuddy.</p>
+            </div>
+
+            <div class="search-card">
+                <div class="service-nav">
+                    <a href="Tbflight.html" class="item"><span>✈️</span> Flights</a>
+                    <a href="TBTrain.html" class="item active"><span>🚆</span> Trains</a>
+                    <a href="TBbus.html" class="item"><span>🚌</span> Bus</a>
+                    <a href="Tbcabs.html" class="item"><span>🚕</span> Cab</a>
+                    <a href="Hotel.html" class="item"><span>🏨</span> Hotel</a>
+                    <a href="vila.html" class="item"><span>⛪</span> Villa</a>
+                </div>
+
+                <form id="trainSearchForm">
+                    <div class="search-fields">
+                        <div class="input-group location-group">
+                            <div class="fromf">
+                                <label for="from-station">From</label>
+                                <input type="text" name="from" id="from-station" placeholder="Departure Station"
+                                    autocomplete="off" onkeyup="suggestStations('from')">
+                                <ul id="from-suggestions" class="suggestions-list"></ul>
+                            </div>
+                            <button type="button" class="swap-btn" title="Swap stations">⇄</button>
+                            <div class="fromf">
+                                <label for="to-station">To</label>
+                                <input type="text" name="to" id="to-station" placeholder="Arrival Station"
+                                    autocomplete="off" onkeyup="suggestStations('to')">
+                                <ul id="to-suggestions" class="suggestions-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="input-group details-group">
+                            <div class="Dep">
+                                <label for="date-input">Departure Date</label>
+                                <input type="text" name="date" id="date-input" placeholder="Select Date" readonly>
+                                <div class="calendar" id="calendar">
+                                    <div class="header">
+                                        <button type="button" onclick="prevMonth()">❮</button>
+                                        <h3 id="month-year"></h3>
+                                        <button type="button" onclick="nextMonth()">❯</button>
+                                    </div>
+                                    <div class="days">
+                                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                                    </div>
+                                    <div class="dates" id="dates"></div>
+                                </div>
+                            </div>
+                            <div class="DepartureBox">
+                                <label for="class-select">Class</label>
+                                <select name="class" id="class-select" class="input-box">
+                                    <option value="ALL" selected>All Classes</option>
+                                    <option value="EA">Anubhuti Class (EA)</option>
+                                    <option value="1A">AC First Class (1A)</option>
+                                    <option value="EV">Vistadome AC (EV)</option>
+                                    <option value="2A">AC 2 Tier (2A)</option>
+                                    <option value="FC">First Class (FC)</option>
+                                    <option value="3A">AC 3 Tier (3A)</option>
+                                    <option value="CC">AC Chair car (CC)</option>
+                                    <option value="SL">Sleeper (SL)</option>
+                                    <option value="2S">Second Sitting (2S)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="search-button-container">
+                        <button type="button" class="search">Search Trains</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <div class="features-wrapper">
+            <section class="page-section featured-trains">
+                <div class="featured-header">
+                    <h2>Featured Trains & Exclusive Packages</h2>
+                    <p>Experience the best of Indian Railways, from high-speed journeys to luxurious, all-inclusive
+                        tours.</p>
+                </div>
+
+                <div class="featured-grid">
+
+                    <div class="train-package-card">
+                        <div class="card-image">
+                            <img src="trains/vande.png" alt="Vande Bharat Express Train">
+                        </div>
+                        <div class="card-content">
+                            <h3>Vande Bharat Express</h3>
+                            <p>India's premier high-speed train, offering airline-like comfort, advanced amenities, and
+                                reduced travel time on major routes.</p>
+                            <ul class="card-features">
+                                <li><img src="svgs/highspeed.svg" alt="Speed Icon"> High-Speed Travel (Up to 160 km/h)</li>
+                                <li><img src="svgs/seat.svg" alt="Seat Icon"> Executive & Chair Car Classes</li>
+                                <li><img src="svgs/catering.svg" alt="Food Icon"> Onboard Catering Included</li>
+                            </ul>
+                            <a href="#" class="card-btn">View Routes</a>
+                        </div>
+                    </div>
+
+                    <div class="train-package-card">
+                        <div class="card-image">
+                            <img src="trains/tejas.png" alt="Tejas Express Train">
+                        </div>
+                        <div class="card-content">
+                            <h3>Tejas Express</h3>
+                            <p>A modern, semi-high-speed train equipped with Wi-Fi, infotainment screens, and premium
+                                onboard services.</p>
+                            <ul class="card-features">
+                                <li><img src="svgs/wifi.svg" alt="Wifi Icon"> Onboard Wi-Fi & Entertainment</li>
+                                <li><img src="svgs/ergonamic.svg" alt="Comfort Icon"> Ergonomic, Comfortable Seats</li>
+                                <li><img src="svgs/tea.svg" alt="Vending Machine Icon"> Tea/Coffee Vending Machines
+                                </li>
+                            </ul>
+                            <a href="#" class="card-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="train-package-card">
+                        <div class="card-image">
+                            <img src="trains/maharaj.png" alt="Interior of Maharajas' Express">
+                        </div>
+                        <div class="card-content">
+                            <h3>Maharajas' Express Tour</h3>
+                            <p>Embark on a journey of a lifetime aboard one of the world's most luxurious trains. A
+                                5-star hotel on wheels.</p>
+                            <ul class="card-features">
+                                <li><img src="svgs/lp.svg" alt="Luxury Icon"> All-Inclusive Luxury Package
+                                </li>
+                                <li><img src="svgs/pc.svg" alt="Butler Icon"> Private Cabins with Butler Service
+                                </li>
+                                <li><img src="svgs/go.svg" alt="Excursion Icon"> Guided Off-Train Excursions
+                                </li>
+                            </ul>
+                            <a href="#" class="card-btn">Explore Packages</a>
+                        </div>
+                    </div>
+
+                    <div class="train-package-card">
+                        <div class="card-image">
+                            <img src="trains/train6.jpg" alt="Rajdhani Express Train">
+                        </div>
+                        <div class="card-content">
+                            <h3>Rajdhani Express</h3>
+                            <p>These prestigious, fully air-conditioned trains provide priority travel connecting New
+                                Delhi with state capitals.</p>
+                            <ul class="card-features">
+                                <li><img src="svgs/berth.svg" alt="Bed Icon"> Comfortable Sleeper Berths (1A, 2A, 3A)</li>
+                                <li><img src="svgs/meals.svg" alt="Food Icon"> All Meals Included in Fare</li>
+                                <li><img src="svgs/hp.svg" alt="Route Icon"> High-Priority Network Access</li>
+                            </ul>
+                            <a href="#" class="card-btn">Check Availability</a>
+                        </div>
+                    </div>
+
+                    <div class="train-package-card">
+                        <div class="card-image">
+                            <img src="trains/ramayan.png" alt="Pilgrims for a special tour train">
+                        </div>
+                        <div class="card-content">
+                            <h3>Ramayana Yatra Package</h3>
+                            <p>A spiritual journey on the Bharat Gaurav train, covering sacred sites associated with
+                                Lord Rama across India.</p>
+                            <ul class="card-features">
+                                <li><img src="svgs/cm.svg" alt="Temple Icon"> Covers Major Religious Sites</li>
+                                <li><img src="svgs/Tm.svg" alt="Package Icon"> Includes Travel, Meals & Stays
+                                </li>
+                                <li><img src="svgs/Gt.svg" alt="Guide Icon"> Guided Tours & Darshans</li>
+                            </ul>
+                            <a href="#" class="card-btn">View Itinerary</a>
+                        </div>
+                    </div>
+
+                    <div class="train-package-card">
+                        <div class="card-image">
+                            <img src="trains/trainred.jpg" alt="Shatabdi Express Train">
+                        </div>
+                        <div class="card-content">
+                            <h3>Shatabdi Express</h3>
+                            <p>Fast, intercity day-trains connecting major metropolitan cities, ideal for short-duration
+                                business or leisure travel.</p>
+                            <ul class="card-features">
+                                <li><img src="svgs/sd.svg" alt="Stopwatch Icon"> Fast Same-Day Return Journeys
+                                </li>
+                                <li><img src="svgs/seat.svg" alt="Seat Icon"> Executive & Chair Car Seating</li>
+                                <li><img src="svgs/snacks.svg" alt="Food Icon"> Meals & Snacks Included</li>
+                            </ul>
+                            <a href="#" class="card-btn">Find Your Train</a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            <section class="page-section train-services">
+                <div class="services-header">
+                    <h2>Everything for Your Train Journey</h2>
+                    <p>From checking your ticket status to ordering food for your trip, we've got you covered.</p>
+                </div>
+
+                <div class="service-grid">
+                    <div class="service-card">
+                        <img src="svgs/pnr.svg" alt="PNR Status Icon" class="service-icon">
+                        <h3>Check PNR Status</h3>
+                        <p>Get the latest confirmation status of your train ticket. Know if your ticket is Confirmed,
+                            RAC, or Waitlisted.</p>
+                        <a href="#" class="service-link">Check PNR Now →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="svgs/traintrack.svg" alt="Live Tracking Icon" class="service-icon">
+                        <h3>Live Train Tracking</h3>
+                        <p>Track the real-time location of your train. See live updates, delays, and expected arrival
+                            times.</p>
+                        <a href="#" class="service-link">Track Your Train →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="svgs/foodtrack.svg" alt="Food Delivery Icon" class="service-icon">
+                        <h3>Food on Track</h3>
+                        <p>Order delicious and hygienic meals from top restaurants, delivered right to your seat during
+                            the journey.</p>
+                        <a href="#" class="service-link">Order Food Now →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="svgs/tatkal.svg" alt="Tatkal Booking Icon" class="service-icon">
+                        <h3>Tatkal Booking Tips</h3>
+                        <p>Need to travel urgently? Get tips and tricks for successfully booking last-minute Tatkal
+                            tickets.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="svgs/tshedule.svg" alt="Schedule Icon" class="service-icon">
+                        <h3>Train Schedule</h3>
+                        <p>Find the complete timetable for any train, including all stops, arrival times, and departure
+                            times.</p>
+                        <a href="#" class="service-link">Find Schedule →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="svgs/support.svg" alt="Support Icon" class="service-icon">
+                        <h3>24/7 Support</h3>
+                        <p>Have questions about your booking? Our dedicated support team is available around the clock
+                            to assist you.</p>
+                        <a href="#" class="service-link">Contact Support →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col about-col">
+                <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo">
+                <p>Your one-stop travel partner for flights, trains, hotels and more. Plan your perfect trip with
+                    TravelBuddy today.</p>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><img src="svgs/facebook.svg" alt="Facebook"></a>
+                    <a href="#" title="Instagram"><img src="svgs/insta.svg" alt="Instagram"></a>
+                    <a href="#" title="X/Twitter"><img src="svgs/x.svg" alt="X"></a>
+                    <a href="#" title="YouTube"><img src="svgs/youtube.svg" alt="YouTube"></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="Tbflight.html">Flights</a></li>
+                    <li><a href="TBTrain.html">Trains</a></li>
+                    <li><a href="Hotel.html">Hotels</a></li>
+                    <li><a href="Tbcabs.html">Cabs</a></li>
+                    <li><a href="TBbus.html">Bus</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>📞 1800-111-321</p>
+                <p>✉️ support@travelbuddy.com</p>
+                <p>📍 Mumbai, Maharashtra, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 TravelBuddy. All Rights Reserved. Designed by AVDEV.</p>
+        </div>
+    </footer>
+
+
+    <script src="TBtrain.js"></script>
+    <script src="calender.js"></script>
+    <script type="module" src="travel.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseAuth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+/* flightcale.css - New Minimalist Design */
+
+:root {
+    --primary-blue: #007bff;
+    --text-dark: #333;
+    --text-light: #888;
+    --border-color: #eee;
+    --bg-light: #f8f9fa;
+}
+
+#calendar {
+    display: none; /* Controlled by JS */
+    position: absolute;
+    width: 320px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    margin-top: 8px;
+    padding: 1.25rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+#prev-month,
+#next-month {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.2s;
+}
+
+#prev-month:hover,
+#next-month:hover {
+    color: var(--text-dark);
+}
+
+.calendar-days,
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.calendar-days {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    transition: background-color 0.2s;
+}
+
+.date.inactive {
+    color: #ccc;
+    cursor: default;
+}
+
+.date.today {
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.date:not(.inactive):hover {
+    background-color: var(--bg-light);
+}
+
+/* --- Style for the selected date --- */
+.date.selected {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.date.selected .fare {
+    color: white;
+}
+/* ---------------------------------- */
+
+.fare {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}

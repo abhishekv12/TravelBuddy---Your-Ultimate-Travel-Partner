@@ -1,0 +1,191 @@
+:root {
+    --primary-color: #007BFF;
+    --text-dark: #333;
+    --text-light: #6c757d;
+    --border-color: #e0e0e0;
+    --bg-light: #f8f9fa;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.loading-text {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 40px;
+    color: var(--text-light);
+}
+
+/* --- Main Layout --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.main-content {
+    grid-column: 1 / 2;
+}
+
+.sidebar {
+    grid-column: 2 / 3;
+    position: sticky;
+    top: 20px;
+}
+
+/* --- Card Styling --- */
+.card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Booking Summary Card --- */
+.hotel-summary-card {
+    display: flex;
+    gap: 1rem;
+}
+
+.hotel-summary-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.hotel-summary-card h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+}
+
+.hotel-summary-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.dates-summary {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.date-item p {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+.date-item strong {
+    font-size: 1rem;
+}
+
+/* --- Guest Details Form --- */
+.guest-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / 3;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--text-light);
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins';
+}
+
+/* --- Price Breakup Card --- */
+.price-breakup .price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.price-breakup .total-row {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.price-breakup .total-row .price-amount {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+/* --- Payment & Final Button --- */
+.payment-option {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+.payment-option.selected {
+    border-color: var(--primary-color);
+    background-color: #f0f8ff;
+}
+
+.payment-option .price-amount {
+    font-weight: 600;
+}
+
+.proceed-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background-color: var(--orange-color, #f05e16);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.proceed-btn:hover {
+    background-color: #d84a04;
+}

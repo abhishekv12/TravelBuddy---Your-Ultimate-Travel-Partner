@@ -1,0 +1,795 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.infobox {
+    display: flex;
+    justify-content: center;
+    /* Horizontally center */
+    /* align-items: center; */
+    /* Vertically center */
+    height: 100vh;
+    /* Full viewport height */
+    margin-top: 10px;
+}
+
+.info {
+    max-width: 150vh;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    /* text-align: center; */
+}
+
+.info h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    /* border-bottom-style: double; */
+    padding: 20px 0;
+}
+
+#para1 {
+    font-size: 1.3rem;
+    color: blue;
+}
+
+#para2 {
+    margin-top: 30px;
+    font-size: 1.6rem;
+    text-align: center;
+    line-height: 1.7;
+}
+
+#para3 {
+    margin-top: 30px;
+    font-size: 1.6rem;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.contact-item {
+    display: inline-block;
+    text-align: left;
+}
+
+.holiday {
+    display: flex;
+    justify-content: center;
+    /* Horizontally center */
+    /* align-items: center; */
+    /* Vertically center */
+    /* Full viewport height */
+    flex-direction: column;
+
+}
+
+.holidayinfo {
+    max-width: 100%;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    height: 86vh;
+}
+
+h1 {
+    text-align: center;
+    padding: 10px 0;
+    color: rgb(190, 11, 11);
+    border-bottom-style: double;
+    font-weight: bold;
+    font-size: 3rem;
+}
+
+.holidayinfo h2 {
+    text-align: center;
+}
+
+#holiday-intro p {
+    font-size: 1.4rem;
+    color: #4c4c65;
+    margin: 10px;
+}
+
+.tourist {
+    position: relative;
+    /* Needed for absolutely positioned children */
+    background-image: url(image/tourism-view.webp);
+    background-size: cover;
+    /* or 'contain' depending on your layout */
+    background-repeat: no-repeat;
+    height: 230px;
+    overflow: hidden;
+    /* Hide train outside boundaries */
+}
+
+.htrain {
+    position: absolute;
+    width: fit-content;
+    /*Or a specific pixel width*/
+    top: 147px;
+    animation: 25s linear infinite htrain;
+    left: -115%;
+    /* Start off-screen to the left */
+}
+
+@keyframes htrain {
+    0% {
+        transform: translateX(0);
+        /* Start off-screen left */
+    }
+
+    100% {
+        transform: translateX(215vw);
+        /* Move to off-screen right */
+    }
+}   
+
+.boxes {
+    display: flex;
+    gap: 8px;
+    margin: 11px;
+}
+
+.box1,
+.box2,
+.box3,
+.box4 {
+    height: 30vh;
+    width: 51vh;
+    background: aqua;
+    margin: 2px;
+}
+
+.box1 {
+    background-image: url("image/vande2.jpg");
+    background-size: cover;
+}
+
+.box2 {
+    background-image: url("image/trainred.jpg");
+    background-size: cover;
+}
+
+.box3 {
+    background-image: url("image/train-journey.jpg");
+    background-size: cover;
+}
+
+.box4 {
+    background-image: url("image/train6.jpg");
+    background-size: cover;
+}
+
+.mountain {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.h2 {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.h2 h2 {
+    background-color: #ff0000;
+    color: white;
+    text-align: center;
+    font-size: 2rem;
+    padding: 5px 20px;
+
+}
+
+.h3 {
+    padding: 20px 0;
+}
+
+.h3 h3 {
+    background-color: #80255c;
+    color: white;
+    text-align: center;
+    font-size: 2rem;
+    padding: 5px 20px;
+    display: inline;
+}
+
+.background {
+    height: 160vh;
+    background-color: #e5e5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.v2 {
+    max-width: 50vw;
+    /* padding-top: 25vh; */
+    margin-top: 80px;
+    border-radius: 5px;
+    border-style: double;
+}
+
+.v3 {
+    max-width: 50vw;
+    /* padding-top: 25vh; */
+    border-radius: 5px;
+    border-style: double;
+    margin-top: 0;
+}
+
+.infoDs {
+    font-size: 1.7rem;
+    margin: 30px;
+    color: black;
+}
+
+.infoDs2 {
+    font-size: 1.7rem;
+    margin: 30px;
+    color: white;
+}
+
+/* section{
+    padding: 0;
+    width: 100%;
+} */
+.location {
+    border-bottom-style: double;
+}
+
+.info1 {
+    width: 100%;
+}
+
+.infoDs2 {
+    font-size: 1.7rem;
+    margin: 30px;
+    color: #ab4d4d;
+    border-bottom-style: double;
+}
+
+.v2:hover {
+    border: 2px solid orange;
+}
+
+.bkcard1 {
+    height: auto;
+    width: 90%;
+    /* background-color: red; */
+    margin: 65px;
+    border: 0.90px solid black;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.level1 {
+    display: flex;
+    justify-content: space-between;
+    background-color: #ededed;
+}
+
+
+.trainname {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px 0px 15px 10px;
+    border-left: 6px solid transparent;
+    border-image: linear-gradient(to top, orange, #fee4d4) 4;
+    /* border-left: 5px solid orange; */
+}
+
+.runson {
+    font-size: 1.2rem;
+    padding: 15px 98px 14px 10px;
+}
+
+.Schedule {
+    padding: 15px 10px 0px 0px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.level2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px;
+    padding: 15px 0;
+}
+
+.stationf {
+    font-size: 1.2rem;
+}
+
+.stationto {
+    font-size: 1.2rem;
+}
+
+.stationrow {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+}
+.from,.to{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.stationf,
+.stationto {
+    font-size: 1.2rem;
+}
+
+.time {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.level3 {
+    padding-left: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.bx1,
+.bx2,
+.bx3,
+.bx4,
+.bx5 {
+    height: 18vh;
+    width: 32vh;
+    background-color: #ededed;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+/* When a box is selected */
+.bx1.selected,
+.bx2.selected,
+.bx3.selected,
+.bx4.selected,
+.bx5.selected {
+    background-color: #fee4d4;
+    /* Light orange background */
+    border-color: #4c4c65;
+    /* Dark border to indicate selection */
+}
+
+.sl {
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 5px 0px 0px 15px
+}
+
+.availabel {
+    /* text-align: center; */
+    margin-left: 13px;
+    font-size: 1.3rem;
+    color: green;
+    margin-top: 10px;
+}
+
+.rs {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-left: 15px;
+    margin-top: 8px;
+}
+
+.class-box {
+    height: 18vh;
+    width: 32vh;
+    background-color: #ededed;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+/* When a box is selected */
+.class-box.selected {
+    background-color: #fee4d4;
+    /* Light orange background */
+    border-color: #4c4c65;
+    /* Dark border to indicate selection */
+}
+
+.classtype {
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 5px 0px 0px 15px;
+}
+
+.availabel {
+    margin-left: 13px;
+    font-size: 1.3rem;
+    color: green;
+    margin-top: 10px;
+}
+
+.rs {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-left: 15px;
+    margin-top: 8px;
+}
+
+.geinfo {
+    padding: 15px;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.level4 {
+    padding: 2px 15px
+}
+
+.book {
+    border-radius: 10px;
+    padding: 15px;
+    background: #fdc9aa;
+    color: #fff6f6;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: not-allowed;
+    opacity: 1;
+    margin-bottom: 5px;
+}
+
+.book.enabled {
+    background: orange;
+    cursor: pointer;
+    opacity: 1;
+}
+
+#no-matches {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 70px;
+    font-size: 1.5rem;
+}
+
+.runson span {
+    color: gray;
+    font-weight: normal;
+}
+
+.runson .active-day {
+    color: black;
+    font-weight: bold;
+}
+
+.ar {
+    width: 85px;
+    position: absolute;
+    right: 100px;
+    margin-top: 20px;
+}
+
+#ruonid2 {
+    display: none;
+}
+
+@media(max-width:600px) {
+
+    .Schedule {
+        display: none;
+    }
+
+    .bkcard1 {
+        margin: 0%;
+        width: 100%;
+        height: 45vh;
+        margin-bottom: 12px;
+    }
+
+    .trainname {
+        font-size: 18px;
+        font-weight: bold;
+        padding: 8px 0px 8px 10px;
+        border-left: 6px solid transparent;
+        border-image: linear-gradient(to top, orange, #fee4d4) 4;
+        /* border-left: 5px solid orange;*/
+
+    }
+
+    .duration-text {
+        width: 105px;
+        font-size: 14px;
+        padding: 0px 16px;
+    }
+
+    .stationrow {
+        display: flex;
+        justify-content: space-between;
+        padding: 2px 0px 0px 5px;
+
+    }
+
+    .stationf,
+    .stationto {
+        font-size: 14px;
+    }
+
+    .duration-text {
+        font-size: 14px;
+    }
+
+    .level2 {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 2px;
+        padding: 5px 0;
+    }
+
+    .ruon {
+        display: none;
+    }
+
+    .runson {
+        font-size: 10px;
+        padding: 10px 10px;
+    }
+
+    .level3 {
+        padding-left: 10px;
+        display: flex;
+        gap: 10px;
+        overflow: scroll;
+        padding: 0 15px 0 15px;
+    }
+
+    .class-box {
+        height: 82px;
+        background-color: #ededed;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        margin-bottom: 10px;
+        width: 140px;
+        min-width: 130px;
+    }
+
+    .availabel {
+        font-size: 14px;
+        color: green;
+        margin-top: 10px;
+        margin: 8px;
+    }
+
+    .classtype {
+        font-size: 10px;
+        font-weight: bold;
+        padding: 5px 0px 0px 5px;
+    }
+
+    .rs {
+        font-size: 14px;
+        font-weight: bold;
+        margin-left: 15px;
+        margin-top: 8px;
+    }
+
+    .geinfo {
+        padding: 15px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .ar {
+        width: 65px;
+        right: 2px;
+        margin-top: 24px;
+        margin-left: 120px;
+    }
+
+    .book {
+        border-radius: 10px;
+        padding: 10px;
+        background: #fdc9aa;
+        color: #fff6f6;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: not-allowed;
+        opacity: 1;
+    }
+
+    #ruonid {
+        display: none;
+
+    }
+
+    .dandr {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 0px 5px;
+    }
+
+    #ruonid2 {
+        display: block;
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    /* This is changed by JavaScript to 'flex' to show the modal */
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+#welcome-modal-content {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 750px;
+    overflow: hidden;
+}
+
+.modal-image {
+    flex: 0 0 40%; /* Image takes up 40% of the width */
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-form {
+    flex: 1; /* Form takes up the remaining space */
+    padding: 35px 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.modal-form .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.modal-form h3 {
+    font-size: 1.8rem;
+    margin: 0 0 20px;
+    color: #222;
+}
+
+.modal-form p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.google-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+}
+
+.google-login-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.google-login-btn img {
+    width: 20px;
+    margin-right: 10px;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.separator::before,
+.separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+
+.separator span {
+    padding: 0 10px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.modal-form .continue-btn {
+    width: 100%;
+    padding: 14px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.terms-text {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: auto; /* Pushes to the bottom */
+    padding-top: 20px;
+}
+
+/* --- ADDED RESPONSIVE STYLES FOR MODAL --- */
+/* Add this inside your existing @media block if you prefer, 
+   or keep it here. It will work either way. */
+@media(max-width: 600px) {
+    #welcome-modal-content {
+        flex-direction: column; /* Stack form on top of image */
+        max-width: 350px;
+    }
+
+    .modal-image {
+        display: none; /* Hide image on small screens to save space */
+    }
+
+    .modal-form {
+        padding: 30px 25px;
+    }
+
+    .modal-form h3 {
+        font-size: 1.5rem;
+    }
+}

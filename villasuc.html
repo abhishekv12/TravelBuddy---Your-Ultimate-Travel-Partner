@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed! - TravelBuddy</title>
+    <link rel="stylesheet" href="vila.css">
+    <link rel="stylesheet" href="villasuc.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="success-container">
+        <div class="success-card">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h1>Booking Confirmed!</h1>
+            <p class="subtitle">Your booking has been successfully made. A confirmation has been sent to your email.</p>
+
+            <div class="booking-details">
+                <div class="detail-item">
+                    <span>Property</span>
+                    <strong id="property-name">Loading...</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Room</span>
+                    <strong id="room-name">Loading...</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Guests</span>
+                    <strong id="guests">...</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Check-in</span>
+                    <strong id="check-in-date">...</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Check-out</span>
+                    <strong id="check-out-date">...</strong>
+                </div>
+                <hr>
+                <div class="detail-item total">
+                    <span>Total Paid</span>
+                    <strong id="total-paid">...</strong>
+                </div>
+                 <div class="detail-item payment-ref">
+                    <span>Payment ID</span>
+                    <strong id="payment-id">...</strong>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="my_bookings.html" class="btn btn-primary">View My Bookings</a>
+                <a href="travel.html" class="btn btn-secondary">Go to Homepage</a>
+            </div>
+        </div>
+    </main>
+
+    <script  src="villasuc.js"></script>
+</body>
+</html>

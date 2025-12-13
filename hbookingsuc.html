@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - TravelBuddy</title>
+    <link rel="stylesheet" href="hbookingsuc.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <main class="container">
+        <div class="confirmation-header">
+            <i class="fa-solid fa-circle-check"></i>
+            <h1>Booking Confirmed!</h1>
+            <p>Your booking voucher has been sent to your email address.</p>
+        </div>
+
+        <div id="booking-voucher" class="voucher">
+            
+            <div class="voucher-header">
+                <div>
+                    <h2>Booking Voucher</h2>
+                    <p><strong>Booking ID:</strong> <span id="booking-id">TB123456</span></p>
+                    <p><strong>Payment ID:</strong> <span id="payment-id">pay_xxxx</span></p>
+                </div>
+                <img src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo" class="logo">
+            </div>
+
+            <div class="voucher-section main-image-container">
+                <img id="hotel-image" src="https://placehold.co/740x300" alt="Hotel Image">
+                <div class="hotel-info-overlay">
+                    <h3 id="hotel-name">Hotel Name</h3>
+                    <div id="hotel-rating" class="star-rating">★★★★☆</div>
+                    <p id="hotel-address">Hotel Address will be shown here.</p>
+                </div>
+            </div>
+
+            <div class="voucher-section stay-grid">
+                <div>
+                    <h4>Guest Name</h4>
+                    <p id="guest-name">Mr. John Doe</p>
+                </div>
+                <div>
+                    <h4>Check-in</h4>
+                    <p id="checkin-date">Wed, 08 Oct 2025</p>
+                </div>
+                <div>
+                    <h4>Check-out</h4>
+                    <p id="checkout-date">Sat, 11 Oct 2025</p>
+                </div>
+                <div>
+                    <h4>Total Stay</h4>
+                    <p><span id="total-nights">3</span> Nights</p>
+                </div>
+            </div>
+
+            <div class="voucher-section room-price-grid">
+                <div class="room-info">
+                    <h4>Selected Room</h4>
+                    <h3 id="room-type">Luxe Queen Room</h3>
+                    <ul id="room-inclusions" class="inclusions-list">
+                        </ul>
+                </div>
+                <div class="price-info">
+                    <h4>Total Amount Paid</h4>
+                    <h2 id="total-amount">₹0</h2>
+                    <p>(Inclusive of all taxes)</p>
+                    <img id="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=TravelBuddy" alt="QR Code">
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="download-btn" class="btn-primary">Download Voucher</button>
+            <a href="travel.html" class="btn-secondary">Go to Homepage</a>
+        </div>
+    </main>
+
+    <script src="hbookingsuc.js"></script>
+</body>
+</html>

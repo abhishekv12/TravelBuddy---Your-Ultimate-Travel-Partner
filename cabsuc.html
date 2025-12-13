@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - TravelBuddy</title>
+    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="cabsuc.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <main class="confirmation-page">
+        <div class="ticket-container" id="booking-voucher">
+            <div class="ticket-header">
+                <div>
+                    <img src="svgs/success-icon.svg" alt="Success" class="success-icon">
+                    <h2>Booking Confirmed!</h2>
+                    <p>Your cab booking is complete. Have a great trip!</p>
+                </div>
+                <img src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo" class="logo">
+            </div>
+
+            <div class="info-section ids">
+                <div class="info-item">
+                    <span>Booking ID</span>
+                    <strong id="booking-id">TB-CAB-XXXXXX</strong>
+                </div>
+                <div class="info-item">
+                    <span>Payment ID</span>
+                    <strong id="payment-id">pay_XXXXXXXXXXXXXX</strong>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="info-section">
+                    <h3>Passenger Details</h3>
+                    <div class="info-item">
+                        <span>Name</span>
+                        <strong id="passenger-name">First Last</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Email</span>
+                        <strong id="passenger-email">email@example.com</strong>
+                    </div>
+                     <div class="info-item">
+                        <span>Mobile</span>
+                        <strong id="passenger-mobile">9876543210</strong>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3>Trip Details</h3>
+                    <div class="info-item">
+                        <span>Route</span>
+                        <strong id="trip-route">Origin → Destination</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Pickup Date</span>
+                        <strong id="pickup-date">DD MMM, YYYY</strong>
+                    </div>
+                     <div class="info-item">
+                        <span>Driver Details</span>
+                        <strong>Will be shared 2 hours before pickup</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cab-fare-section">
+                 <div class="cab-details">
+                    <img id="cab-image" src="" alt="Cab Image">
+                    <div>
+                        <h4 id="cab-model">Car Model</h4>
+                        <p id="cab-specs">Specs</p>
+                    </div>
+                </div>
+                <div class="fare-details">
+                    <h4>Total Fare Paid</h4>
+                    <strong id="total-fare">₹ 0</strong>
+                    <p>✔️ Paid via Razorpay</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="download-btn" class="btn-primary">Download Voucher</button>
+            <a href="Tbcabs.html" class="btn-secondary">Go to Homepage</a>
+        </div>
+    </main>
+
+    <script src="cabsuc.js"></script>
+</body>
+</html>

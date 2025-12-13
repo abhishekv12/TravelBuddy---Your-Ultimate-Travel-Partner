@@ -1,0 +1,208 @@
+#ticket {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 10mm;
+    background: white;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.minwide {
+    border: 3.4px solid black;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+
+.bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 12px;
+}
+
+.wide {
+    width: 100%;
+    height: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    margin-top: 6px;
+}
+
+.abl {
+    width: 160px;
+    height: 80px;
+}
+
+.irctlg {
+    width: 60px;
+    height: 70px;
+    padding-top: 21px;
+}
+
+.fandt {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 6px;
+}
+
+.from,
+.to {
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 45px;
+
+}
+
+.arr {
+    width: 230px;
+    height: 78px;
+}
+
+.arl {
+    width: 120px;
+    height: 34px;
+    margin-right: 96px;
+}
+
+#from,
+#to {
+    font-size: 1.3rem;
+}
+
+#tn,
+#pn,
+#cl {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+
+.b1 {
+    height: 38vh;
+    border-bottom: 3px solid black;
+}
+
+.b2,
+.b3 {
+    border-bottom: 3px solid black;
+}
+.b4{
+    border-bottom: 3px solid black;
+}
+.pd{
+    margin: 15px;
+    margin-bottom: 10px;
+}
+
+.brd {
+    display: flex;
+    flex-direction: column;
+}
+
+.board {
+    position: relative;
+    bottom: 27px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.fd {
+    display: flex;
+    margin-top: -22px;
+}
+
+#fromDate,
+#toDate {
+    font-weight: bold;
+}
+
+.dept {
+    display: flex;
+    position: relative;
+    bottom: 48px;
+    left: 15px;
+}
+
+#fromTime,
+#from-Date {
+    font-weight: bold;
+}
+
+.ptc {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 55px;
+}
+
+#train,
+#pnr,
+#tclass {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.ptc2 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 25px;
+    color: #2d4eb9;
+    margin-top: -25px;
+}
+
+#train {
+    margin-left: 35px;
+}
+
+h3 {
+    text-align: left;
+    padding-left: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 16px;
+}
+
+thead th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    border-top: 1px solid #000;
+    border-bottom: 2px solid #000;
+}
+/* th:first-child,
+td:first-child {
+    width: 5%;
+    text-align: center;
+} */
+
+td:nth-child(5) {
+    white-space: nowrap;
+}
+
+th,
+td {
+    vertical-align: top;
+}
+.t2{
+    width: 20%;
+}
+.list{
+    margin: 5px 10px 5px -10px;
+}
+.b4 ol li{
+    list-style:disc;
+}

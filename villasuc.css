@@ -1,0 +1,114 @@
+/* 📄 booking-success.css */
+body {
+    background-color: #f4f7f9;
+    font-family: 'Poppins', sans-serif;
+}
+
+.success-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+}
+
+.success-card {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    padding: 2rem 2.5rem;
+}
+
+.success-icon {
+    color: #28a745;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+}
+
+.success-card h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+
+.success-card .subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.booking-details {
+    text-align: left;
+    margin-bottom: 2rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+}
+
+.detail-item span {
+    color: #555;
+}
+
+.detail-item strong {
+    color: #000;
+    font-weight: 500;
+}
+
+.booking-details hr {
+    border: 0;
+    border-top: 1px dashed #ddd;
+    margin: 0.5rem 0;
+}
+
+.detail-item.total strong {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #28a745;
+}
+
+.detail-item.payment-ref {
+    font-size: 0.8rem;
+}
+.detail-item.payment-ref strong {
+    font-family: monospace;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ddd;
+}
+.btn-secondary:hover {
+    background-color: #e2e2e2;
+}

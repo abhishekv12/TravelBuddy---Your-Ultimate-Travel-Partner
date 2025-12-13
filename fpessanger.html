@@ -1,0 +1,946 @@
+<!--fpessanger.html  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="fpessanger.css">
+</head>
+
+<body>
+    <div class="header"></div>
+    <div class="firstcont">
+        <div class="left">
+            <div class="box1">
+                <div class="selectedf">
+                    <div class="anotherbx">
+                        <div class="bdrl">
+                            <div class="bdr"></div>
+
+                            <div class="level1">
+                                <div class="fromandto">
+                                    <div class="fandt">
+                                        <span id="fromCity" class="f"></span>
+                                        <span class="f">→</span>
+                                        <span id="toCity" class="f"></span>
+                                    </div>
+                                    <span class="nr">Non Refundable</span>
+                                </div>
+                                <div class="selecteddate">
+                                    <span id="day"></span>
+                                    <span id="stops"></span>
+                                    <span id="duration"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="level2">
+                            <div class="fdetail">
+                                <img id="airlineLogo" width="30" src="" alt="">
+                                <div class="planed">
+                                    <span id="pname"></span>
+                                    <span id="flightNo"></span>
+                                </div>
+                            </div>
+                            <div class="class">
+                                <span id="classType">Economy</span>
+                            </div>
+                        </div>
+                        <div class="level3">
+                            <div class="l3">
+                                <div class="time-block">
+                                    <span id="depTime" class="t"></span>
+                                    <span class="circle"></span>
+                                    <p>
+                                        <span id="depCity" class="city"></span>.
+                                        <span id="depAirport"></span>
+                                    </p>
+                                </div>
+
+                                <div class="l3line2">
+                                    <div class="dashed-line"></div>
+                                    <span id="travelTime" style="margin: 5px 14px;"></span>
+                                </div>
+                                <div class="time-block">
+                                    <span id="arrTime" class="t"></span>
+                                    <span class="circle"></span>
+                                    <p>
+                                        <span id="arrCity" class="city"></span>.
+                                        <span id="arrAirport"></span>
+                                    </p>
+                                </div>
+                                <div class="line"></div>
+                                <div class="space">
+                                    <div class="fst">
+                                        <span><img width="15" src="/svgs/class.svg" alt=""></span>
+                                        <p><b>Cabin Baggage</b>:7 Kgs (1 piece only) / Adult</p>
+                                    </div>
+                                    <div class="sec">
+                                        <span><img width="20" src="/svgs/suitcase.svg" alt=""></span>
+                                        <p><b>Check-In Baggage</b>:15 Kgs (1 piece only) / Adult</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="extra">!Got excess baggage? Don’t stress, buy extra check-in baggage allowance at fab
+                            rates</p>
+                    </div>
+                </div>
+            </div>
+            <div class="box2">
+                <div class="ensure">
+                    <p>Unsure of your travel plans? Get full flexibility with our special add-ons</p>
+                    <div class="select">
+                        <div class="sbx1">
+                            <input type="radio" name="select" id="s1">
+                            <span>Free Date Change</span>
+                            <span>Apply Code: MMTFDC to get upto 15% off</span>
+                            <p>Great! Save up to ₹ 3299 on date change charges up to 2 hours before departure. You just
+                                pay
+                                the fare difference! </p>
+                        </div>
+                        <div class="sbx2">
+                            <input type="radio" name="select" id="s2">
+                            <span>Flexifly</span>
+                            <span>Apply Code: MMTFLEXI to get upto 15% off</span>
+                            <p style="margin-top: 10px;">(Zero Cancellation or Free Date Change)</p>
+                            <span>Great! Get refund of up to ₹ 3,949 in case of cancellation up to 24 hours before
+                                departure!</span> <br>
+                            <span>OR Save up to ₹ 3299 on date change charges up to 2 hours before departure. You just
+                                pay
+                                the fare difference! View T&C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box3">
+                <div class="info">
+                    <h2>Important Information</h2>
+                    <div class="info1">
+                        <img width="20" src="img/alert.png" alt="">
+                        <h3>Check travel guidelines and baggage information below:</h3>
+                    </div>
+                    <ul>
+                        <li>Carry no more than 1 check-in baggage and 1 hand baggage per passenger. If violated, airline
+                            may
+                            levy extra charges.</li>
+                    </ul>
+                    <div class="info2">
+                        <img width="20" src="img/alert.png" alt="">
+                        <h3>Unaccompanied Minors Travelling:</h3>
+                    </div>
+                    <ul>
+                        <li>Children below 18 years travelling alone may be classified as Unaccompanied Minors (UMNR)
+                            and
+                            can be subject to airline-specific UMNR rules, forms, and extra charges. Non-compliance may
+                            lead
+                            to denied boarding. Please check the respective airline website for exact requirements.
+                            Kindly
+                            note that MakeMyTrip will not have control over airline-specific decisions or charges.</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="box4">
+                <div class="tripsecure">
+                    <div class="safe">
+                        <div class="l1">
+                            <img width="40" src="img/safe.png" alt="">
+                            <h2>Trip Secure</h2>
+                        </div>
+                        <span style="font-weight: bold;">₹ 279/Traveller (18% GST included)</span>
+                        <div class="l2">
+                            <div class="b1">
+                                <div class="content">
+                                    <img width="30" src="img/bagass.webp" alt="">
+                                    <div class="b1wr">
+                                        <p><span>24X7</span> support</p>
+                                        <span>Baggage Assistance</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="b2">
+                                <div class="content">
+                                    <img width="30" src="img/Personal.avif" alt="">
+                                    <div class="b1wr">
+                                        <p>Flat<span>₹ 50,000</span></p>
+                                        <span>Personal Accident</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="b3">
+                                <div class="content">
+                                    <img width="30" src="img/insurance.avif" alt="">
+                                    <div class="b1wr">
+                                        <p>Flat<span>₹ 2,000</span></p>
+                                        <span style="font-size: 14px;">Loss of Checked-ln Baggage</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="yn">
+                            <div class="yes">
+                                <input type="radio" name="yes" id="yes">
+                                <span>Yes, Secure my trip.</span>
+                            </div>
+                            <div class="no">
+                                <input type="radio" name="yes" id="yes">
+                                <span>No, I will book without trip secure.</span>
+                            </div>
+                        </div>
+                        <p style="margin: 20px 0px;">Trip Secure is non-refundable. By selecting it, I confirm all
+                            travelers
+                            are Indian nationals, aged 6 months to 90 years, and accept the T&Cs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box5">
+                <div class="pd">
+                    <h2>Traveller Details</h2>
+                    <div class="adult">
+                        <img width="20" src="svgs/circleuser.svg" alt="">
+                        <span>ADULT (12 yrs+)</span>
+                    </div>
+                    <p>Important: Enter name as mentioned on your passport or Government approved IDs.</p>
+
+                    <div class="pinfo">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first">First & Middle Name</label>
+                                <input type="text" name="first" id="first" placeholder="First & Middle Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastn">Last Name</label>
+                                <input type="text" name="last" id="lastn" placeholder="Last Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="mf">Gender</label>
+                                <select name="mf" id="mf">
+                                    <option value="m">Male</option>
+                                    <option value="f">Female</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cn">Country Code</label>
+                                <select name="cn" id="cn">
+                                    <option value="" disabled selected>Country Code</option>
+                                    <option value="ind">India (+91)</option>
+                                    <option value="us">United States (+1)</option>
+                                    <option value="uk">United Kingdom (+44)</option>
+                                    <option value="au">Australia (+61)</option>
+                                    <option value="ca">Canada (+1)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mobile">Mobile No</label>
+                                <input type="text" name="mobile" id="mobile" placeholder="Mobile No">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" name="email" id="email" placeholder="Email">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="continue">
+                <button class="conti" id="continueBtn">Continue</button>
+            </div>
+            <div id="sandm" class="sandm">
+                <span>Seat & Meals</span>
+            </div>
+            <div id="seatSection" style="display:none;">
+
+                <div id="Td" class="Td">
+                    <span>Traveller Details1</span>
+                    <span class="edit" style="color: rgb(100, 103, 249); margin-right: 30px;">Edit</span>
+                </div>
+
+                <div class="box6">
+                    <div class="seat">
+                        <div class="head1">
+                            <div class="set">
+                                <span><img width="32" src="img/fseat.png" alt=""></span>
+                                <span>Seats</span>
+                            </div>
+                            <div class="mels">
+                                <span><img width="30" src="img/maels.jpg" alt="" style="border-radius: 20px;"></span>
+                                <span>Meals</span>
+                            </div>
+                        </div>
+                        <div class="anbx">
+                            <div id="heading">
+                                <div class="bdr2"></div>
+                                <div class="fromandto2">
+                                    <span id="fromCity-top" class="f"></span>
+                                    <span class="f">→</span>
+                                    <span id="toCity-top" class="f"></span>
+                                </div>
+                            </div>
+                            <div class="tab-content">
+                                <div class="seatsel">
+                                    <img class="frontimg" src="img/front.png" alt="">
+                                    <div class="white">
+                                        <div class="row">
+                                            <div class="r4"></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/cup.png" alt=""></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/lavatory (2).png" alt="">
+                                            </div>
+                                            <div class="r4"></div>
+                                            <div class="r4"></div>
+                                            <div class="r4"></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/cup.png" alt=""></div>
+                                            <div id="gray" class="r1"><img id="limg" src="img/lavatory (2).png" alt="">
+                                            </div>
+                                            <div class="r4"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div id="second" class="r4"></div>
+                                            <div class="r5"><img src="svgs/caleft.svg" alt=""><span
+                                                    id="exit">EXIT</span>
+                                            </div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"><span id="rexit">EXIT</span><img src="svgs/caright.svg"
+                                                    alt="">
+                                            </div>
+                                            <div id="last" class="r5"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1"></div>
+                                            <div class="r1">A</div>
+                                            <div class="r1">B</div>
+                                            <div class="r1">C</div>
+                                            <div class="r1"></div>
+                                            <div class="r1">D</div>
+                                            <div class="r1">E</div>
+                                            <div class="r1">F</div>
+                                            <div class="r1"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">1</div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">1</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">2</div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">2</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">3</div>
+                                            <div class="r2"></div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">3</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">4</div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r1">4</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">5</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">5</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">6</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">6</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">7</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">7</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">8</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">8</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">9</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">9</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">10</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">10</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">11</div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">11</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">12</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">12</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">13</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">13</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">14</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">14</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">15</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">15</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">16</div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r3"></div>
+                                            <div class="r1">16</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">17</div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">17</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">18</div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">18</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">19</div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="not" class="r2"><img src="svgs/cancel.svg" alt=""></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">19</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">20</div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">20</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">21</div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">21</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">22</div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">22</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">23</div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">23</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">24</div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">24</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r1">25</div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1"></div>
+                                            <div class="r2"></div>
+                                            <div id="pur" class="r2"></div>
+                                            <div class="r2"></div>
+                                            <div class="r1">25</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="r4"></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/cup.png" alt=""></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/lavatory (2).png" alt="">
+                                            </div>
+                                            <div class="r4"></div>
+                                            <div class="r4"></div>
+                                            <div class="r4"></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/cup.png" alt=""></div>
+                                            <div id="gray" class="r5"><img id="limg" src="img/lavatory (2).png" alt="">
+                                            </div>
+                                            <div class="r4"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div id="second" class="r4"></div>
+                                            <div class="r5"><img src="svgs/caleft.svg" alt=""><span
+                                                    id="exit">EXIT</span>
+                                            </div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"></div>
+                                            <div class="r5"><span id="rexit">EXIT</span><img src="svgs/caright.svg"
+                                                    alt="">
+                                            </div>
+                                            <div id="last" class="r5"></div>
+                                        </div>
+                                    </div>
+                                    <img class="tail" src="img/tail.png" alt="">
+                                    <div class="colorinfo">
+                                        <div class="cat">
+                                            <div class="noone">
+                                                <span id="free"></span>
+                                                <span>Free</span>
+                                            </div>
+                                            <div class="noone">
+                                                <span id="free" style="background-color: plum;"></span>
+                                                <span>₹ 350-650</span>
+                                            </div>
+                                            <div class="noone">
+                                                <span id="free" style="background-color: skyblue;"></span>
+                                                <span>Exit Row Seats</span>
+                                            </div>
+                                            <div class="noone">
+                                                <span id="free" style="background-color: aliceblue;"></span>
+                                                <span>Non Reclining</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mealselc">
+                                    <div class="hed1">
+                                        <div class="vegbx">
+                                            <div class="vg">
+                                                <span><img width="40" src="img/veg.png" alt=""></span>
+                                                <span style="font-size: 18px; font-weight: bold;">Vegetarian</span>
+                                            </div>
+                                            <span style="margin-top: 12px;">Recommended for you</span>
+                                        </div>
+                                    </div>
+                                    <div class="hed2">
+                                        <div class="sip">
+                                            <h3>Nasta</h3>
+                                            <div class="item">
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 src="img/sandwhich.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Paneer Tikka Sandwich + beverage</span>
+                                                        <div class="pad">
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 src="img/VCSW_6E.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Paneer Tikka Sandwich + beverage</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 401</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/samosa.png" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Taste Me Best Samosa + beverage</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 401</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h3>Meal combo</h3>
+                                            <div class="item">
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/panner.png" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Panner with Jeera Rice</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 801</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="801">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/dal.png" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Dal Tadka Rice</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 801</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="801">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/ms.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Regional Speciality + Beverage of choice</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 801</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="801">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <h3>Special dietary meals</h3>
+                                            <div class="item">
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/VGAN_6E.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Vegan Special + beverage</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 401</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/JNML_6E.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Jain Special + beverage</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 401</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/LCML_6E.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Low Calorie Veg Special + Beverage of choice</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 401</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h3>Others</h3>
+                                            <div class="item">
+                                                <div class="conte">
+                                                    <div class="sandwhich">
+                                                        <img width=100 height="92" src="img/VBIR_6E.webp" alt="">
+                                                    </div>
+                                                    <div class="sprice">
+                                                        <span>Vegan Special + beverage</span>
+                                                        <div class="pad">
+                                                            <span class="rupee">₹ 401</span>
+                                                            <button class="addbtn meal-option"
+                                                                data-price="401">ADD</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div id="seatTooltip" class="seat-tooltip"></div>
+                </div>
+            </div>
+            <div class="continue2" id="continue2" style="display: none;">
+                <button class="conti2" id="continue2">Continue</button>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="rightcont">
+                <div class="fare">
+                    <p>Fare Summary</p>
+                    <div class="bf">
+                        <span><img width="15" src="svgs/add.svg" alt=""></span>
+                        <span>Base Fare</span>
+                        <span id="baseFare">0</span> <!-- Add id for dynamic update -->
+                    </div>
+                    <div class="ts">
+                        <span><img width="15" src="svgs/add.svg" alt=""></span>
+                        <span>Taxes and Surcharges</span>
+                        <span id="taxFare">0</span> <!-- Add id -->
+                    </div>
+                    <div class="sp" id="seatPriceRow" style="display:none;">
+                        <span><img width="15" src="svgs/add.svg" alt=""></span>
+                        <span>Seat Price</span>
+                        <span id="seatPrice">0</span>
+                    </div>
+                    <div class="sp" id="mealPriceRow" style="display:none;">
+                        <span><img width="15" src="svgs/add.svg" alt=""></span>
+                        <span>Meal Price</span>
+                        <span id="mealPrice">0</span>
+                    </div>
+                    <div class="tf">
+                        <p>Total Amount</p>
+                        <span id="totalFare">0</span> <!-- Add id -->
+                    </div>
+
+                    <div class="coupon" id="couponSection" style="display: none;">
+                        <input type="text" id="couponCode" placeholder="Enter Coupon Code">
+                        <button id="applyCoupon">Apply</button>
+                        <p id="couponMsg" style="color:green; display:none;"></p>
+                        <ul id="couponList"
+                            style="display:none; border:1px solid #ccc; margin-top:5px; padding:5px; list-style:none;">
+                            <li class="coupon-item">SAVE10 - 10% Off</li>
+                            <li class="coupon-item">FLAT500 - Flat ₹500 Off</li>
+                            <li class="coupon-item">FESTIVE15 - 15% Off</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .hidden {
+            display: none !important;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #2b9cff;
+            padding-bottom: 6px;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const seatBox = document.querySelector('.seatsel');
+            const mealBox = document.querySelector('.mealselc');
+            const continueBtn = document.querySelector('.conti2');
+            const seatTab = document.querySelector('.set');  // top seat tab
+            const mealTab = document.querySelector('.mels'); // top meal tab
+
+            if (!seatBox || !mealBox || !continueBtn) {
+                console.error('Missing seat/meal elements');
+                return;
+            }
+
+            // Initial state
+            seatBox.classList.remove('hidden');
+            mealBox.classList.add('hidden');
+            updateTab(true);
+
+            function updateTab(isSeatActive) {
+                if (seatTab) seatTab.classList.toggle('tab-active', isSeatActive);
+                if (mealTab) mealTab.classList.toggle('tab-active', !isSeatActive);
+            }
+
+            // Continue button logic
+            continueBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                if (mealBox.classList.contains('hidden')) {
+                    seatBox.classList.add('hidden');
+                    mealBox.classList.remove('hidden');
+                    updateTab(false);
+                    continueBtn.textContent = 'continue';
+                    mealBox.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    redirect: window.location.href = "freview.html";
+                }
+            });
+
+            // Tab click: Seat
+            if (seatTab) {
+                seatTab.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    seatBox.classList.remove('hidden');
+                    mealBox.classList.add('hidden');
+                    updateTab(true);
+                    continueBtn.textContent = 'Continue';
+                });
+            }
+
+
+        });
+    </script>
+
+    <script type="module" src="fpessanger.js"></script>
+    <script type="module" src="bookingUtils.js"></script>
+    <script src="flightbooking.js"></script>
+    <script src="flightcalender.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,412 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --background-light: #f8f9fa;
+    --background-white: #fff;
+    --border-color: #dee2e6;
+    --border-radius-md: 8px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.details-page-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* --- 2. Property Header --- */
+.property-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: var(--background-white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+}
+
+.property-header h1 {
+    margin: 0 0 0.25rem 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.property-header p {
+    margin: 0;
+    color: var(--text-light);
+}
+
+.header-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rating-box {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.rating-text {
+    font-weight: 600;
+}
+
+.rating-count {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* --- 3. Image Gallery --- */
+.image-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, 1fr); /* Ensure two rows for smaller images */
+    gap: 8px;
+    max-height: 450px; /* Fixed height for consistency */
+    overflow: hidden; /* Hide any overflow if images are too large */
+    border: 1px solid var(--border-color);
+    border-top: none; /* Connects visually to header */
+    border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px; /* Apply border-radius to individual images within the grid */
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.03);
+    filter: brightness(0.9);
+}
+
+.gallery-img.main-img {
+    grid-row: 1 / 3; /* Main image spans both rows */
+    border-radius: 4px 0 0 4px; /* Rounded only on the left for main image */
+}
+.image-gallery > :nth-child(2) { border-radius: 0 4px 0 0; } /* Top right */
+.image-gallery > :nth-child(3) { border-radius: 0 0 4px 0; } /* Bottom right */
+
+
+/* --- 4. Property Body Layout (FIXED OVERLAPPING) --- */
+.property-body {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* --- Left Column: About & Amenities --- */
+.about-and-amenities {
+    flex: 0 0 350px; /* Fixed width, does not grow or shrink */
+    background: var(--background-white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm); /* Added subtle shadow */
+    position: sticky;
+    top: 2rem;
+    align-self: flex-start; /* Ensures it stays at the top of its flex container */
+}
+
+.about-and-amenities h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.about-and-amenities h2:first-of-type {
+    margin-top: 0;
+}
+
+#property-description {
+    line-height: 1.7;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.amenity-item {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+/* --- Right Column: Room Options --- */
+.room-options {
+    flex-grow: 1; /* Allows this column to take up the remaining space */
+}
+
+.room-options h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+#room-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- Room Card Specific Styling (NEW/UPDATED) --- */
+.room-card {
+    display: flex;
+    flex-direction: column; /* Stack header and body */
+    background: var(--background-white);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.room-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.room-card-header {
+    background-color: #fff9e6; /* Light yellow background for header */
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #ffeeba; /* Slightly darker yellow border */
+}
+
+.room-card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.room-card-header p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.room-card-body {
+    display: flex; /* Main content area, side-by-side */
+    gap: 1rem;
+    padding: 1rem 1.5rem; /* Adjust padding as needed */
+}
+
+.room-details-left {
+    flex: 1.5; /* Takes more space for image and description */
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.room-details-left img {
+    width: 120px; /* Smaller image width */
+    height: 80px; /* Smaller image height */
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+.room-info {
+    flex-grow: 1;
+}
+
+.room-info h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.room-info .bed-details {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin: 0.5rem 0 0.25rem 0;
+}
+.room-info .room-type {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin: 0.25rem 0;
+}
+.room-info .guests-count {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin: 0.25rem 0;
+}
+
+.more-details-link {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: block;
+    margin-top: 0.5rem;
+}
+.more-details-link:hover {
+    text-decoration: underline;
+}
+
+.room-pricing-right {
+    flex: 1; /* Pricing column */
+    border-left: 1px solid #eee;
+    padding-left: 1.5rem; /* Space after border */
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.room-pricing-right .non-refundable {
+    font-size: 0.85rem;
+    color: #cc0000; /* Red for non-refundable */
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.room-pricing-right .combo-price-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 0.2rem;
+}
+
+.price-original {
+    text-decoration: line-through;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+}
+
+.price-final {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 0.2rem 0;
+    color: var(--text-dark);
+}
+
+.price-taxes {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.select-combo-btn {
+    background: var(--primary-color);
+    color: var(--background-white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    width: 100%; /* Make button full width of its container */
+    max-width: 180px; /* Limit max width */
+}
+
+.select-combo-btn:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.select-combo-btn:active {
+    transform: scale(1.0);
+}
+
+.emi-info {
+    background-color: #e9f7ff; /* Light blue background */
+    border: 1px solid #cceeff;
+    border-radius: 4px;
+    padding: 0.8rem;
+    font-size: 0.75rem;
+    color: #0056b3;
+    margin-top: 1rem;
+    text-align: left;
+    line-height: 1.4;
+}
+
+/* --- 5. Responsive Design for Tablets and Mobile --- */
+@media (max-width: 992px) {
+    .property-body {
+        flex-direction: column; /* Stack columns vertically */
+    }
+    .about-and-amenities {
+        position: static; /* Unstick the sidebar on smaller screens */
+        min-width: unset; /* Remove fixed width */
+        width: 100%; /* Take full width */
+    }
+    .room-card-body {
+        flex-direction: column; /* Stack room card body sections vertically */
+    }
+    .room-details-left {
+        width: 100%;
+    }
+    .room-pricing-right {
+        border-left: none;
+        border-top: 1px solid #eee;
+        padding-top: 1rem;
+        padding-left: 0;
+        text-align: left;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .select-combo-btn {
+        max-width: 100%; /* Button takes full width on mobile */
+    }
+}
+
+@media (max-width: 768px) {
+    .property-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center; /* Center align header items */
+        text-align: center;
+    }
+    .image-gallery {
+        grid-template-columns: 1fr; /* Single column gallery */
+        grid-template-rows: auto;
+        max-height: none;
+        height: auto;
+        border-radius: var(--border-radius-md); /* Full border radius on smaller screens */
+    }
+    .gallery-img.main-img {
+        grid-row: auto;
+        border-radius: 4px; /* Full border radius for main image */
+    }
+    .image-gallery > :nth-child(2),
+    .image-gallery > :nth-child(3) { border-radius: 4px; } /* Full border radius for smaller images */
+}
+
+@media (max-width: 480px) {
+    .details-page-container {
+        padding: 0 0.5rem;
+    }
+    .property-header h1 {
+        font-size: 1.5rem;
+    }
+    .room-details-left img {
+        width: 100px;
+        height: 70px;
+    }
+}

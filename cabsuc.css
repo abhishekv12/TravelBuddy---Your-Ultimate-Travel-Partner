@@ -1,0 +1,87 @@
+/* cab-confirmation.css */
+body {
+    background-color: #f4f7f6;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.confirmation-page {
+    width: 100%;
+    max-width: 800px;
+}
+
+.ticket-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    padding: 30px 40px;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+.ticket-header h2 { margin: 0 0 5px; color: #28a745; }
+.ticket-header p { margin: 0; color: #666; }
+.success-icon { width: 40px; margin-bottom: 10px; }
+.logo { width: 120px; }
+
+.info-section { margin-bottom: 20px; }
+.info-section h3 { margin-top: 0; margin-bottom: 15px; font-size: 1.2rem; }
+.info-item { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.info-item span { color: #888; }
+.info-item strong { color: #333; }
+.ids { display: flex; gap: 40px; background: #f8f9fa; padding: 15px; border-radius: 8px; }
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.cab-fare-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+.cab-details { display: flex; align-items: center; gap: 15px; }
+.cab-details img { width: 100px; border-radius: 6px; }
+.cab-details h4 { margin: 0 0 5px; }
+.cab-details p { margin: 0; color: #777; }
+.fare-details { text-align: right; }
+.fare-details h4 { margin: 0 0 5px; color: #888; font-weight: normal; }
+.fare-details strong { font-size: 1.8rem; color: #333; }
+.fare-details p { margin: 5px 0 0; color: #28a745; font-size: 0.9rem; }
+
+.action-buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+.action-buttons button, .action-buttons a {
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin: 0 10px;
+    border: 1px solid transparent;
+}
+.btn-primary { background-color: #007bff; color: white; border-color: #007bff; }
+.btn-primary:hover { background-color: #0056b3; }
+.btn-secondary { background-color: #f0f0f0; color: #333; border-color: #ccc; }
+.btn-secondary:hover { background-color: #e0e0e0; }

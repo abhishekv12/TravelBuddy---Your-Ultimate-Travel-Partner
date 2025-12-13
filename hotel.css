@@ -1,0 +1,409 @@
+/* Using Tailwind CSS via CDN, but this file is for custom component styles and overrides */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Custom styles for better date input appearance */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(330deg);
+}
+
+/* Guest Counter Buttons */
+.guest-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #555;
+    transition: background-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.guest-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f9f9f9;
+}
+
+.guest-count {
+    font-size: 1rem;
+    font-weight: 600;
+    width: 24px;
+    text-align: center;
+}
+
+/* Top Destinations */
+.destination-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.05);
+}
+
+.destination-card .label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: white;
+    padding: 1.5rem 1rem 1rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Special Offers */
+.offer-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    padding: 2rem;
+    color: white;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center;
+}
+
+.offer-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.offer-content {
+    position: relative;
+    z-index: 2;
+}
+
+.offer-btn {
+    margin-top: 1rem;
+    background-color: white;
+    color: #333;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 99px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.offer-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* ... (Keep all your existing CSS above this line) ... */
+
+/* ========= NEW STYLES FOR ADDED SECTIONS ========= */
+
+/* Why Choose Us Section */
+.why-us-item .icon-bg {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    background-color: #fff5e6; /* Light orange background */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+}
+
+.why-us-item:hover .icon-bg {
+    background-color: #ffedd5; /* A bit darker on hover */
+}
+
+.why-us-item .icon-bg img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Stays for Every Occasion Section */
+.occasion-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    height: 350px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.occasion-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.occasion-card:hover img {
+    transform: scale(1.05);
+}
+
+.occasion-card .occasion-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: white;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Testimonials Section */
+.testimonial-card {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.testimonial-card .rating {
+    color: #f59e0b; /* Amber-500 */
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+.testimonial-card .author {
+    font-weight: 600;
+    color: #374151; /* Gray-700 */
+}
+
+.main-header {
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+}
+
+.logo { 
+    height: 50px; 
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.right ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.right a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.right a:hover { 
+    color: var(--primary-color); 
+}
+
+/* --- AUTHENTICATION STYLES (LOGIN BUTTON & USER PROFILE) --- */
+#user-auth-section .btn-auth {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+    border: none;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#user-auth-section .btn-auth:hover { 
+    background-color: #0056b3; 
+}
+
+#user-auth-section .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+#user-auth-section #user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+#user-auth-section #user-name-display {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+#user-auth-section .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--box-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#user-auth-section .dropdown-content a {
+    padding: 12px 16px;
+    display: block;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.btn-google-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.btn-google-login:hover {
+    background-color: #357ae8;
+}
+
+.btn-google-login img {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.modal-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 1rem;
+}
+
+.main-footer {
+    background-color: #0A162A;
+    color: #ADB5BD;
+    padding: 4rem 1rem 0;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+.footer-col h3 { color: white; margin-bottom: 1rem; }
+.footer-col p { margin-bottom: 1rem; }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col li { margin-bottom: 0.5rem; }
+.footer-col a { color: #ADB5BD; text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: white; }
+.social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+.social-icons img { width: 24px; height: 24px; filter: grayscale(1) invert(1); opacity: 0.7;}
+.social-icons a:hover img { opacity: 1; }
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #343A40;
+}

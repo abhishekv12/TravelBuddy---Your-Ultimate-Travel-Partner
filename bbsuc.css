@@ -1,0 +1,264 @@
+body {
+    background-color: #f4f7f6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    padding: 20px;
+}
+
+.ticket-container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #f8f9fa;
+    border-bottom: 1px dashed #ccc;
+}
+
+.ticket-header .brand-logo {
+    height: 40px;
+}
+
+.ticket-header .ticket-title {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #0056b3;
+    font-weight: 600;
+}
+
+.ticket-header .operator-logo-area img {
+    max-height: 40px;
+}
+
+section {
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.booking-info {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item span {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.info-item strong {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.journey-details .journey-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.journey-details .route-point {
+    flex: 1;
+}
+
+.journey-details .route-point:last-child {
+    text-align: right;
+}
+
+.journey-details .city {
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: block;
+}
+
+.journey-details .point-label {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 4px;
+}
+
+.journey-details .point-details {
+    font-size: 1rem;
+    margin: 4px 0 0;
+    color: #000;
+}
+
+.journey-details .route-arrow {
+    font-size: 2.5rem;
+    color: #ccc;
+    padding: 0 20px;
+}
+
+.journey-details .journey-timings {
+    display: flex;
+    justify-content: space-around;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.journey-timings .time-item {
+    text-align: center;
+}
+.journey-timings span {
+    color: #555;
+    font-size: 0.9em;
+}
+.journey-timings strong {
+    display: block;
+    font-size: 1.1em;
+}
+
+.passenger-bus-details h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+.bus-meta {
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+.bus-meta span { color: #555; }
+
+.passenger-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.passenger-table th, .passenger-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.passenger-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.fare-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fare-breakdown {
+    flex: 1;
+}
+.fare-breakdown h3 { margin-top: 0; }
+.fare-item, .fare-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.fare-total {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.qr-code {
+    text-align: center;
+}
+.qr-code img {
+    display: block;
+    margin: 0 auto 5px auto;
+}
+.qr-code span {
+    font-size: 0.8em;
+    color: #777;
+}
+
+.ticket-footer {
+    background: #f8f9fa;
+    padding: 20px 30px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.ticket-footer h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+.ticket-footer ul {
+    padding-left: 20px;
+    margin: 0;
+}
+.ticket-footer li {
+    margin-bottom: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .booking-info, .journey-details .journey-route, .fare-details {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .journey-details .route-point, .journey-details .route-point:last-child {
+        text-align: left;
+    }
+    .journey-details .route-arrow {
+        display: none;
+    }
+}
+
+/* Add this to the bottom of your bbsuc.css file */
+
+.action-buttons {
+    text-align: center;
+    margin: 30px auto;
+    max-width: 800px;
+}
+
+.action-buttons button, .action-buttons a {
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    margin: 0 10px;
+}
+
+#download-btn {
+    background-color: #28a745; /* Green */
+    color: white;
+}
+
+#download-btn:hover {
+    background-color: #218838;
+}
+
+.home-btn {
+    background-color: #007bff; /* Blue */
+    color: white;
+}
+
+.home-btn:hover {
+    background-color: #0056b3;
+}

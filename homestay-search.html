@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - TravelBuddy</title>
+    <link rel="stylesheet" href="vila.css">
+    <link rel="stylesheet" href="homestay-search.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="#">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="search-results-page">
+        <div class="results-container">
+
+            <aside class="filters-sidebar">
+                <h3>Filter Results</h3>
+
+                <div class="filter-group">
+                    <label for="price-range">Price per night</label>
+                    <div class="price-input-container">
+                        <input type="range" id="price-range" name="price-range" min="1000" max="25000" value="25000">
+                        <span id="price-value">Up to ₹25,000</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Property Type</label>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="type-villa" name="type" value="Villa">
+                        <label for="type-villa">Villa</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="type-homestay" name="type" value="Homestay">
+                        <label for="type-homestay">Homestay</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="type-cottage" name="type" value="Cottage">
+                        <label for="type-cottage">Cottage</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Amenities</label>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="amenity-wifi" name="amenities" value="WiFi">
+                        <label for="amenity-wifi">Free WiFi</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="amenity-pool" name="amenities" value="Pool">
+                        <label for="amenity-pool">Swimming Pool</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="amenity-parking" name="amenities" value="Parking">
+                        <label for="amenity-parking">Free Parking</label>
+                    </div>
+                </div>
+
+                <button class="apply-filters-btn">Apply Filters</button>
+            </aside>
+
+            <section class="results-content">
+                <div class="results-summary">
+                    <h2>Stays in <span id="destination-name">...</span></h2>
+                    <p><span id="property-count">0</span> properties found</p>
+                </div>
+                <div id="properties-grid" class="properties-grid">
+                    <p class="loading-message">Finding the best stays for you...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 TravelBuddy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="homestay-search.js"></script>
+</body>
+
+</html>

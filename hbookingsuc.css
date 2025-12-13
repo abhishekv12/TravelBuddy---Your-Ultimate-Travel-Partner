@@ -1,0 +1,218 @@
+:root {
+    --primary-color: #007BFF;
+    --text-dark: #333;
+    --border-color: #e0e0e0;
+    --bg-light: #f8f9fa;
+    --success-color: #28a745;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+/* --- Confirmation Header --- */
+.confirmation-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.confirmation-header .fa-circle-check {
+    font-size: 4rem;
+    color: var(--success-color);
+}
+
+.confirmation-header h1 {
+    margin: 1rem 0 0.5rem;
+}
+
+.confirmation-header p {
+    color: #6c757d;
+}
+
+/* --- Voucher Styling --- */
+.voucher {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.voucher-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.voucher-header h2 {
+    margin: 0 0 5px 0;
+}
+
+.voucher-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.logo {
+    height: 40px;
+}
+
+.voucher-section {
+    padding: 1.5rem;
+}
+
+.voucher-section h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.8rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.voucher-section p {
+    margin: 0;
+}
+
+.hotel-details {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.hotel-details img {
+    border-radius: 8px;
+}
+
+.hotel-details h3 {
+    margin: 0 0 5px;
+}
+
+.star-rating {
+    color: #ffc107;
+}
+
+.stay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.room-price-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.room-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.inclusions-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.inclusions-list li {
+    margin-bottom: 5px;
+}
+
+.inclusions-list .fa-check {
+    color: var(--success-color);
+    margin-right: 8px;
+}
+
+.price-info {
+    text-align: right;
+}
+
+.price-info h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.price-info p {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.price-info #qr-code {
+    margin-top: 1rem;
+}
+
+/* --- Action Buttons --- */
+.action-buttons {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.action-buttons button,
+.action-buttons a {
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0 10px;
+    cursor: pointer;
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: var(--primary-color);
+}
+
+/* Add these styles for the new image overlay structure */
+.main-image-container {
+    position: relative;
+    padding: 0; /* Remove default padding for this section */
+}
+
+.main-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hotel-info-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: #fff;
+    box-sizing: border-box;
+}
+
+.hotel-info-overlay h3 {
+    margin: 0 0 5px;
+    font-size: 1.5rem;
+}
+
+.hotel-info-overlay p {
+    margin: 0;
+    font-size: 0.9rem;
+    max-width: 70%;
+}

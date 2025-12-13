@@ -1,0 +1,80 @@
+<!--trainbooking.html-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Trains - TravelBuddy</title>
+    <link rel="stylesheet" href="trainbooking.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Available Trains</h1>
+            <div id="route-info">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="filters-sidebar">
+            <h2>Filters</h2>
+
+            <div class="filter-group">
+                <h3>Departure Time</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="dep_before_6" data-start="0" data-end="5">
+                    <label for="dep_before_6">Before 6 AM</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="dep_6_12" data-start="6" data-end="11">
+                    <label for="dep_6_12">6 AM - 12 PM</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="dep_12_18" data-start="12" data-end="17">
+                    <label for="dep_12_18">12 PM - 6 PM</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="dep_after_18" data-start="18" data-end="23">
+                    <label for="dep_after_18">After 6 PM</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Train Class</h3>
+                <div id="class-filter-options">
+                </div>
+            </div>
+
+        </aside>
+
+        <main class="results-container">
+            <div class="bookingcards">
+            </div>
+            <p id="no-matches" style="display: none;">No trains match your current filter selection!</p>
+        </main>
+    </div>
+    <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon">
+                <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+    <script src="trainbooking.js"></script>
+    <script src="auth.js"></script>
+    <script type="module" src="firebaseauth.js"></script>
+</body>
+
+</html>

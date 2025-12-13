@@ -1,0 +1,7 @@
+.invert {
+    filter: invert(0);
+}
+
+.border{
+    border: 2px solid black;
+}

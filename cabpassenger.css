@@ -1,0 +1,135 @@
+/* cabpassenger.css */
+body {
+    background-color: #f4f4f4;
+}
+
+.review-page-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* --- Left Column --- */
+.review-details-section {
+    flex: 2;
+    min-width: 400px;
+}
+
+.review-details-section h2, .fare-summary-section h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.review-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.review-card h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.review-card p {
+    margin: 10px 0;
+    color: #555;
+    font-size: 1rem;
+}
+.review-card p span {
+    color: #333;
+    font-weight: 500;
+}
+
+.cab-info-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.cab-info-content img {
+    width: 120px;
+    height: auto;
+    border-radius: 6px;
+}
+.cab-info-content h4 { margin: 0 0 5px 0; }
+.cab-info-content p { margin: 0; color: #777; }
+
+/* Form Styles */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.form-group {
+    flex: 1;
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* --- Right Column --- */
+.fare-summary-section {
+    flex: 1;
+    min-width: 320px;
+}
+
+.summary-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: sticky; /* Makes it stay in view on scroll */
+    top: 20px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.total-fare {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.proceed-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.proceed-btn:hover {
+    background-color: #218838;
+}

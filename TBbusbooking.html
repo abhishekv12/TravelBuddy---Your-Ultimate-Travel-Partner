@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Bus - TravelBuddy</title>
+    <!-- <link rel="stylesheet" href="travel.css">  -->
+    <link rel="stylesheet" href="TBbusbooking.css">
+</head>
+
+<body>
+
+    <main class="booking-container">
+        <section class="search-summary">
+            <div class="route-info">
+                <h1 id="route-title">Loading route...</h1>
+                <p id="travel-date">On Loading date...</p>
+            </div>
+            <button class="modify-btn" onclick="window.location.href='travel.html'">Modify Search</button>
+        </section>
+
+        <div class="results-layout">
+            <aside class="filters-sidebar">
+                <h3>Filter By</h3>
+                <div class="filter-group">
+                    <h4>Bus Type</h4>
+                    <label><input type="checkbox" name="busType" value="AC"> A/C</label>
+                    <label><input type="checkbox" name="busType" value="Non-AC"> Non-A/C</label>
+                    <label><input type="checkbox" name="busType" value="Sleeper"> Sleeper</label>
+                    <label><input type="checkbox" name="busType" value="Seater"> Seater</label>
+                </div>
+                <hr>
+                <h3>Sort By</h3>
+                <div class="sort-group">
+                    <label><input type="radio" name="sort" value="price" checked> Price (Lowest)</label>
+                    <label><input type="radio" name="sort" value="departure"> Departure</label>
+                    <label><input type="radio" name="sort" value="duration"> Duration</label>
+                    <label><input type="radio" name="sort" value="rating"> Rating</label>
+                </div>
+            </aside>
+
+            <section class="bus-listings" id="bus-listings-container">
+                <p class="placeholder">Searching for buses...</p>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="copyright">
+            <p>Copyright © 2025 - www.travelbuddy.co.in. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="Tbbusbooking.js"></script>
+</body>
+
+</html>

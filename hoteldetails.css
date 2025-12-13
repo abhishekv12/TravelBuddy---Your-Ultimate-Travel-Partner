@@ -1,0 +1,337 @@
+:root {
+    --primary-color: #007BFF;
+    --orange-color: #f05e16;
+    --text-dark: #333;
+    --text-light: #6c757d;
+    --border-color: #e0e0e0;
+    --bg-light: #f8f9fa;
+    --star-color: #ffc107;
+    --card-shadow: 0 4px_12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* --- Loading State --- */
+.loading-text {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 40px;
+    color: var(--text-light);
+}
+
+/* --- Hotel Header --- */
+.hotel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+.hotel-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+.star-rating .fa-star {
+    color: var(--star-color);
+    font-size: 1.2rem;
+}
+
+/* --- Image Gallery --- */
+.image-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    height: 400px;
+    margin-bottom: 2rem;
+}
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+.main-image {
+    grid-row: 1 / 3;
+}
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* --- Main Content Layout --- */
+.main-details-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* --- About & Amenities Section --- */
+.section {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+}
+.section h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+.amenities-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    font-size: 0.9rem;
+}
+.amenities-list li {
+    list-style: none;
+}
+.amenities-list .fa-solid {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
+/* --- Room Options Section --- */
+.room-options-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+.filter-tag {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.filter-tag.active {
+    background-color: #e7f1ff;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Room Card --- */
+.room-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr;
+    gap: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: #fff;
+}
+.room-details h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+.room-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+.room-specs span i {
+    margin-right: 5px;
+}
+.room-inclusions {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+.room-inclusions li {
+    margin-bottom: 5px;
+}
+.room-inclusions .fa-check {
+    color: #28a745;
+    margin-right: 8px;
+}
+
+.room-price-section {
+    text-align: right;
+    border-left: 1px solid var(--border-color);
+    padding-left: 1.5rem;
+}
+.price-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+.price-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 5px 0;
+}
+.price-taxes {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+.book-now-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.book-now-btn:hover {
+    background-color: #0056b3;
+}
+
+/* --- Right Sidebar Cards --- */
+.sidebar-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 20px;
+}
+.sidebar-card h3 {
+    margin-top: 0;
+}
+.map-placeholder {
+    height: 150px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* --- Add these styles to your hoteldetails.css file --- */
+
+/* --- Header & Search Bar --- */
+.search-header {
+    background-color: #fff;
+    padding: 10px 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.logo { height: 45px; }
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    flex-grow: 1;
+}
+.search-item {
+    padding: 8px 15px;
+    border-right: 1px solid var(--border-color);
+    flex: 1;
+    position: relative;
+}
+.search-item label {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    font-weight: 500;
+    display: block;
+}
+.search-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 18px 25px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* --- Modifiable Header Styles --- */
+.hidden {
+    display: none !important;
+}
+.header-input {
+    width: 100%;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+}
+.header-display {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* --- City Suggestions --- */
+.input-container {
+    position: relative;
+}
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    z-index: 1001;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.suggestion-item:hover {
+    background-color: #f0f0f0;
+}

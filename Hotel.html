@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Hotels & Homestays - TravelBuddy</title>
+    <link rel="stylesheet" href="hotel.css">
+    <script src="https://cdn-tailwindcss.vercel.app/"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50">
+    <header>
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="myhotelbookings.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon">
+                <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+    <main>
+        <section class="hero-section relative bg-cover bg-center text-white"
+            style="background-image: url('hotelimg/hotback.jpg');">
+            <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+            <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-2">Find Your Perfect Stay</h1>
+                    <p class="text-lg md:text-xl text-gray-200">Book from over 1 million properties worldwide</p>
+                </div>
+
+                <div id="search-card"
+                    class="bg-white rounded-2xl shadow-xl max-w-5xl w-full mx-auto p-4 md:p-6 text-gray-900">
+                    <form id="booking-form" class="grid grid-cols-1 md:grid-cols-10 gap-4 items-end">
+
+                        <div class="relative md:col-span-3">
+                            <label for="location" class="block text-xs font-semibold text-gray-500 text-left mb-1">Where
+                                to</label>
+                            <input type="text" id="location" value="Mumbai"
+                                class="w-full border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-orange-500 text-lg font-semibold p-2"
+                                placeholder="e.g. - City, Landmark or Property">
+                            <div id="city-dropdown"
+                                class="hidden absolute top-full mt-2 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-30">
+                                <p class="p-3 font-bold text-gray-700 border-b">Popular Cities</p>
+                                <ul id="city-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="checkin"
+                                class="block text-xs font-semibold text-gray-500 text-left mb-1">Check-in</label>
+                            <input type="date" id="checkin"
+                                class="w-full border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-orange-500 text-lg font-semibold p-2">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="checkout"
+                                class="block text-xs font-semibold text-gray-500 text-left mb-1">Check-out</label>
+                            <input type="date" id="checkout"
+                                class="w-full border-0 border-b-2 border-gray-200 focus:ring-0 focus:border-orange-500 text-lg font-semibold p-2">
+                        </div>
+
+                        <div class="relative md:col-span-3">
+                            <label for="guests-display"
+                                class="block text-xs font-semibold text-gray-500 text-left mb-1">Guests & Rooms</label>
+                            <div id="guests-display"
+                                class="w-full cursor-pointer border-0 border-b-2 border-gray-200 text-lg font-semibold p-2 text-left flex justify-between items-center">
+                                <span id="guests-summary">2 Adults | 1 Room</span>
+                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                            <div id="guests-dropdown"
+                                class="hidden absolute top-full mt-2 w-72 bg-white border border-gray-200 rounded-lg shadow-lg p-4 z-20 right-0">
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <p class="font-semibold">Adults</p>
+                                            <p class="text-xs text-gray-500">Ages 13+</p>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <button type="button" class="guest-btn minus" data-type="adults">-</button>
+                                            <span id="adults-count" class="guest-count">2</span>
+                                            <button type="button" class="guest-btn plus" data-type="adults">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <p class="font-semibold">Children</p>
+                                            <p class="text-xs text-gray-500">Ages 2-12</p>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <button type="button" class="guest-btn minus"
+                                                data-type="children">-</button>
+                                            <span id="children-count" class="guest-count">0</span>
+                                            <button type="button" class="guest-btn plus" data-type="children">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <p class="font-semibold">Rooms</p>
+                                        <div class="flex items-center gap-3">
+                                            <button type="button" class="guest-btn minus" data-type="rooms">-</button>
+                                            <span id="rooms-count" class="guest-count">1</span>
+                                            <button type="button" class="guest-btn plus" data-type="rooms">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" id="apply-guests"
+                                    class="w-full mt-4 bg-orange-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors">Apply</button>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-10">
+                            <button type="submit"
+                                class="w-full mt-4 bg-orange-500 text-white font-bold py-3 px-4 rounded-lg text-lg hover:bg-orange-600 transition-transform transform hover:scale-105">SEARCH
+                                HOTELS</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Top Destinations</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    <a href="#" class="destination-card"><img src="hotelimg/goa.jpg.png" alt="Goa">
+                        <div class="label">Goa</div>
+                    </a>
+                    <a href="#" class="destination-card"><img src="hotelimg/jaipur.jpg.png" alt="Jaipur">
+                        <div class="label">Jaipur</div>
+                    </a>
+                    <a href="#" class="destination-card"><img src="hotelimg/mumbai-dest.jpg.png" alt="Mumbai">
+                        <div class="label">Mumbai</div>
+                    </a>
+                    <a href="#" class="destination-card"><img src="hotelimg/delhi-dest.jpg.png" alt="Delhi">
+                        <div class="label">Delhi</div>
+                    </a>
+                    <a href="#" class="destination-card">
+                        <img src="hotelimg/bangl.png" alt="Bangalore">
+                        <div class="label">Bangalore</div>
+                    </a>
+                    <a href="#" class="destination-card">
+                        <img src="hotelimg/kedar.png" alt="Chennai">
+                        <div class="label">UttraKhand</div>
+                    </a>
+                    <a href="#" class="destination-card">
+                        <img src="hotelimg/agra.png" alt="Agra">
+                        <div class="label">Agra</div>
+                    </a>
+                    <a href="#" class="destination-card">
+                        <img src="hotelimg/Ahme.png" alt="Chandigarh">
+                        <div class="label">Ahemdabad</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Special Offers</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="offer-card" style="background-image: url('hotelimg/offer1.png');">
+                        <div class="offer-content">
+                            <h3 class="text-2xl font-bold">Luxury Stays</h3>
+                            <p>Get up to 30% off on 5-star hotels.</p>
+                            <button class="offer-btn">Explore Deals</button>
+                        </div>
+                    </div>
+                    <div class="offer-card" style="background-image: url('hotelimg/offer2.png');">
+                        <div class="offer-content">
+                            <h3 class="text-2xl font-bold">Beach Getaways</h3>
+                            <p>Enjoy special rates on beachside resorts.</p>
+                            <button class="offer-btn">Find Resorts</button>
+                        </div>
+                    </div>
+                    <div class="offer-card" style="background-image: url('hotelimg/city.png');">
+                        <div class="offer-content">
+                            <h3 class="text-2xl font-bold">City Breaks</h3>
+                            <p>Explore vibrant cities with our exclusive hotel deals.</p>
+                            <button class="offer-btn">Discover Deals</button>
+                        </div>
+                    </div>
+                    <div class="offer-card" style="background-image: url('hotelimg/mr.png');">
+                        <div class="offer-content">
+                            <h3 class="text-2xl font-bold">Mountain Retreats</h3>
+                            <p>Find peace in our secluded and serene mountain lodges.</p>
+                            <button class="offer-btn">Book Your Escape</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Why Choose Us?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                    <div class="why-us-item">
+                        <div class="icon-bg"><img src="svgs/pricetag.svg" alt="Price Tag Icon"></div>
+                        <h3 class="text-lg font-bold mt-4 mb-2">Best Price Guarantee</h3>
+                        <p class="text-gray-600 text-sm">Find and book at the lowest price. We guarantee it.</p>
+                    </div>
+                    <div class="why-us-item">
+                        <div class="icon-bg"><img src="svgs/hotel.svg" alt="Hotel Icon"></div>
+                        <h3 class="text-lg font-bold mt-4 mb-2">Wide Selection</h3>
+                        <p class="text-gray-600 text-sm">Over 1 million hotels, resorts, villas, and homestays.</p>
+                    </div>
+                    <div class="why-us-item">
+                        <div class="icon-bg"><img src="svgs/support2.svg" alt="Support Icon"></div>
+                        <h3 class="text-lg font-bold mt-4 mb-2">24/7 Customer Support</h3>
+                        <p class="text-gray-600 text-sm">We're here to help you anytime, anywhere.</p>
+                    </div>
+                    <div class="why-us-item">
+                        <div class="icon-bg"><img src="svgs/safty-sheild.svg" alt="Shield Icon"></div>
+                        <h3 class="text-lg font-bold mt-4 mb-2">Secure Payments</h3>
+                        <p class="text-gray-600 text-sm">Book with confidence using our secure payment gateway.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Stays for Every Occasion</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="occasion-card">
+                        <img src="hotelimg/family.png" alt="Family vacation">
+                        <div class="occasion-label">Family Friendly</div>
+                    </div>
+                    <div class="occasion-card">
+                        <img src="hotelimg/romantic.png" alt="Romantic getaway">
+                        <div class="occasion-label">Romantic Getaways</div>
+                    </div>
+                    <div class="occasion-card">
+                        <img src="hotelimg/business.png" alt="Business travel">
+                        <div class="occasion-label">Business Travel</div>
+                    </div>
+                    <div class="occasion-card">
+                        <img src="hotelimg/buudget.png" alt="Budget stay">
+                        <div class="occasion-label">Budget Stays</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">What Our Guests Say</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="testimonial-card">
+                        <p class="text-gray-600">"Booking was incredibly easy and fast. Found the perfect hotel for our
+                            family vacation in Goa. Highly recommended!"</p>
+                        <div class="rating">★★★★★</div>
+                        <div class="author">- Priya S., Bangalore</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="text-gray-600">"TravelBuddy had the best prices compared to other sites. The customer
+                            support was also very helpful when I had a query."</p>
+                        <div class="rating">★★★★★</div>
+                        <div class="author">- Rohan M., Delhi</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="text-gray-600">"I use TravelBuddy for all my business trips. The selection of hotels
+                            near corporate hubs is excellent. A seamless experience."</p>
+                        <div class="rating">★★★★★</div>
+                        <div class="author">- Anjali V., Mumbai</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col about-col">
+                <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo">
+                <p>Your one-stop travel partner for flights, trains, hotels and more. Plan your perfect trip with
+                    TravelBuddy today.</p>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><img src="svgs/facebook.svg" alt="Facebook"></a>
+                    <a href="#" title="Instagram"><img src="svgs/insta.svg" alt="Instagram"></a>
+                    <a href="#" title="X/Twitter"><img src="svgs/x.svg" alt="X"></a>
+                    <a href="#" title="YouTube"><img src="svgs/youtube.svg" alt="YouTube"></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="Tbflight.html">Flights</a></li>
+                    <li><a href="TBTrain.html">Trains</a></li>
+                    <li><a href="Hotel.html">Hotels</a></li>
+                    <li><a href="Tbcabs.html">Cabs</a></li>
+                    <li><a href="TBbus.html">Bus</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>📞 1800-111-321</p>
+                <p>✉️ support@travelbuddy.com</p>
+                <p>📍 Mumbai, Maharashtra, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 TravelBuddy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Hotel.js"></script>
+    <script type="module" src="Tblogin.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseauth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!-- Tblogin.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TravelBuddy Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Tblogin.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Login to TravelBuddy</h2>
+
+        <div class="section">
+            <h3>Google Login</h3>
+            <button onclick="googleLogin()" class="btngoogle">
+            <img id="glogo" src="img/glogo.png" alt="">
+            <span>Continue with Google</span>
+        </button>
+        </div>
+
+        <div class="section">
+            <h3>Phone Number Login</h3>
+            <input type="text" id="phoneNumber" placeholder="+91XXXXXXXXXX">
+            <div id="recaptcha-container"></div>
+            <button onclick="sendOTP()" class="btn">Send OTP</button>
+            <input type="text" id="otpCode" placeholder="Enter OTP">
+            <button onclick="verifyOTP()" class="btn">Verify OTP</button>
+            <p id="otpMessage"></p>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script type="module" src="Tblogin.js"></script>
+</body>
+
+</html>

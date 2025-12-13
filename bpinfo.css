@@ -1,0 +1,228 @@
+/* Main Layout */
+.payment-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 30px auto;
+    gap: 30px;
+    padding: 0 15px;
+    align-items: flex-start;
+}
+.details-section {
+    flex: 3;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.summary-section {
+    flex: 1.5;
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    position: sticky;
+    top: 20px;
+}
+h2, h3 {
+    margin-top: 0;
+}
+/* Passenger Form Styling */
+.passenger-form {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #fafafa;
+}
+.passenger-form legend {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0 10px;
+    margin-left: 10px;
+    color: #34495e;
+}
+.form-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 15px;
+}
+.form-group label {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #333;
+}
+.form-group input, .form-group select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+/* Contact Details */
+.contact-details {
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+.contact-details legend {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0 10px;
+    margin-left: 10px;
+}
+.contact-details p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0;
+}
+/* Summary Section */
+.trip-info p {
+    margin: 5px 0 10px;
+}
+.trip-info .route {
+    font-size: 1.2rem;
+}
+.summary-section hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+.summary-item, .total-amount {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+.summary-item strong {
+    text-align: right;
+}
+.total-amount {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #c0392b;
+}
+.pay-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background-color: #27ae60;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+.pay-button:hover {
+    background-color: #229954;
+}
+
+
+.main-header {
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+}
+
+.logo { 
+    height: 50px; 
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.right ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.right a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.right a:hover { 
+    color: var(--primary-color); 
+}
+
+/* --- AUTHENTICATION STYLES (LOGIN BUTTON & USER PROFILE) --- */
+#user-auth-section .btn-auth {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+    border: none;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#user-auth-section .btn-auth:hover { 
+    background-color: #0056b3; 
+}
+
+#user-auth-section .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+#user-auth-section #user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+#user-auth-section #user-name-display {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+#user-auth-section .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--box-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#user-auth-section .dropdown-content a {
+    padding: 12px 16px;
+    display: block;
+}

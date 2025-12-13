@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - TravelBuddy</title>
+    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="buspassenger.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="my_busbookings.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="booking-container">
+        <div class="selection-panel">
+            <div class="trip-summary-header">
+                <h2 id="bus-operator">Loading Bus Details...</h2>
+                <p id="trip-details">From → To on Date</p>
+            </div>
+            
+            <div class="points-selection">
+                <div class="point-group">
+                    <label for="boarding-point">Boarding Point</label>
+                    <select id="boarding-point" name="boarding-point"></select>
+                </div>
+                <div class="point-group">
+                    <label for="dropping-point">Dropping Point</label>
+                    <select id="dropping-point" name="dropping-point"></select>
+                </div>
+            </div>
+
+            <div class="seat-legend">
+                <span><span class="seat-box available"></span> Available</span>
+                <span><span class="seat-box selected"></span> Selected</span>
+                <span><span class="seat-box booked"></span> Booked</span>
+            </div>
+            <div class="bus-layout">
+                <div class="bus-deck">
+                    <h4>Lower Deck</h4>
+                    <div class="driver-seat">Driver</div>
+                    <div id="lower-deck" class="deck-grid"></div>
+                </div>
+                <div class="bus-deck">
+                    <h4>Upper Deck</h4>
+                    <div id="upper-deck" class="deck-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="booking-summary">
+            <h3>Booking Summary</h3>
+            <div class="summary-item">
+                <span>Boarding Point</span>
+                <strong id="summary-boarding">Please Select</strong>
+            </div>
+            <div class="summary-item">
+                <span>Dropping Point</span>
+                <strong id="summary-dropping">Please Select</strong>
+            </div>
+            <hr>
+            <div class="summary-item">
+                <span>Selected Seats</span>
+                <strong id="summary-seats">None</strong>
+            </div>
+            <div class="total-amount">
+                <span>Total Amount</span>
+                <strong>₹ <span id="summary-total-amount">0</span></strong>
+            </div>
+            <button id="proceed-btn" class="proceed-button" disabled>Enter Passenger Details</button>
+        </aside>
+    </main>
+
+    <script src="buspassenger.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseauth.js"></script>
+</body>
+</html>

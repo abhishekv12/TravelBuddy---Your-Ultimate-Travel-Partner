@@ -1,0 +1,153 @@
+/* passenger.css */
+:root {
+    --primary-color: #0062E6;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --bg-light: #FFFFFF;
+    --bg-page: #F4F7F9;
+    --border-color: #DEE2E6;
+    --warning-bg: #fff3cd;
+    --warning-border: #ffeeba;
+    --font-family: 'Roboto', sans-serif;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+}
+
+.page-header {
+    background-color: var(--bg-light);
+    padding: 0.75rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.logo {
+    height: 50px;
+}
+
+.page-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.content-column {
+    flex: 1;
+    min-width: 65%;
+}
+
+.sidebar-column {
+    flex: 1;
+    min-width: 30%;
+    position: sticky;
+    top: 2rem;
+}
+
+.card {
+    background-color: var(--bg-light);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Train Summary Card */
+.train-summary-card .level1 { padding-bottom: 1rem; border-bottom: 1px dashed var(--border-color); }
+.train-summary-card .trainname { font-size: 1.5rem; font-weight: 700; text-align: center; }
+.train-summary-card .level2 { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+.train-summary-card .dept, .train-summary-card .arri { font-size: 1.1rem; font-weight: 500; }
+.train-summary-card .selected-class { text-align: center; }
+.train-summary-card .cl { display: block; font-size: 0.9rem; color: var(--text-light); }
+.train-summary-card .s-class { font-size: 1.1rem; font-weight: bold; }
+.train-summary-card .note { text-align: center; font-size: 0.8rem; color: var(--text-light); padding-top: 1rem; border-top: 1px dashed var(--border-color); }
+
+/* Passenger Details */
+.info-banner {
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+}
+.info-banner p { margin: 0; font-size: 0.9rem; }
+
+.passenger-row {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    position: relative;
+}
+.passenger-row h3 { margin: 0 0 1rem 0; font-size: 1.1rem; }
+.passenger-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+.passenger-row input, .passenger-row select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+.passenger-row .remove-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: none; border: none; font-size: 1.5rem; color: #dc3545;
+    cursor: pointer; line-height: 1;
+}
+
+.add-passenger-controls { margin-top: 1rem; }
+.add-passenger-btn { background: none; border: 1px dashed var(--primary-color); color: var(--primary-color); font-weight: bold; padding: 0.75rem; width: 100%; border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease; }
+.add-passenger-btn:hover { background-color: #e9f2ff; }
+.info-text { font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem; }
+
+/* Contact Details */
+.subtitle { color: var(--text-light); margin-top: -1rem; margin-bottom: 1.5rem; }
+.contact-form { display: grid; gap: 1rem; }
+.input-group { display: flex; flex-direction: column; }
+.input-group label { margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+.input-group input { padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; }
+.phone-input { display: flex; }
+.phone-input span { padding: 0.75rem; background-color: #eee; border: 1px solid var(--border-color); border-right: none; border-radius: 6px 0 0 6px; }
+.phone-input input { border-radius: 0 6px 6px 0; }
+.input-error { border: 1px solid #dc3545 !important; }
+
+/* Fare Summary */
+.fare-summary-card h3 { margin: 0; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+.fare-details { margin-top: 1rem; }
+.fare-row { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 1rem; }
+.fare-row.total { font-weight: 700; font-size: 1.25rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); }
+.fare-amount { font-weight: bold; }
+
+/* Action Buttons */
+.action-buttons { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.back-btn, .continue-btn { padding: 0.8rem 1.5rem; font-size: 1rem; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; }
+.back-btn { background-color: #eee; color: var(--text-dark); }
+.continue-btn { background-color: #ff8c00; color: white; }
+
+/* Responsive */
+@media(max-width: 900px) {
+    .page-container { flex-direction: column-reverse; }
+    .sidebar-column { position: static; width: 100%; }
+}
+@media(max-width: 600px) {
+    .passenger-inputs { grid-template-columns: 1fr; }
+    .action-buttons { flex-direction: column; gap: 1rem; }
+    .back-btn, .continue-btn { width: 100%; }
+}

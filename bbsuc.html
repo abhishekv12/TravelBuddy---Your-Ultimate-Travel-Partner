@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bus Ticket</title>
+    <link rel="stylesheet" href="bbsuc.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="ticket-container" id="busTicket">
+        <header class="ticket-header">
+            <div class="logo-area">
+                <img src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo" class="brand-logo">
+                <h2 class="ticket-title">E-Ticket / M-Ticket</h2>
+            </div>
+            <div class="operator-logo-area">
+                 <img src="https://placehold.co/120x40?text=Bus+Operator" alt="Operator Logo" id="operator-logo">
+            </div>
+        </header>
+        <section class="booking-info">
+            <div class="info-item">
+                <span>PNR / Ticket Number</span>
+                <strong id="pnr-number">NA</strong>
+            </div>
+            <div class="info-item">
+                <span>Booking ID</span>
+                <strong id="booking-id">NA</strong>
+            </div>
+            <div class="info-item">
+                <span>Booking Date</span>
+                <strong id="booking-date">NA</strong>
+            </div>
+        </section>
+        <section class="journey-details">
+            <div class="journey-route">
+                <div class="route-point">
+                    <span class="city" id="from-city">START CITY</span>
+                    <span class="point-label">Boarding Point</span>
+                    <p class="point-details" id="boarding-point">Not Available</p>
+                </div>
+                <div class="route-arrow">→</div>
+                <div class="route-point">
+                    <span class="city" id="to-city">END CITY</span>
+                    <span class="point-label">Dropping Point</span>
+                    <p class="point-details" id="dropping-point">Not Available</p>
+                </div>
+            </div>
+            <div class="journey-timings">
+                <div class="time-item">
+                    <span>Departure</span>
+                    <strong id="departure-datetime">NA</strong>
+                </div>
+                <div class="time-item">
+                    <span>Est. Arrival</span>
+                    <strong id="arrival-datetime">NA</strong>
+                </div>
+            </div>
+        </section>
+        <section class="passenger-bus-details">
+            <div class="bus-meta">
+                <span>Bus Operator:</span> <strong id="bus-operator">NA</strong>
+            </div>
+            <div class="bus-meta">
+                <span>Bus Type:</span> <strong id="bus-type">NA</strong>
+            </div>
+            
+            <h3>Passenger Details</h3>
+            <table class="passenger-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Age / Gender</th>
+                        <th>Seat No(s).</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="passenger-list">
+                    </tbody>
+            </table>
+        </section>
+        <section class="fare-details">
+            <div class="fare-breakdown">
+                <h3>Fare Details</h3>
+                <div class="fare-item">
+                    <span>Base Fare</span>
+                    <span id="base-fare">₹ 0.00</span>
+                </div>
+                <div class="fare-item">
+                    <span>Taxes & Fees</span>
+                    <span id="taxes-fees">₹ 0.00</span>
+                </div>
+                <div class="fare-total">
+                    <span>Total Amount Paid</span>
+                    <strong id="total-fare">₹ 0.00</strong>
+                </div>
+            </div>
+            <div class="qr-code">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=BookingID:TB12345678" alt="QR Code" id="qr-code-img">
+                <span>Scan for details</span>
+            </div>
+        </section>
+        <footer class="ticket-footer">
+            <h4>Important Information:</h4>
+            <ul>
+                <li>Please carry a valid photo ID (Aadhaar, Passport, Driving License) for verification.</li>
+                <li>Please arrive at the boarding point at least 15 minutes before the scheduled departure.</li>
+                <li>Baggage allowance is at the sole discretion of the bus operator.</li>
+                <li>For cancellations, please refer to the cancellation policy on our website.</li>
+                <li>Contact Operator: <strong id="operator-contact">+91-XXXXXXXXXX</strong> | Customer Care: <strong id="care-contact">1800-123-4567</strong></li>
+            </ul>
+        </footer>
+    </div>
+
+    <div class="action-buttons">
+        <button id="download-btn">Download Ticket</button>
+        <a href="TBbus.html" class="home-btn">Go to Homepage</a>
+    </div>
+
+    <script src="bbsuc.js"></script>
+</body>
+</html>

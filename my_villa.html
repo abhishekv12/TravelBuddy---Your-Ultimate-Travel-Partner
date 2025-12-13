@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Villa Bookings - TravelBuddy</title>
+    <link rel="stylesheet" href="vila.css"> 
+    <link rel="stylesheet" href="my_villa.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="TravelBuddy Logo"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="bookings-container">
+        <h1>My Villa & Homestay Bookings</h1>
+
+        <div id="logged-out-view" style="display: none;" class="logged-out-message">
+            <h2>Please Log In</h2>
+            <p>You need to be logged in to see your booking history.</p>
+            </div>
+        
+        <div id="bookings-list">
+            <p>Loading your bookings...</p>
+        </div>
+    </main>
+
+    <script type="module" src="my_villa.js"></script>
+</body>
+</html>

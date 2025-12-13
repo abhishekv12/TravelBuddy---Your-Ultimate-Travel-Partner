@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Flight Ticket</title>
+    <link rel="stylesheet" href="flightticket.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+
+
+<body>
+    <div class="action-buttons">
+        <button id="download-btn">Download Ticket</button>
+        <a href="Tbflight.html" class="home-btn">Go to Homepage</a>
+    </div>
+
+    <div class="ticket-container" id="flightTicket">
+        <div class="ticket-main">
+            <div class="ticket-header">
+                <div class="airline-info">
+                    <img id="ticketAirlineLogo" src="" alt="Airline Logo" class="airline-logo">
+                    <span id="ticketAirline" class="airline-name"></span>
+                </div>
+                <span class="boarding-pass-label">BOARDING PASS</span>
+            </div>
+
+            <div class="passenger-info">
+                <div class="info-item">
+                    <span>PASSENGER NAME</span>
+                    <strong id="ticketPassengerName"></strong>
+                </div>
+            </div>
+
+            <div class="flight-route">
+                <div class="route-section from">
+                    <strong id="ticketFromCity"></strong>
+                    <p id="ticketFromAirport"></p>
+                </div>
+                <div class="route-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M22 12.0001C22 11.8431 21.948 11.6931 21.854 11.5741L18 6.6001V3.5001C18 3.2241 17.776 3.0001 17.5 3.0001H16.5C16.224 3.0001 16 3.2241 16 3.5001V6.6001L12.146 1.5741C12.052 1.4511 11.907 1.3931 11.755 1.4211C11.602 1.4491 11.479 1.5561 11.432 1.7031L11 3.0001H3C2.448 3.0001 2 3.4481 2 4.0001V11.0001H11L15.432 19.7031C15.479 19.8491 15.602 19.9571 15.755 19.9851C15.907 20.0131 16.052 19.9551 16.146 19.8321L20 15.0001V18.5001C20 18.7761 20.224 19.0001 20.5 19.0001H21.5C21.776 19.0001 22 18.7761 22 18.5001V12.0001Z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="route-section to">
+                    <strong id="ticketToCity"></strong>
+                    <p id="ticketToAirport"></p>
+                </div>
+            </div>
+
+            <div class="flight-details-grid">
+                <div class="info-item"><span>FLIGHT</span><strong id="ticketFlightNo"></strong></div>
+                <div class="info-item"><span>GATE</span><strong id="ticketGate"></strong></div>
+                <div class="info-item"><span>SEAT</span><strong id="ticketSeat"></strong></div>
+                <div class="info-item"><span>DATE</span><strong id="ticketDate"></strong></div>
+                <div class="info-item"><span>DEPARTS</span><strong id="ticketDepTime"></strong></div>
+                <div class="info-item"><span>CLASS</span><strong id="ticketClass">ECONOMY</strong></div>
+            </div>
+
+            <div class="barcode-section">
+                <img id="barcode" src="https://barcode.tec-it.com/barcode.ashx?data=TB12345678&code=Code128&dpi=96"
+                    alt="Barcode">
+                <span id="ticketBookingId"></span>
+            </div>
+        </div>
+        <div class="ticket-stub">
+            <div class="stub-header">
+                <img id="stubAirlineLogo" src="" alt="Airline Logo" class="airline-logo-small">
+            </div>
+            <div class="info-item"><span>PASSENGER</span><strong id="stubPassengerName"></strong></div>
+            <div class="info-item"><span>FLIGHT</span><strong id="stubFlightNo"></strong></div>
+            <div class="route-stub">
+                <div class="info-item"><span>FROM</span><strong id="stubFromCity"></strong></div>
+                <div class="info-item"><span>TO</span><strong id="stubToCity"></strong></div>
+            </div>
+            <div class="info-item"><span>DATE</span><strong id="stubDate"></strong></div>
+            <div class="info-item"><span>SEAT</span><strong id="stubSeat"></strong></div>
+            <div class="qr-code-section">
+                <img id="qrCode" src="" alt="QR Code">
+            </div>
+        </div>
+    </div>
+
+    <script src="flightticket.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+:root {
+    --primary-color: #007BFF;
+    --orange-color: #f05e16;
+    --text-dark: #333;
+    --text-light: #6c757d;
+    --border-color: #e0e0e0;
+    --bg-light: #f8f9fa;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+}
+
+/* --- Header & Search Bar --- */
+.search-header {
+    background-color: #fff;
+    padding: 10px 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.logo { height: 45px; }
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    flex-grow: 1;
+}
+.search-item {
+    padding: 8px 15px;
+    border-right: 1px solid var(--border-color);
+    flex: 1;
+}
+.search-item label {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    font-weight: 500;
+    display: block;
+}
+.search-item span {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.search-button {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 18px 25px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* --- Main Layout --- */
+.main-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px 5%;
+    align-items: flex-start;
+}
+
+/* --- Filter Sidebar --- */
+.filters-sidebar {
+    flex: 0 0 260px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+}
+.filters-sidebar h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+.filter-group {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.filter-group:last-child { border-bottom: none; }
+.filter-group h4 {
+    font-size: 1rem;
+    margin: 0 0 10px 0;
+}
+.filter-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* --- Results Main Area --- */
+.results-main {
+    flex: 1;
+}
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.results-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+.sort-by span {
+    font-weight: 500;
+    margin-right: 10px;
+}
+.sort-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.sort-btn.active {
+    background-color: #e7f1ff;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Hotel Card --- */
+.hotel-card {
+    display: flex;
+    gap: 20px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 20px;
+}
+.hotel-image-gallery { flex-shrink: 0; }
+.main-image {
+    width: 240px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.thumbnail-container {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+.thumbnail-container img {
+    width: 55px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.hotel-details { flex-grow: 1; }
+.sponsored-tag {
+    background-color: #f0f0f0;
+    color: var(--text-light);
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+.hotel-name {
+    font-size: 1.4rem;
+    margin: 0;
+}
+.hotel-location {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin: 5px 0 15px 0;
+}
+.amenities-list {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.booking-info {
+    text-align: right;
+    min-width: 180px;
+}
+.rating-box {
+    background-color: #28a745;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 8px 8px 8px 0;
+    display: inline-block;
+    font-weight: 600;
+}
+.rating-box span { font-size: 0.8rem; }
+.price-section { margin: 20px 0; }
+.original-price {
+    text-decoration: line-through;
+    color: var(--text-light);
+}
+.current-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--orange-color);
+}
+.price-note {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+.view-rooms-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.loading-text {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 40px;
+    color: var(--text-light);
+}
+
+/* --- Additions for Modifiable Header --- */
+.hidden {
+    display: none !important;
+}
+
+.header-input {
+    width: 100%;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+}
+
+.header-display {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* --- Additions for City Suggestion Dropdown --- */
+.search-item {
+    position: relative; /* This is crucial for positioning the dropdown */
+}
+
+.input-container {
+    position: relative;
+}
+
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    z-index: 1001;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.suggestion-item:hover {
+    background-color: #f0f0f0;
+}

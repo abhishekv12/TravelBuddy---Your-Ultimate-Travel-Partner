@@ -1,0 +1,653 @@
+/* Tbflight-complete.css */
+
+/* 1. GLOBAL STYLES & VARIABLES */
+:root {
+    --primary-color: #0062E6;
+    --secondary-color: #00A2FF;
+    --accent-color: #FFC400;
+    --text-dark: #212529;
+    --text-light: #6c757d;
+    --bg-light: #FFFFFF;
+    --bg-page: #F8F9FA;
+    --border-color: #DEE2E6;
+    --font-family: 'Poppins', sans-serif;
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: var(--bg-page);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* 2. HEADER & NAVBAR */
+/* --- HEADER & NAVBAR --- */
+.main-header {
+    background-color: var(--bg-light);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+}
+
+.logo { 
+    height: 50px; 
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.right ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.right a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.right a:hover { 
+    color: var(--primary-color); 
+}
+
+/* --- AUTHENTICATION STYLES (LOGIN BUTTON & USER PROFILE) --- */
+#user-auth-section .btn-auth {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+    border: none;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#user-auth-section .btn-auth:hover { 
+    background-color: #0056b3; 
+}
+
+#user-auth-section .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+#user-auth-section #user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+}
+
+#user-auth-section #user-name-display {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+#user-auth-section .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--box-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#user-auth-section .dropdown-content a {
+    padding: 12px 16px;
+    display: block;
+}
+/* 3. HERO SECTION */
+.flight-hero {
+    background: linear-gradient(rgba(10, 22, 42, 0.6), rgba(10, 22, 42, 0.6)), url('https://images.unsplash.com/photo-1530521954074-e64f6810b32d?fit=crop&w=1500&q=80') no-repeat center center/cover;
+    padding: 4rem 1rem 10rem 1rem;
+    text-align: center;
+    color: white;
+}
+.hero-content h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.hero-content p { font-size: 1.1rem; opacity: 0.9; }
+
+/* 4. SEARCH FORM CARD */
+.fandt {
+    max-width: 1000px;
+    margin: 2rem auto 0 auto; /* Pulls form up */
+    background: var(--bg-light);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 5;
+    text-align: left;
+}
+.service-nav {
+    display: flex;
+    background-color: #F1F3F5;
+    padding: 0.5rem;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+.service-nav .item {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 0;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+.service-nav .item:hover { color: var(--text-dark); }
+.service-nav .item.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+#flightSearchForm { padding: 1.5rem 2rem; }
+
+.search-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.input-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+.fromf, .Dep, .Travclass {
+    flex: 1;
+    padding: 0.5rem;
+    position: relative;
+}
+.input-group label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+.input-group input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.swap-btn {
+    align-self: center;
+    background: #F1F3F5;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    transition: all 0.2s;
+}
+.swap-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: rotate(180deg);
+}
+.search-button-container { text-align: center; margin-top: 1.5rem; }
+.search {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 98, 230, 0.3);
+}
+
+/* (Suggestions and Calendar styles from previous answer can be reused here) */
+.suggestions-list, #calendar { /* Add your detailed styles here */ z-index: 10; }
+
+/* 5. PAGE SECTIONS (DEALS, BENEFITS) */
+.page-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+}
+.page-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+.deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+.deal-card {
+    background-color: var(--bg-light);
+    border-radius: 12px;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+.deal-card:hover { transform: translateY(-5px); }
+.deal-card img { width: 100%; height: 200px; object-fit: cover; }
+.deal-info { padding: 1.5rem; }
+.deal-info h3 { margin: 0 0 0.5rem; }
+.deal-info p { margin: 0 0 1rem; color: var(--text-light); }
+.deal-link {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.benefits-section { background-color: white; }
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+.benefit-item img { height: 60px; margin-bottom: 1rem; }
+
+/* 6. FOOTER */
+.main-footer {
+    background-color: #0A162A;
+    color: #ADB5BD;
+    padding-top: 4rem;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+.footer-col h3 { color: white; margin-bottom: 1rem; }
+.footer-col p { margin-bottom: 1rem; }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col li { margin-bottom: 0.5rem; }
+.footer-col a { color: #ADB5BD; text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: white; }
+.footer-col input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #495057;
+    background: #212529;
+    color: white;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+}
+.footer-col button {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.social-icons a {
+    color: white;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    text-decoration: none;
+    /* Add real icons here */
+}
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #343A40;
+}
+
+/* 7. RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .search-fields { grid-template-columns: 1fr; }
+    .hero-content h1 { font-size: 2rem; }
+    .right ul { display: none; } /* Basic mobile menu handling */
+}
+/* --- New Styles for Airport Suggestion List --- */
+
+/* The main container for the dropdown list */
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 300px; /* Adjust width as needed */
+    max-height: 250px;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    margin-top: 8px;
+    padding: 0.5rem 0;
+    list-style: none;
+    display: none; /* Hidden by default */
+}
+
+/* Individual list items */
+.suggestions-list li {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover effect for list items */
+.suggestions-list li:hover {
+    background-color: #f5f5f5;
+}
+
+/* Styling for the content inside each list item */
+.suggestion-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.suggestion-item .city-code {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.suggestion-item .airport-name {
+    font-size: 0.8rem;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Custom scrollbar for a cleaner look */
+.suggestions-list::-webkit-scrollbar {
+    width: 6px;
+}
+.suggestions-list::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
+}
+.suggestions-list::-webkit-scrollbar-track {
+    background-color: #f5f5f5;
+}
+
+
+/* --- ✅ START: UPDATED STYLES FOR FROM/TO FIELDS (IMAGE STYLE) --- */
+.location-group {
+    grid-column: 1 / -1; 
+    display: flex;
+    align-items: stretch; /* Make items full height */
+    gap: 0.5rem;
+    border: none; 
+    padding: 0;
+}
+
+.fromf {
+    flex: 1;
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: text; /* Make it feel like a text input */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fromf:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 98, 230, 0.15);
+}
+
+.fromf label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-light);
+    line-height: 1;
+}
+
+.fromf input[type="text"] {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1.8rem; /* Larger font size for city */
+    font-weight: 700;   /* Bolder text */
+    color: var(--text-dark);
+    padding: 0;
+    line-height: 1.2;
+}
+
+.fromf input::placeholder {
+    color: #999;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.airport-name-display {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: -2px;
+    line-height: 1.2;
+    height: 1.2em; /* Reserve space to prevent layout shift */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* --- ✅ END: UPDATED STYLES --- *//* --- ✅ START: UPDATED STYLES FOR SINGLE-LINE INPUTS --- */
+.search-fields {
+    display: flex; /* Use Flexbox to align items in a row */
+    align-items: stretch; /* Make all items the same height */
+    gap: 1rem; /* Space between items */
+}
+
+.fromf, .Dep, .Travclass {
+    flex: 1; /* Allow items to grow and fill the space */
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    cursor: text;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 150px; /* Prevent fields from becoming too narrow */
+}
+
+.fromf:focus-within, .Dep:focus-within, .Travclass:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 98, 230, 0.15);
+}
+
+.fromf label, .Dep label, .Travclass label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-light);
+    line-height: 1;
+}
+
+.fromf input[type="text"], .Dep input[type="text"], .Travclass input[type="text"] {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    padding: 0;
+    line-height: 1.2;
+}
+
+.fromf input::placeholder, .Dep input::placeholder, .Travclass input::placeholder {
+    color: #999;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.airport-name-display {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: -2px;
+    line-height: 1.2;
+    height: 1.2em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.swap-btn {
+    align-self: center; /* Center the button vertically */
+    background: #F1F3F5;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    transition: all 0.2s;
+    flex-shrink: 0; /* Prevent the button from shrinking */
+}
+
+.swap-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: rotate(180deg);
+}
+
+.search-button-container { text-align: center; margin-top: 1.5rem; }
+
+.search {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 98, 230, 0.3);
+}
+
+/* Make calendar pop-up position correctly */
+.Dep {
+    position: relative;
+}
+
+#calendar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    z-index: 10;
+}
+
+/* --- ✅ END: UPDATED STYLES --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.btn-google-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 1.5rem 0;
+}
+
+.btn-google-login:hover {
+    background-color: #357ae8;
+}
+
+.btn-google-login img {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+}
+
+.modal-terms {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 1rem;
+}

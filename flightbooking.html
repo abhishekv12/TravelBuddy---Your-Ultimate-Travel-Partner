@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Booking Results - TravelBuddy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="flightbooking.css">
+</head>
+
+<body>
+    <div class="page-container">
+        <aside class="left-panel">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h2>Filters</h2>
+                    <a href="#" id="reset-filters-link" class="reset-link">RESET ALL</a>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Departure from <span id="departure-city">Mumbai</span></h3>
+                    <div class="time-slots">
+                        <div class="slot" data-range="0-6">
+                            <img src="flogo/morning_active.png" alt="Morning">
+                            <span>Before 6 AM</span>
+                        </div>
+                        <div class="slot" data-range="6-12">
+                            <img src="flogo/noon_inactive.png" alt="Noon">
+                            <span>6 AM - 12 PM</span>
+                        </div>
+                        <div class="slot" data-range="12-18">
+                            <img src="flogo/evening_inactive.png" alt="Evening">
+                            <span>12 PM - 6 PM</span>
+                        </div>
+                        <div class="slot" data-range="18-24">
+                            <img src="flogo/night_active.png" alt="Night">
+                            <span>After 6 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Airlines</h3>
+                    <div class="airline-list">
+                        <label class="airline-item">
+                            <div class="airline-info">
+                                <input type="checkbox" name="airline" value="Air India">
+                                <img class="filterlg" src="flogo/AI.png" alt="Air India">
+                                <span>Air India</span>
+                            </div>
+                            <span class="airline-price">₹ 3,919</span>
+                        </label>
+                        <label class="airline-item">
+                            <div class="airline-info">
+                                <input type="checkbox" name="airline" value="IndiGo">
+                                <img class="filterlg" src="flogo/6E.png" alt="IndiGo">
+                                <span>IndiGo</span>
+                            </div>
+                            <span class="airline-price">₹ 4,320</span>
+                        </label>
+                        <label class="airline-item">
+                            <div class="airline-info">
+                                <input type="checkbox" name="airline" value="Air India Express">
+                                <img class="filterlg" src="flogo/IX.png" alt="Air India Express">
+                                <span>Air India Express</span>
+                            </div>
+                            <span class="airline-price">₹ 3,800</span>
+                        </label>
+                        <label class="airline-item">
+                            <div class="airline-info">
+                                <input type="checkbox" name="airline" value="SpiceJet">
+                                <img class="filterlg" src="flogo/SG.png" alt="SpiceJet">
+                                <span>SpiceJet</span>
+                            </div>
+                            <span class="airline-price">₹ 3,800</span>
+                        </label>
+                        <label class="airline-item">
+                            <div class="airline-info">
+                                <input type="checkbox" name="airline" value="Akasa Air">
+                                <img class="filterlg" src="flogo/QP.png" alt="Akasa Air">
+                                <span>Akasa Air</span>
+                            </div>
+                            <span class="airline-price">₹ 3,800</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="right-panel">
+            <div class="results-header">
+                <h1></h1>
+                <p></p>
+            </div>
+            <div id="flight-results">
+                <p class="loading-message">Loading flights...</p>
+            </div>
+        </main>
+    </div>
+   <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon">
+                <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+    
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseAuth.js"></script>
+    <script type="module" src="flightbooking.js"></script>
+</body>
+
+</html>

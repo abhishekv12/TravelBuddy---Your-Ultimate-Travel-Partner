@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Flight Bookings - TravelBuddy</title>
+    <link rel="stylesheet" href="my_bookings.css">
+    <link rel="stylesheet" href="my_flights.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="bookings-container">
+        <div id="logged-out-view" style="display: none;" class="logged-out-message">
+            <h1>Please Log In</h1>
+            <p>You need to be logged in to view your flight bookings.</p>
+            <button id="login-prompt-btn" class="btn-auth">Login Now</button>
+        </div>
+
+        <div id="logged-in-view">
+            <h1>My Flight Bookings</h1>
+            <div class="tabs">
+                <button class="tab-link active" onclick="openTab(event, 'upcoming')">Upcoming</button>
+                <button class="tab-link" onclick="openTab(event, 'past')">Past</button>
+                <button class="tab-link" onclick="openTab(event, 'all')">All Journeys</button>
+            </div>
+            <div id="upcoming" class="tab-content" style="display: block;"></div>
+            <div id="past" class="tab-content"></div>
+            <div id="all" class="tab-content"></div>
+        </div>
+    </main>
+
+    <div id="ticket-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="boarding-pass-container">
+            <span class="close-modal" id="close-ticket-modal">&times;</span>
+
+            <div id="boarding-pass">
+                <div class="bp-main">
+                    <header class="bp-header">
+                        <img id="bp-main-logo" src="" alt="Airline Logo">
+                        <span>Boarding Pass</span>
+                    </header>
+                    <section class="bp-content">
+                        <div class="info-item">
+                            <span class="label">PASSENGER NAME</span>
+                            <strong id="bp-main-passenger-name"></strong>
+                        </div>
+                        <div class="bp-route">
+                            <div class="bp-route-loc">
+                                <strong id="bp-main-from-city"></strong>
+                                <span id="bp-main-from-airport"></span>
+                            </div>
+                            <div class="bp-route-icon">✈</div>
+                            <div class="bp-route-loc to">
+                                <strong id="bp-main-to-city"></strong>
+                                <span id="bp-main-to-airport"></span>
+                            </div>
+                        </div>
+                        <div class="bp-details-grid">
+                            <div class="info-item">
+                                <span class="label">FLIGHT</span>
+                                <strong id="bp-main-flight"></strong>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">GATE</span>
+                                <strong id="bp-main-gate">H4</strong>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">SEAT</span>
+                                <strong id="bp-main-seat"></strong>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">DATE</span>
+                                <strong id="bp-main-date"></strong>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">DEPARTS</span>
+                                <strong id="bp-main-departs"></strong>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">CLASS</span>
+                                <strong id="bp-main-class">ECONOMY</strong>
+                            </div>
+                        </div>
+                    </section>
+                    <footer class="bp-footer">
+                        <img id="bp-main-barcode" src="" alt="Barcode">
+                    </footer>
+                </div>
+
+                <div class="bp-stub">
+                    <header class="bp-header">
+                        <img id="bp-stub-logo" src="" alt="Airline Logo">
+                    </header>
+                    <section class="bp-content">
+                        <div class="info-item">
+                            <span class="label">PASSENGER</span>
+                            <strong id="bp-stub-passenger-name"></strong>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">FLIGHT</span>
+                            <strong id="bp-stub-flight"></strong>
+                        </div>
+                        <div class="stub-route">
+                            <div class="info-item">
+                                <span class="label">FROM</span>
+                                <strong id="bp-stub-from"></strong>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">TO</span>
+                                <strong id="bp-stub-to"></strong>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">DATE</span>
+                            <strong id="bp-stub-date"></strong>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">SEAT</span>
+                            <strong id="bp-stub-seat"></strong>
+                        </div>
+                        <img id="bp-stub-qrcode" src="" alt="QR Code" class="qr-code">
+                    </section>
+                </div>
+            </div>
+
+            <button id="download-btn" class="btn-download">Download Ticket</button>
+        </div>
+    </div>
+    <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon">
+                <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script type="module" src="bookingUtils.js"></script> 
+    <script type="module" src="my_flights.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseAuth.js"></script>
+</body>
+
+</html>

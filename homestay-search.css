@@ -1,0 +1,301 @@
+/* --- General Page Layout --- */
+.search-results-page {
+    background-color: #f0f2f5;
+}
+
+.results-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* --- Left Column: Filters Sidebar --- */
+/* --- Filters Sidebar Styling --- */
+.filters-sidebar {
+    flex: 0 0 280px; 
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 2rem; 
+}
+
+.filters-sidebar h3 {
+    margin-top: 0;
+    font-size: 1.25rem; /* Slightly smaller heading */
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+    border-top: 1px solid #e9ecef; /* Separator lines */
+    padding-top: 1.5rem;
+}
+
+.filter-group:first-of-type {
+    border-top: none; /* No line above the first group */
+    padding-top: 0;
+}
+
+.filter-group > label { /* Target only direct child labels */
+    display: block;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+/* --- Price Slider --- */
+.price-input-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#price-value {
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.9;
+    transition: opacity .2s;
+    border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #007bff;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #007bff;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+
+/* --- Checkboxes --- */
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.checkbox-option input[type="checkbox"] {
+    margin: 0;
+    margin-right: 0.75rem;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-option label {
+    font-weight: 400; /* Normal font weight */
+    cursor: pointer;
+}
+
+/* --- Apply Button --- */
+.apply-filters-btn {
+    width: 100%;
+    padding: 0.7rem;
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.apply-filters-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #aaa;
+}
+/* --- Right Column: Search Results --- */
+.results-content {
+    flex-grow: 1; /* Takes up the remaining space */
+}
+
+.results-summary {
+    margin-bottom: 1.5rem;
+}
+
+/* Container for the new full-width cards */
+#properties-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Space between each card */
+}
+
+.property-card-detailed {
+    display: flex;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+.property-card-detailed:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* --- Card Left: Image --- */
+.card-image-section {
+    flex: 0 0 250px; /* Fixed width for the image */
+}
+
+.card-image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Card Middle: Details --- */
+.card-details-section {
+    flex-grow: 1;
+    padding: 1rem 1.5rem;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+}
+
+.mmt-luxe {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #a06a13;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.property-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+}
+
+.property-location, .property-type {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0.25rem 0;
+}
+
+.property-tags {
+    margin: 1rem 0;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #f0f2f5;
+    color: #333;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.property-amenities {
+    font-size: 0.9rem;
+    color: #38761d; /* Green color for amenities */
+}
+
+.amenity-item {
+    margin-bottom: 0.25rem;
+}
+
+/* --- Card Right: Booking Info --- */
+.card-booking-section {
+    flex: 0 0 220px; /* Fixed width for booking info */
+    padding: 1rem 1.5rem;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+.rating-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rating-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.rating-box {
+    background-color: #1a73e8;
+    color: #fff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.rating-count {
+    font-size: 0.8rem;
+    color: #777;
+    margin: 0.25rem 0 1rem 0;
+}
+
+.price-area {
+    margin-top: auto; /* Pushes price to the bottom of the column */
+}
+
+.final-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.taxes-info, .per-night-text {
+    font-size: 0.8rem;
+    color: #777;
+    margin: 0;
+}
+
+.view-details-btn {
+    margin-top: 1rem;
+    background-color: #1a73e8;
+    color: #fff;
+    padding: 0.75rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.view-details-btn:hover {
+    background-color: #185abc;
+}
+
+/* --- Helper Messages --- */
+.loading-message, .no-results-message {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 3rem;
+    color: #555;
+}

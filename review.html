@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Journey</title>
+    <link rel="stylesheet" href="review.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Review Journey</h2>
+
+        <div class="section">
+            <h3>Train Details</h3>
+            <div id="trainDetails"></div>
+        </div>
+
+        <div class="section">
+            <h3>Passenger Details</h3>
+            <ul id="passengerList"></ul>
+        </div>
+
+        <div class="section">
+            <h3>Contact Details</h3>
+            <p>Email: <span id="emailDisplay"></span></p>
+            <p>Mobile: <span id="mobileDisplay"></span></p>
+        </div>
+
+        <div class="section">
+            <h3>Fare Summary</h3>
+            <p>Ticket Fare: ₹ <span id="ticketFare">0.00</span></p>
+            <p>Convenience Fee: ₹ <span id="conFee">17.70</span></p>
+            <p><strong>Total Fare: ₹ <span id="totalFare">0.00</span></strong></p>
+        </div>
+
+        <div class="btns">
+            <button onclick="window.location.href='passenger.html'">Back</button>
+            <button id="payBtn">Proceed to Pay</button>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const reviewData = JSON.parse(localStorage.getItem("reviewData"));
+
+            if (!reviewData) {
+                document.body.innerHTML = "<h1>Error: No review data found. Please go back and try again.</h1>";
+                return;
+            }
+
+            // --- 1. Populate Train Info (Corrected Properties) ---
+            document.getElementById("trainDetails").innerHTML = `
+                <p><strong>Train:</strong> ${reviewData.trainName}</p>
+                
+                <p><strong>From:</strong> ${reviewData.from} (${reviewData.departureTime})</p>
+
+                <p><strong>To:</strong> ${reviewData.to} (${reviewData.arrivalTime})</p>
+
+                <p><strong>Class:</strong> ${reviewData.classType}</p>
+            `;
+
+            // --- 2. Populate Passenger Info ---
+            document.getElementById("passengerList").innerHTML = reviewData.passengers.map((p, i) => `
+                <li><strong>${i + 1}. ${p.name}</strong> (${p.age} yrs | ${p.gender} | ${p.berth})</li>
+            `).join("");
+
+            // --- 3. Populate Contact Info ---
+            document.getElementById("emailDisplay").textContent = reviewData.contactDetails.email;
+            document.getElementById("mobileDisplay").textContent = reviewData.contactDetails.mobile;
+
+            // --- 4. Populate Fare Summary ---
+            const ticketFare = reviewData.totalFare;
+            const convenienceFee = 17.70;
+            const finalTotalFare = ticketFare + convenienceFee;
+
+            document.getElementById("ticketFare").textContent = ticketFare.toFixed(2);
+            document.getElementById("totalFare").textContent = finalTotalFare.toFixed(2);
+
+            // --- 5. Payment Button Logic ---
+            document.getElementById("payBtn").addEventListener("click", () => {
+                const amountInPaise = Math.round(finalTotalFare * 100);
+
+                const options = {
+                    key: "rzp_test_RCMDkuJurvx3T6", // Replace with your Razorpay Key
+                    amount: amountInPaise,
+                    currency: "INR",
+                    name: "TravelBuddy",
+                    description: "Train Ticket Booking",
+                    handler: function (response) {
+                        const paymentId = response.razorpay_payment_id;
+                        localStorage.setItem("paymentId", paymentId);
+                        // On success, redirect to the ticket page
+                        window.location.href = "success.html";
+                    },
+                    prefill: {
+                        name: reviewData.passengers[0]?.name || "User",
+                        email: reviewData.contactDetails.email,
+                        contact: reviewData.contactDetails.mobile
+                    },
+                    theme: {
+                        color: "#0062E6"
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+            });
+        });
+    </script>
+</body>
+
+</html>

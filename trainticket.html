@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your E-Ticket - TravelBuddy</title>
+    <link rel="stylesheet" href="success.css">
+</head>
+<body>
+    <div class="action-bar">
+        <h1>✅ Booking Confirmed!</h1>
+        <p>Your ticket has been successfully generated.</p>
+        <div class="buttons">
+            <button onclick="window.print()">Print / Download Ticket</button>
+            <a href="travel.html">Go to Homepage</a>
+        </div>
+    </div>
+
+    <div class="ticket-wrapper">
+        <div class="ticket-page" id="e-ticket">
+            <header class="ticket-header">
+                <img src="img/Adobe_Express_Photo_project-1-removebg-preview.png" alt="Indian Railways Logo" class="rail-logo">
+                <h2>Electronic Reservation Slip (ERS)</h2>
+                <img src="images/IRCTC_Logo.svg.png" alt="TravelBuddy Logo" class="brand-logo">
+            </header>
+
+            <section class="journey-header">
+                <div class="station-block">
+                    <span>Booked From</span>
+                    <strong id="from-station-header"></strong>
+                </div>
+                <div class="boarding-info">
+                    <span>Boarding At</span>
+                    <strong id="boarding-station-header"></strong>
+                </div>
+                <div class="arrow-block">→</div>
+                <div class="station-block">
+                    <span>To</span>
+                    <strong id="to-station-header"></strong>
+                </div>
+                <div class="date-block">
+                    <span>Date of Journey</span>
+                    <strong id="journey-date-header"></strong>
+                </div>
+                <div class="date-block">
+                    <span>Departure</span>
+                    <strong id="departure-time-header"></strong>
+                </div>
+            </section>
+
+            <section class="main-details">
+                <div class="detail-grid">
+                    <div><span>PNR</span><strong id="pnr-number"></strong></div>
+                    <div><span>Train No. / Name</span><strong id="train-info"></strong></div>
+                    <div><span>Class</span><strong id="class-info"></strong></div>
+                    <div><span>Quota</span><strong id="quota-info">GENERAL (GN)</strong></div>
+                    <div><span>Distance</span><strong id="distance-info">N/A km</strong></div>
+                    <div><span>Booking Date</span><strong id="booking-date"></strong></div>
+                </div>
+            </section>
+
+            <section class="passenger-details">
+                <h3>Passenger Details</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Booking Status</th>
+                            <th>Current Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="passenger-table-body">
+                        </tbody>
+                </table>
+            </section>
+
+            <section class="payment-section">
+                <div class="payment-details">
+                    <h3>Payment Details</h3>
+                    <p><span>Transaction ID:</span> <strong id="transaction-id"></strong></p>
+                    <p><span>Ticket Fare:</span> <strong>₹ <span id="ticket-fare"></span></strong></p>
+                    <p><span>IRCTC Convenience Fee (Incl. GST):</span> <strong>₹ <span id="conv-fee"></span></strong></p>
+                    <hr>
+                    <p class="total"><span>Total Fare (All Inclusive):</span> <strong>₹ <span id="total-fare"></span></strong></p>
+                </div>
+                <div class="qr-code">
+                    <img id="qr-code-img" src="" alt="QR Code">
+                </div>
+            </section>
+            
+            <footer class="ticket-footer">
+                <p><strong>Important:</strong> Prescribed original ID proof is required while travelling along with this ERS. V/ER/S otherwise will be treated as without ticket and penalized as per Railway Rules.</p>
+            </footer>
+        </div>
+
+        <div class="ticket-page">
+            <header class="ticket-header">
+                <h2>General Instructions & Customer Care</h2>
+            </header>
+            <section class="fare-breakdown-details">
+                <h3>GST Details (on Convenience Fee)</h3>
+                <table>
+                    <thead><tr><th>Component</th><th>Rate</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>SGST/UTGST Rate</td><td id="sgst-rate"></td><td id="sgst-amount"></td></tr>
+                        <tr><td>CGST Rate</td><td id="cgst-rate"></td><td id="cgst-amount"></td></tr>
+                        <tr class="total"><td>Total Tax</td><td></td><td id="total-tax"></td></tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="instructions">
+                <h3>Instructions</h3>
+                <ol>
+                    <li>Prescribed Original ID proofs include: Voter ID, Passport, PAN Card, Driving License, Photo ID card issued by Central/State Govt., Student ID, Nationalized Bank Passbook with photograph, Credit Cards with laminated photo, Aadhaar, m-Aadhaar, e-Aadhaar.</li>
+                    <li>PNRs with a fully waitlisted status will be automatically cancelled, and a refund will be processed after deducting applicable charges. Passengers with fully waitlisted e-tickets are not permitted to board the train.</li>
+                    <li>A clerkage charge of Rs. 60 per passenger (+GST) is deducted for waitlisted tickets that are cancelled or remain waitlisted after chart preparation.</li>
+                    <li>For train cancellations, full refunds are processed automatically. For partially cancelled or diverted trains, passengers must file an online TDR within 72 hours of the scheduled departure.</li>
+                    <li>For details on Rules, Refunds, and Terms & Conditions, please visit the official IRCTC website.</li>
+                </ol>
+            </section>
+            <section class="customer-care">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li>For e-ticket booking, cancellation, and refund assistance, please contact us at <strong>14646</strong> or raise a query at the official portal.</li>
+                    <li>For all railway enquiries, dial <strong>139</strong> from your phone.</li>
+                    <li>To order a meal on your seat, visit www.ecatering.irctc.co.in or call <strong>1323</strong>.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+    <script src="trainticket.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Your Booking - TravelBuddy</title>
+    <link rel="stylesheet" href="travel.css"> 
+    <link rel="stylesheet" href="cabpassenger.css"> 
+    <link rel="stylesheet" href="TBtrain.css">
+</head>
+    
+<body>
+<header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="left">
+                    <a href="travel.html"><img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo"></a>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="my_flights.html">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login / Register</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#">My Profile</a>
+                                <a href="#" id="logout-button">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="review-page-container">
+        <div class="review-details-section">
+            <h2>Review Your Booking</h2>
+            
+            <div class="review-card">
+                <h3>Trip Details</h3>
+                <p id="review-route"><strong>Route:</strong> <span>Loading...</span></p>
+                <p id="review-pickup-date"><strong>Pickup Date:</strong> <span>Loading...</span></p>
+            </div>
+
+            <div class="review-card cab-info">
+                <h3>Selected Cab</h3>
+                <div class="cab-info-content">
+                    <img id="review-cab-image" src="" alt="Cab Image">
+                    <div>
+                        <h4 id="review-cab-model">Car Model</h4>
+                        <p id="review-cab-specs">Seats, Bags, AC</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <h3>Enter Your Details</h3>
+                <form id="passenger-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="e.g., name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="fare-summary-section">
+            <h2>Fare Summary</h2>
+            <div class="summary-card">
+                <h4>Fare Breakdown</h4>
+                <div class="summary-item fare-item">
+                    <span>Base Fare</span>
+                    <strong id="summary-base-fare">₹ 0</strong>
+                </div>
+                <div class="summary-item fare-item">
+                    <span>Taxes & Charges (GST)</span>
+                    <strong id="summary-taxes">₹ 0</strong>
+                </div>
+                
+                <hr>
+
+                <div class="summary-item total-fare">
+                    <span>Total Payable</span>
+                    <strong id="summary-total-fare">₹ 0</strong>
+                </div>
+
+                <button type="submit" form="passenger-form" class="proceed-btn">Proceed to Payment</button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="firebaseauth.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="cabpassenger.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

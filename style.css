@@ -1,0 +1,1091 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    padding-top: 95px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar {
+    height: 95px;
+    width: 100%;
+    /* background:linear-gradient(to right,#e2e2e2,#c9d6ff);  */
+    background-color: rgb(235, 235, 235);
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.navlogo {
+    height: 90px;
+    width: 180px;
+}
+
+.nav1 {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 75px;
+    padding-bottom: 45px;
+    font-size: 1.5rem;
+}
+
+.nav1 p:hover {
+    /* color: rgb(29, 29, 216); */
+    color: orange;
+
+}
+
+.nav1 p {
+    display: flex;
+    align-items: center;
+    padding: 6px 43px 0px 0px;
+    font-weight: bold;
+}
+
+.nav1 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav1 a:link,
+.nav1 a:visited {
+    color: black;
+    /* or inherit */
+    text-decoration: none;
+}
+
+.nav1 a:hover {
+    /* color: rgb(29, 29, 216); */
+    color: orange;
+}
+
+.name {
+    font-size: 22px;
+    /* color: rgb(29, 29, 216); */
+    /* color: orange; */
+}
+
+.nav2 {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    position: absolute;
+    left: 315px;
+    top: 55px;
+    font-size: 1.5rem;
+}
+
+.nav2 a:link,
+.nav2 a:visited {
+    color: black;
+    /* Or match your theme */
+    text-decoration: none;
+}
+
+.nav2 a:hover {
+    /* color: rgb(29, 29, 216); */
+    color: orange;
+}
+
+.nav2 p {
+    box-sizing: border-box;
+    font-weight: bold;
+}
+
+.nav2 p:hover {
+    /* color: rgb(29, 29, 216); */
+    color: orange;
+}
+
+#two {
+    position: absolute;
+    z-index: 1;
+    width: 52px;
+    right: -252px;
+    top: -15px;
+}
+
+.logo {
+    background-image: url("images/vtl2.png");
+    width: 100%;
+    height: 90px;
+    background-size: contain;
+}
+
+.irctclogo {
+    position: absolute;
+    height: 91px;
+    width: 68px;
+    right: 0;
+    top: 25px;
+}
+
+.logo2 {
+    background-image: url("images/IRCTC_Logo.svg.png");
+    width: 100%;
+    height: 65px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.heading {
+    width: 100%;
+    background-color: #33429a;
+    overflow: hidden;
+    position: relative;
+    height: 30px;
+    display: flex;
+    padding: 5px 0;
+}
+
+.text {
+    white-space: nowrap;
+    position: absolute;
+    animation: scrollText 17s linear infinite;
+    color: white;
+    font-size: 1.4rem;
+}
+
+@keyframes scrollText {
+    0% {
+        left: 100%;
+    }
+
+    100% {
+        left: -100%;
+    }
+}
+
+
+.herosec {
+    background-image: url("images/trainbg1.jpg");
+    height: 700px;
+    position: relative;
+}
+
+.herosec p {
+    color: white;
+    font-size: 2.2rem;
+    right: 200px;
+    position: absolute;
+    font-weight: bolder;
+    bottom: 165px;
+}
+
+.container {
+    height: 500px;
+    width: 600px;
+    background-color: white;
+    position: absolute;
+    margin: 35px;
+}
+
+.container h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: orange;
+    border-bottom-style: double;
+}
+
+.select {
+    margin: 10px;
+}
+
+.from input {
+    font-size: medium;
+    font-weight: bold;
+    color: black;
+    margin: 5px;
+    /* padding: 10px 60px 10px 35px; */
+    border-radius: 3px;
+    color: #33429a;
+    font-weight: bold;
+    width: 19vw;
+    padding: 14px 6px 14px 30px;
+}
+
+input {
+    border: 2.3px solid grey;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #33429a;
+}
+
+.from img {
+    position: absolute;
+    top: 65px;
+    left: 22px;
+    transition: all 0.3s ease;
+}
+
+.from.active img {
+    top: 30px;
+    transform: scale(0.9);
+    opacity: 0.7;
+}
+
+.to input {
+    font-size: medium;
+    font-weight: bold;
+    color: black;
+    margin: 5px;
+     width: 19vw;
+    padding: 14px 6px 14px 30px;
+    border-radius: 5px;
+    color: #33429a;
+}
+
+.to img {
+    position: absolute;
+    top: 144px;
+    left: 22px;
+    right: 15px;
+}
+
+.swap {
+    display: flex;
+    margin-left: 130px;
+}
+
+.option {
+    padding-top: 20px;
+    position: absolute;
+    left: 15px;
+}
+
+.option select {
+    padding: 10px 110px 10px 32px;
+    border-radius: 5px;
+}
+
+.option img {
+    position: absolute;
+    left: 5px;
+    top: 27px;
+}
+
+.option2 {
+    position: absolute;
+    margin-left: 344px;
+    top: 135px;
+}
+
+.option2 select {
+    padding: 14px 15px 14px 31px;
+    border-radius: 5px;
+}
+
+.option2 img {
+    position: absolute;
+    left: 5px;
+    top: 9px;
+}
+
+
+.class {
+    position: absolute;
+    right: 265px;
+}
+
+.date-container {
+    display: block;
+    position: absolute;
+    top: 51px;
+    right: 10px;
+    z-index: 99;
+    width: 236px;
+}
+
+.date-container input {
+    padding: 14px 100px 14px 35px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 12vh;
+}
+
+.calendar {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 250px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    text-align: center;
+    display: none;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.header button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.date {
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.date:hover {
+    background: #ddd;
+}
+
+.date.today {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.cale img {
+    position: absolute;
+    top: 12px;
+    left: 4px;
+}
+
+.date.inactive {
+    color: #ccc;
+    cursor: default;
+    pointer-events: none;
+}
+
+.package h1 {
+    font-size: 2.7rem;
+    text-align: center;
+    padding: 225px 0px 45px 0px;
+}
+
+/* checkBoxes */
+.checkboxs {
+    margin-top: 90px;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 13px;
+    align-items: center;
+    font-size: 1.2rem;
+    color: rgb(29, 29, 216);
+}
+
+.searchbtn {
+    display: flex;
+    justify-content: center;
+}
+
+.search {
+    padding: 15px 30px 15px 30px;
+    position: absolute;
+    bottom: 75px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    background-color: orange;
+    cursor: pointer;
+}
+
+.search:hover {
+    padding: 15px 32px 15px 32px;
+}
+
+.btn1 {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    margin: 10px;
+    padding: 15px 70px 10px 95px;
+    border-radius: 6px;
+    border: none;
+    background-color: #363691;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.btn2 {
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 10px;
+    padding: 15px 70px 10px 70px;
+    border-radius: 6px;
+    border: none;
+    background-color: #363691;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.boxtv video {
+    position: relative;
+    left: 435px;
+    top: 130px;
+}
+
+.packages {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card1 {
+    height: 69vh;
+    width: 50vh;
+    /* border: 1px solid black; */
+    margin-left: 30px;
+}
+
+.card1 img {
+    height: 32vh;
+    width: 50vh;
+    cursor: pointer;
+    /* background-size:cover; */
+
+}
+
+.card1 h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding-left: 8px;
+}
+
+.card1 p {
+    font-size: 1.2rem;
+    /* padding-top: 2px; */
+    margin: 10px;
+}
+
+.card1 span {
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.card1 span:hover {
+    color: blue;
+}
+
+.card2 {
+    height: 69vh;
+    width: 50vh;
+    /* border: 1px solid black; */
+    margin-left: 30px;
+    margin-top: 20px;
+}
+
+.card2 img {
+    height: 32vh;
+    width: 50vh;
+    cursor: pointer;
+    /* background-size:cover; */
+
+}
+
+.card2 h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding-left: 8px;
+}
+
+.card2 p {
+    font-size: 1.2rem;
+    /* padding-top: 2px; */
+    margin: 10px;
+}
+
+.card2 span {
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.card2 span:hover {
+    color: blue;
+}
+
+.media {
+    padding: 20px 0;
+}
+
+.social {
+    height: 60px;
+    width: 100%;
+    background-color: rgb(162, 79, 196);
+
+}
+
+.social p {
+    display: flex;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.svgs {
+    gap: 10px;
+    cursor: pointer;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 100%;
+    background-color: #5c3eb3;
+    height: 50vh;
+}
+
+.col1 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 50px;
+    /* display: flex;
+    justify-content: center; */
+}
+
+.col1 a {
+    color: white;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: blue;
+}
+
+.secure {
+    display: flex;
+    justify-content: center;
+}
+
+.copyright {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 1.3rem;
+    padding: 25px;
+}
+
+.contact {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 20px;
+}
+
+.contact span {
+    color: blue;
+}
+
+/* Hamburger hidden by default */
+.hamburger {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 20px;
+}
+
+.ty {
+    display: flex;
+    justify-content: center;
+}
+
+.ty img {
+    width: 75px;
+}
+
+.ty span {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+
+.suggestions-list {
+    background-color: #f4efef;
+    width: 45vh;
+    margin-left: 4px;
+    list-style: none;
+    border-radius: 5px;
+    position: absolute;
+    z-index: 10;
+
+    /* Scrollbar functionality */
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 200px;
+}
+
+.suggestions-list li {
+    padding: 8px;
+    cursor: pointer;
+    color: black;
+}
+
+.suggestions-list li:hover {
+    background-color: #cfcfcd;
+    /* Optional: hover effect */
+}
+
+.bar {
+    display: none;
+}
+
+.swapimg {
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 30px;
+    margin-top: 20px;
+}
+
+.checkb {
+    display: none;
+}
+
+.cancel {
+    display: none;
+}
+
+.t72 {
+    display: none;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: orange;
+    transition: left 0.3s ease-in-out;
+    z-index: 1101;
+}
+
+.drawer.active {
+    left: 0;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 1100;
+}
+
+.overlay.active {
+    display: block;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding-top: 60px;
+        background-color: #33429a;
+    }
+
+    .resnav {
+        display: flex;
+    }
+
+    .bar {
+        display: block;
+        height: 22px;
+        width: 30px;
+        margin: 10px;
+    }
+
+
+    .lg {
+        height: 60px;
+        width: 35vw;
+        margin-left: 197px;
+    }
+
+    .abhilogo {
+        background-image: url(images/abhiraillogo.png);
+        background-size: contain;
+        height: 25px;
+        width: 70px;
+        margin-top: 13px;
+        background-repeat: no-repeat;
+    }
+
+    .t72 {
+        display: block;
+        position: absolute;
+        right: 0;
+        height: 41px;
+        width: 100px;
+    }
+
+    .abhilg {
+        width: 95px;
+        height: 5px;
+        position: relative;
+    }
+
+    .nav1,
+    .nav2,
+    .navlogo {
+        display: none;
+    }
+
+    .nav1 .name {
+        display: block;
+    }
+
+    .navbar {
+        width: 100%;
+        height: 40px;
+    }
+
+    .heading {
+        height: 20px;
+        width: 100%;
+        margin-top: -24px;
+    }
+
+    .scrolltxt {
+        width: 100%;
+        overflow: hidden;
+        /* white-space: nowrap; */
+    }
+
+    .text {
+        font-size: 15px;
+        margin-top: 3px;
+        white-space: nowrap;
+        position: absolute;
+        animation: scrollText 17s linear infinite;
+        color: white
+    }
+
+    .text {
+        font-size: 1rem;
+    }
+
+    @keyframes scrollText {
+        0% {
+            left: 100%;
+        }
+
+        100% {
+            left: -300%;
+            /* scroll further left on small screens */
+        }
+    }
+
+    .boxtv {
+        display: none;
+    }
+
+    .container {
+        display: block;
+        height: 701px;
+        width: 100%;
+        background-color: white;
+        margin: 0px;
+        border-radius: 40px 40px 0 0;
+        /* overflow: hidden; */
+    }
+
+    .to input {
+        font-size: medium;
+        font-weight: bold;
+        color: black;
+        margin: 5px;
+        width: 41vh;
+        padding: 12px 6px 8px 30px;
+        border-radius: 5px;
+        color: #33429a;
+    }
+
+    .from input,
+    .to input {
+        width: 90%;
+        margin-left: 0%;
+        margin-bottom: 10px;
+    }
+
+    .from img {
+        top: 65px;
+        left: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .to img {
+        left: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .date-container {
+        z-index: 1;
+        left: 10px;
+        top: auto;
+        margin-top: 10px;
+    }
+
+    .cale img {
+        top: 12px;
+        left: 10px;
+    }
+
+    .date-container input {
+        padding: 14px 95px 14px 35px;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 90%;
+        border: none;
+        border-bottom-style: groove;
+    }
+
+    input {
+        border: 2.3px solid grey;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    .calendar {
+        width: 320px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        padding: 10px;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .class {
+        margin-top: 0px;
+    }
+
+
+    .option2 {
+        top: 265px;
+        margin-left: 1px;
+    }
+
+    .option2 img {
+        left: 5px;
+        top: 14px;
+    }
+
+    .option2 select {
+        padding: 14px 133px 14px 35px;
+        border-radius: 5px;
+    }
+
+    header {
+        width: 100%;
+    }
+
+    .irctclogo {
+        display: none;
+    }
+
+    .swap {
+        display: flex;
+        margin: auto;
+        justify-content: center;
+    }
+
+    .option {
+        padding-top: 20px;
+        left: 12px;
+        margin-top: 115px;
+    }
+
+    .option select {
+        padding: 10px 184px 10px 32px;
+        border-radius: 5px;
+    }
+
+    .class {
+        position: absolute;
+        margin-top: -34px;
+        /* margin-right: 38px; */
+        left: 0;
+        top: 90px;
+    }
+
+    .checkboxs {
+        display: none;
+    }
+
+    .checkb {
+        display: block;
+        margin-top: 200px;
+    }
+
+    .cb {
+        font-size: 20px;
+        color: blue;
+    }
+
+    .search {
+        padding: 15px 30px 15px 30px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: white;
+        border-radius: 8px;
+        border: none;
+        background-color: orange;
+        cursor: pointer;
+    }
+
+    .checkbox {
+        margin-bottom: 15px;
+    }
+
+    .contwo {
+        display: none;
+    }
+
+    .btn1 {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        margin: 10px;
+        padding: 15px 20px 10px 20px;
+        border-radius: 6px;
+        border: none;
+        background-color: #363691;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .btn2 {
+
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        margin: 10px;
+        padding: 15px 15px 10px 15px;
+        border-radius: 6px;
+        border: none;
+        background-color: #363691;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .herosec,
+    .herosec p {
+        background-image: none;
+    }
+
+    .from input,
+    .to input,
+    .option input,
+    .option2 select,
+    .option select {
+        border: none;
+        border-bottom: 2px groove gray;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    /* When input is clicked (focused), show a full box */
+    .from input:focus,
+    .to input:focus,
+    .option input:focus,
+    .option2 select:focus,
+    .option select:focus,
+    .date-container:focus {
+        border: 2px solid #0d47a1;
+        /* or your highlight color */
+        border-radius: 5px;
+        background-color: #fff;
+    }
+
+    .drawer {
+        height: 100vh;
+        background-color: rgb(235, 235, 235);
+        width: 60%;
+    }
+
+    .cancel {
+        display: block;
+        position: absolute;
+        left: 53vw;
+    }
+
+    .can {
+        width: 100%;
+    }
+
+    .navone p a {
+        font-size: 18px;
+        text-decoration: none;
+        color: #55555e;
+    }
+
+    .log {
+        font-size: 30px;
+        background-color: #d5d4e7;
+        padding: 10px 20px 10px 20px;
+        border-radius: 60px;
+        color: white;
+        
+    }
+
+    .logout {
+        margin: 26px 10px;
+    }
+    #lgin,#contact,#help,#deals,#alerts,#trains,#exclusive,#holiday,#wallet,#meals,#more{
+        padding: 10px 5px 10px 5px;
+        border-top: 1px solid #6c6c8e;
+    }
+}
