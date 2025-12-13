@@ -4,288 +4,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AbhiRail</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="utility.css">
-
+    <title>TravelBuddy - Your Ultimate Travel Partner</title>
+    <link rel="stylesheet" href="travel.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <header>
-        <div class="hamburger" onclick="toggleMenu()">
-            &#9776;
-        </div>
-
-        <div class="navbar">
-            <div class="navlogo">
-                <div class="logo">
-
-                </div>
-            </div>
-            <div class="nav1">
-                <p>Login</p>
-                <p>Register</p>
-                <p>Agent Login</p>
-                <p>Contact Us</p>
-                <p>Help & Support</p>
-                <p>Daily Deals</p>
-                <p>Alerts</p>
-                <p>Trains</p>
-            </div>
-        </div>
-        <div class="nav2">
-            <p><img width="20" class="invert" src="home.svg" alt=""></p>
-            <p>irctc Exclusive</p>
-            <p>Holiday</p>
-            <p>irctc E-wallet</p>
-            <p>Meals</p>
-            <p>Promotions</p>
-            <p>More</p>
-            <img id="two" src="images/launcher.gif" alt="">
-        </div>
-        </div>
-        <div class="irctclogo">
-            <div class="logo2">
-
-            </div>
-        </div>
-    </header>
-    <div class="heading">
-        <div class="scrolltxt">
-            <p class="text">🚂 "Welcome to AbhiRail.. " - Book your confirm seat easily and make your travel more
-                enjoyable! </p>
-        </div>
-    </div>
-    <div class="herosec">
-        <p><i><span style="color: orange;">Safety</span> | <span>Security</span> | <span
-                    style="color: #12ff12;">Puntuality</span></i></p>
-        <div class="container">
-            <h2>Book Ticket</h2>
-            <div class="select">
-
-                <div class="from">
-                    <img width="20" src="from.svg" alt="">
-                    <input type="text" id="from-station" autocomplete="off" placeholder="From" onclick="" onkeyup="suggestStations('from')">   <!-- autocomplete="off" isse use karne se humara suggestion store nhi hoga -->
-                    <ul id="from-suggestions" class="suggestions-list"></ul>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <!-- Left: Logo -->
+                <div class="navbar-left">
+                    <a href="travel.html">
+                        <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                            alt="TravelBuddy Logo">
+                    </a>
                 </div>
 
-                <div class="date-container">
-                    <div class="cale">
-                        <img width="20" src="calender.svg" alt="">
-                        <input type="text" id="date-input" placeholder="Select Date" readonly
-                            onclick="toggleCalendar()">
-                        <div class="calendar" id="calendar">
-                            <div class="header">
-                                <button onclick="prevMonth()">❮</button>
-                                <h3 id="month-year"></h3>
-                                <button onclick="nextMonth()">❯</button>
+                <!-- Right: Links + Auth -->
+                <div class="navbar-right">
+                    <ul class="nav-links">
+                        <li><a href="travel.html">Home</a></li>
+                        <li><a href="#offers">Offers</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                    <div id="user-auth-section">
+                        <button id="login-btn" class="btn-auth">Login</button>
+
+                        <div class="user-profile" id="user-profile-section" style="display: none;">
+                            <img src="svgs/user-avatar.svg" alt="User" id="user-avatar">
+                            <span id="user-name-display"></span>
+                            <div class="dropdown-content" id="user-dropdown">
+                                <a href="#" id="logout-button">Logout</a>
                             </div>
-                            <div class="days">
-                                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-                            </div>
-                            <div class="dates" id="dates"></div>
                         </div>
                     </div>
                 </div>
-                <div class="class">
-                    <div class="option2">
-                        <img width="20" src="class.svg" alt="">
-                        <select name="text">
-                            <option value="GENERAL">ALL CLASS</option>
-                            <option value="GENERAL">Anubhuti Class (EA)</option>
-                            <option value="GENERAL">AC First Class (1A)L</option>
-                            <option value="GENERAL">Vistadome AC (EV)</option>
-                            <option value="GENERAL">AC 2 Tier (2A)</option>
-                            <option value="GENERAL">First Class (FC)</option>
-                            <option value="GENERAL">First Class (FC)</option>
-                            <option value="GENERAL">First Class (FC)</option>
-                            <option value="GENERAL">AC 3 Tier (3A)</option>
-                            <option value="GENERAL">Vistadome Chair Car (VC)</option>
-                            <option value="GENERAL">AC Chair car (CC)</option>
-                            <option value="GENERAL">Sleeper (SL)</option>
-                            <option value="GENERAL">Vistadome Non AC (VS)</option>
-                            <option value="GENERAL">Second Sitting (2S)</option>
-                        </select>
+
+                <!-- Mobile Hamburger -->
+                <div class="hamburger-menu" id="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile nav -->
+        <div class="mobile-nav" id="mobile-nav">
+            <ul>
+                <li><a href="travel.html">Home</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="Tblogin.html">Login</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-text-content">
+                    <h1 class="typewriter-container">Book Your Next Adventure with <span id="typewriter-text"></span>
+                    </h1>
+                    <p class="hero-subtitle">Your one-stop destination for flights, trains, hotels, and more!</p>
+                </div>
+
+                <div class="booking-widget">
+                    <a href="Tbflight.html" class="widget-item">
+                        <img src="img/flight.png" alt="Flight Icon">
+                        <span>Flights</span>
+                    </a>
+                    <a href="TBTrain.html" class="widget-item">
+                        <img src="img/trainlogo.png" alt="Train Icon">
+                        <span>Trains</span>
+                    </a>
+                    <a href="TBbus.html" class="widget-item">
+                        <img src="img/bus.png" alt="Bus Icon">
+                        <span>Bus</span>
+                    </a>
+                    <a href="Tbcabs.html" class="widget-item">
+                        <img src="img/car.png" alt="Cab Icon">
+                        <span>Cabs</span>
+                    </a>
+                    <a href="Hotel.html" class="widget-item">
+                        <img src="img/hotellg.jpg" alt="Hotel Icon">
+                        <span>Hotels</span>
+                    </a>
+                    <a href="vila.html" class="widget-item">
+                        <img src="svgs/villa.svg" alt="Hotel Icon">
+                        <span>villa</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="why-us-section">
+            <div class="container">
+                <h2 class="section-title">Why Book With TravelBuddy?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <img src="svgs/price.svg" alt="Price Icon">
+                        <h3>Best Price Guarantee</h3>
+                        <p>Find the lowest fares on flights, trains, and hotels, backed by our price match promise.</p>
+                    </div>
+                    <div class="feature-item">
+                        <img src="svgs/support.svg" alt="Support Icon">
+                        <h3>24/7 Customer Support</h3>
+                        <p>Our dedicated team is always here to help you, no matter the time or issue.</p>
+                    </div>
+                    <div class="feature-item">
+                        <img src="svgs/psheild.svg" alt="Payment Icon">
+                        <h3>Secure & Easy Payments</h3>
+                        <p>Book with confidence using our secure payment gateway with multiple options.</p>
+                    </div>
+                    <div class="feature-item">
+                        <img src="svgs/platform.svg" alt="Travel Icon">
+                        <h3>All-In-One Platform</h3>
+                        <p>Manage all your travel needs—flights, stays, and rides—in one convenient place.</p>
                     </div>
                 </div>
-                <div class="swap">
-                    <img src="swap.svg" alt="">
-                </div>
+            </div>
+        </section>
 
-                <div class="to">
-                    <img width="20" src="location.svg" alt="">
-                    <input type="text" id="to-station" autocomplete="off" placeholder="To" onkeyup="suggestStations('to')">
-                    <ul id="to-suggestions" class="suggestions-list"></ul>
-                </div>
-
-                <div class="option">
-                    <img width="20" src="grid.svg" alt="">
-                    <select name="text">
-                        <option value="GENERAL">GENERAL</option>
-                        <option value="GENERAL">SENIOR CITIZEN</option>
-                        <option value="GENERAL">TATKAL</option>
-                        <option value="GENERAL">LADIES</option>
-                        <option value="GENERAL">DISABLE</option>
-                    </select>
-                </div>
-                <div class="checkboxs">
-                    <div class="row">
-                        <input type="checkbox" name="D">
-                        <label for="one">Person with Disability concession</label>
-                        <input type="checkbox" name="F">
-                        <label for="two">Flexible with Date</label>
+        <section id="destinations" class="destinations-section">
+            <div class="container">
+                <h2 class="section-title">Explore Top Destinations</h2>
+                <div class="destination-grid">
+                    <div class="destination-card"><img src="img/goa.png" alt="Goa Beaches">
+                        <div class="destination-name">Goa</div>
                     </div>
-                    <div class="row">
-                        <input type="checkbox" name="T">
-                        <label for="Three">Train with Available Birth</label>
-                        <input type="checkbox" name="R">
-                        <label for="Four">Railway pass concession</label>
+                    <div class="destination-card"><img src="img/jaipur.png" alt="Jaipur Palace">
+                        <div class="destination-name">Jaipur</div>
+                    </div>
+                    <div class="destination-card"><img src="img/kerala.png" alt="Kerala Backwaters">
+                        <div class="destination-name">Kerala</div>
+                    </div>
+                    <div class="destination-card"><img src="hotelimg/mv.png" alt="Manali Mountains">
+                        <div class="destination-name">Manali</div>
                     </div>
                 </div>
             </div>
-            <div class="searchbtn">
-                <button class="search">Search</button>
-            </div>
-            <div class="pnr">
-                <button class="btn1">PNR Status</button>
-                <button class="btn2">Chart/Vacancy</button>
-            </div>
-        </div>
-    </div>
+        </section>
 
+        <section id="offers" class="offers-section">
+            <div class="container">
+                <h2 class="section-title">Exclusive Travel Packages</h2>
+                <div class="offer-grid">
+                    <div class="offer-card">
+                        <img src="img/Rt.png" alt="Rajasthan Tour Package">
+                        <div class="offer-details">
+                            <h3>Royal Rajasthan Tour</h3>
+                            <p>8 Days / 7 Nights</p>
+                            <div class="offer-price">Starting from ₹25,000</div>
+                            <a href="#" class="offer-button">View Details</a>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <img src="img/An.png" alt="Andaman Islands Package">
+                        <div class="offer-details">
+                            <h3>Andaman Islands Escape</h3>
+                            <p>6 Days / 5 Nights</p>
+                            <div class="offer-price">Starting from ₹35,000</div>
+                            <a href="#" class="offer-button">View Details</a>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <img src="img/Ha.png" alt="Himachal Pradesh Adventure">
+                        <div class="offer-details">
+                            <h3>Himachal Adventure</h3>
+                            <p>7 Days / 6 Nights</p>
+                            <div class="offer-price">Starting from ₹22,000</div>
+                            <a href="#" class="offer-button">View Details</a>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <img src="img/kb.png" alt="Kerala Backwaters">
+                        <div class="offer-details">
+                            <h3>Kerala Backwaters Bliss</h3>
+                            <p>6 Days / 5 Nights</p>
+                            <div class="offer-price">Starting from ₹18,500</div>
+                            <a href="#" class="offer-button">View Details</a>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <img src="img/gt.png" alt="Golden Triangle India">
+                        <div class="offer-details">
+                            <h3>Golden Triangle Glory</h3>
+                            <p>5 Days / 4 Nights</p>
+                            <div class="offer-price">Starting from ₹19,999</div>
+                            <a href="#" class="offer-button">View Details</a>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <img src="img/gp.png" alt="Goa Beach">
+                        <div class="offer-details">
+                            <h3>Goan Beach Paradise</h3>
+                            <p>4 Days / 3 Nights</p>
+                            <div class="offer-price">Starting from ₹15,000</div>
+                            <a href="#" class="offer-button">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <div class="boxtv">
-        <video src="images/IRCTC E.mp4" autoplay loop muted></video>
-    </div>
-
-
-    <div class="package">
-        <h1>HOLIDAYS</h1>
-        <div class="packages">
-            <div class="card1">
-                <img src="images/Bharat_Gaurav.jpg" alt="">
-                <h3><u>Bharat Gaurav Tourist Train</u></h3>
-                <p>IRCTC operates Bharat Gaurav Tourist Train having AC III-Tier accommodation on train specially
-                    designed to promote domestic tourism in India. This train runs on various theme based circuits
-                    covering pilgrimage and heritage destinations in its itinerary on a 5 days to 20 days trip and
-                    showcase India’s rich cultural heritage.</p>
-                <span>Read More</span>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <img class="logo" src="img/Adobe_Express_Photo_project-1-removebg-preview.png"
+                        alt="TravelBuddy Logo">
+                    <p>Your ultimate partner for seamless travel planning. Discover and book flights, trains, hotels,
+                        and more with confidence.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><img src="svgs/facebook.svg" alt="Facebook"></a>
+                        <a href="#"><img src="svgs/insta.svg" alt="Instagram"></a>
+                        <a href="#"><img src="svgs/x.svg" alt="X"></a>
+                        <a href="#"><img src="svgs/youtube.svg" alt="YouTube"></a>
+                    </div>
+                </div>
             </div>
-            <div class="card1">
-                <img src="images/kashi.jpg" alt="">
-                <h3><u>Kashi Mahakal Express</u></h3>
-                <p>The Kashi Mahakal Express is a superfast train service operated by Indian Railways, connecting the
-                    spiritual cities of Varanasi (Kashi), Ujjain (Mahakal), and Indore. It caters to pilgrims and
-                    travelers visiting the revered Jyotirlinga shrines: Kashi Vishwanath, Mahakaleshwar, and Omkareshwar
-                </p>
-                <span>Read More</span>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TravelBuddy. All Rights Reserved. Designed by AVDEV.</p>
             </div>
-            <div class="card1">
-                <img src="images/tejas.jpg" alt="">
-                <h3><u>Tejas Express</u></h3>
-                <p>The Tejas Express is a series of semi-high-speed, fully air-conditioned trains introduced by Indian
-                    Railways to offer a premium travel experience. These trains are equipped with modern amenities and
-                    are designed to provide comfort and efficiency to passengers, its give the best comfort over the
-                    long journey.</p>
-                <span>Read More</span>
-            </div>
-            <div class="card1">
-                <img src="images/DeccanQ.jpg" alt="">
-                <h3><u>Deccan Queen Express</u></h3>
-                <p>The Deccan Queen Express is one of India's most iconic and historic trains, operating daily between
-                    Mumbai (Chhatrapati Shivaji Maharaj Terminus - CSMT) and Pune Junction (PUNE). Introduced on June 1,
-                    1930, it was India's first deluxe train, pioneering several features in Indian Railways.</p>
-                <span>Read More</span>
-            </div>
-            <div class="card2">
-                <img src="images/pamban.jpg" alt="">
-                <h3><u>Pamban Bridge(Rameshwaram)</u></h3>
-                <p>The Pamban Bridge (also known as the Rameswaram Bridge) is a famous bridge in India, connecting the
-                    Tamil Nadu state with the Pamban Island, which is part of the Rameswaram archipelago. It holds a lot
-                    of historical and architectural significance.</p>
-                <span>Read More</span>
-            </div>
-            <div class="card2">
-                <img src="images/chenab.webp" alt="">
-                <h3><u>World Tallest Rail Bridge</u></h3>
-                <p>The Chenab Bridge is another remarkable engineering feat in India, and it's part of the
-                    Jammu-Udhampur-Srinagar-Baramulla Rail Link Project (JUSBRL). This bridge is particularly notable
-                    for its height, design, and the challenging terrain it traverses.</p>
-                <span>Read More</span>
-            </div>
-            <div class="card2">
-                <img src="images/vistadome.jpeg" alt="">
-                <h3><u>VistaDome Coach</u></h3>
-                <p>The Vistadome Coach is a modern and luxurious type of train coach designed to enhance the travel
-                    experience, particularly for passengers who wish to enjoy panoramic views of their surroundings
-                    during their journey. This type of coach is popular in scenic and tourist destinations.</p>
-                <span>Read More</span>
-            </div>
-            <div class="card2">
-                <img src="images/toyrain.webp" alt="">
-                <h3><u>Shimla-Kalka Toy Train</u></h3>
-                <p>The Kalka-Shimla Railway is a wonderful example of India's railway heritage and an unforgettable
-                    experience for travelers who want to enjoy the scenic beauty of the Himalayas in a unique and
-                    nostalgic way. It remains a beloved attraction for tourists heading to Shimla.</p>
-                <span>Read More</span>
-            </div>
-        </div>
-    </div>
-    <footer>
-        <div class="media">
-            <div class="social">
-                <p>Get Connected with us on Social Networks.</p>
-                <p class="svgs"><img width="25" src="insta.svg" alt=""><img width="25" src="facebook.svg" alt=""><img
-                        width="25" src="x.svg" alt=""><img width="25" src="youtube.svg" alt=""></p>
-            </div>
-        </div>
-        <div class="columns">
-            <div class="col1">
-                <a href="col">Irctc Train</a>
-                <a href="col">General Information</a>
-                <a href="col">Important Information</a>
-                <a href="col">Agents</a>
-            </div>
-            <div class="col1">
-                <a href="col">Official App</a>
-                <a href="col">Adervtise with us</a>
-                <a href="col">Refund Rules</a>
-                <a href="col">Person with diasability facilities</a>
-                <a href="col">Enquiry</a>
-            </div>
-            <div class="col1">
-                <a href="col">E-wallet</a>
-                <a href="col">Loalyitiy Beefits</a>
-                <a href="col">i-pay payment gateway</a>
-                <a href="col">Train Zone</a>
-                <a href="col">Help & Support</a>
-            </div>
-            <div class="col1">
-                <a href="col">Mobile Zone</a>
-                <a href="col">Policies</a>
-                <a href="col">Ask chatbot</a>
-                <a href="col">newly migrated</a>
-                <a href="col">About US</a>
-            </div>
-        </div>
-        <div class="contact">
-            <p>Contact Us:-<span>1800111321.</span></p>
-        </div>
-
-        <div class="secure">
-            <img src="images/security.png" alt="">
-        </div>
-
-        <div class="copyright">
-            <p>Copyright Â© 2025 - www.abhirail.co.in. All Rights Reserved</p>
-            <p>Designed and Hosted by AVDEV</p>
-            <p>IRCTC Authorised Partner</p>
-        </div>
-        <div class="ty">
-            <p><span>Your Traveling partner </span><img src="AR.png" alt=""></p>
         </div>
     </footer>
-    <script src="script.js"></script>
+
+    <div id="login-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login-modal">&times;</span>
+            <h2>Login / Signup</h2>
+            <p>Continue with your Google account to access your bookings and offers.</p>
+            <button id="google-login-btn" class="btn-google-login">
+                <img src="img/glogo.png" alt="Google icon"> <span>Continue with Google</span>
+            </button>
+            <p class="modal-terms">By proceeding, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </div>
+
+    <script type="module" src="Tblogin.js"></script>
+    <script type="module" src="travel.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="firebaseAuth.js"></script>
 </body>
 
 </html>
